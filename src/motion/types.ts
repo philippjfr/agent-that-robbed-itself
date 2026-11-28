@@ -7,7 +7,7 @@ export interface SceneTimes { beatTimes?(): number[] }
 // Extensions owned by src/motion. The two interfaces above are the shared contract and stay unchanged.
 export type Surface = SlideDef['surface'];
 export type Role = 'trusted' | 'agent' | 'untrusted' | 'payload' | 'blocked' | 'idle';
-export type EvidenceKind = 'MEASURED' | 'SURVEY' | 'VENDOR-REPORTED';
+export type EvidenceKind = 'MEASURED' | 'SURVEY' | 'VENDOR-REPORTED' | 'REPORTED';
 export interface Pt { x: number; y: number }
 
 /** One presenter click. `build` adds tweens to the scene timeline starting at `t0` (seconds). */

@@ -9,7 +9,7 @@ const scene = claimVsMeasured({
       name: 'Prompt Guard 2 86M',
       context: "Meta's card against BELLS-O jailbreaks",
       claimed: { value: '97.5%', label: 'recall at 1% false positives (card)' },
-      measured: { value: 'about 52%', label: 'detection at about 31% false positives' },
+      measured: { value: '52.2%', label: 'detection at 31.1% false positives, midpoint of 95% interval' },
       evidence: 'MEASURED',
     },
     {
@@ -21,7 +21,7 @@ const scene = claimVsMeasured({
     },
     {
       name: 'Llama Guard 4',
-      context: "Meta's own card, by language",
+      context: "English vs other languages (both from Meta's card)",
       claimed: { value: '69%', label: 'recall in English' },
       measured: { value: '43%', label: 'recall, average of its seven other languages' },
       evidence: 'VENDOR-REPORTED',

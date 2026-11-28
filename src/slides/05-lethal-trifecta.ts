@@ -47,12 +47,12 @@ export const spec: FlowSpec = {
         },
         {
           caption: 'EchoLeak (CVE-2025-32711, CVSS 9.3) did this to Copilot with no click.',
-          evidence: 'MEASURED',
+          evidence: 'REPORTED',
           do: [],
         },
         {
           caption: "The JFrog uploader had its own keys, a downloaded model and a public repo.",
-          evidence: 'VENDOR-REPORTED',
+          evidence: 'REPORTED',
           do: [
             fade('user'),
             idle('agent', 'attacker'),
@@ -85,7 +85,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'flow',
   notes:
-    'Remember the three circles; most of the defences later in the talk work by removing one of them. Payoff from the cold open: the JFrog agent is the first example on this map. EchoLeak shows the same three circles in a product, and the last beat maps the JFrog agent onto the same diagram: its own keys in the container, a model pulled from Hugging Face, and write access to a public repository. Source: JFrog, 24 November 2026, vendor-reported.',
+    'Remember the three circles; most of the defences later in the talk work by removing one of them. Payoff from the cold open: the JFrog agent is the first example on this map. EchoLeak shows the same three circles in a product, and the last beat maps the JFrog agent onto the same diagram: its own keys in the container, a model pulled from Hugging Face, and write access to a public repository. Source: JFrog, 24 November 2026 (REPORTED, an investigation that JFrog assesses with high confidence).',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

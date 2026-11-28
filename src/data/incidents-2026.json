@@ -57,7 +57,7 @@
       "pattern": null,
       "confirm": true,
       "source": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
-      "evidence": "MEASURED"
+      "evidence": "REPORTED"
     }
   ],
   "note": "Events with confirm=true are not assigned to a pattern in the research brief. Philipp to confirm before the slide is final."

@@ -65,6 +65,7 @@
   --tag-measured-bg: var(--green-100);   --tag-measured-fg: var(--green-800);
   --tag-survey-bg: var(--lilac-50);      --tag-survey-fg: var(--lilac-700);
   --tag-vendor-bg: var(--neutral-100);   --tag-vendor-fg: var(--neutral-800);
+  --tag-reported-bg: var(--lilac-100);   --tag-reported-fg: var(--lilac-900);
 
   /* Charts */
   --chart-highlight-light: var(--green-500);
@@ -136,4 +137,10 @@
   --ease-enter: cubic-bezier(0.215, 0.61, 0.355, 1);   /* power3.out */
   --ease-travel: cubic-bezier(0.455, 0.03, 0.515, 0.955); /* power2.inOut */
   --ease-exit: cubic-bezier(0.55, 0.085, 0.68, 0.53);  /* power2.in */
+}
+
+/* REPORTED is the one tag whose fill changes on dark slides: Lilac 100 would blur into the Lilac 900 background. */
+.slide--dark {
+  --tag-reported-bg: var(--lilac-800);
+  --tag-reported-fg: var(--lilac-100);
 }

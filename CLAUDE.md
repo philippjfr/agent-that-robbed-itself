@@ -25,7 +25,7 @@ Browser-based slide deck for "The Agent That Robbed Itself: what it teaches us a
 ### Writing (slides, notes, captions, code comments, commit messages)
 - Never use em dashes or en dashes as punctuation.
 - Write plain, complete sentences. No clipped parallel fragments ("Two attacks, two fixes.") and no slogan-like lines that sound profound but say nothing specific.
-- Every number carries its source and an evidence tag (`MEASURED`, `SURVEY`, `VENDOR-REPORTED`), taken from the research brief.
+- Every number carries its source and an evidence tag, taken from the research brief: `MEASURED` for a controlled measurement or benchmark; `SURVEY` for a self-reported survey; `VENDOR-REPORTED` for a vendor's claim about its own product; `REPORTED` for an incident report or investigation (JFrog, SecurityWeek, OWASP examples, CVE records). A ranking or taxonomy is not a number and gets no tag.
 
 ### Content safety
 - Show only fake secrets and benign payloads: `CANARY-7F3A-DEMO-KEY`, `attacker.example`, and injected text that asks for the canary. Never put a working exploit, a real key format or a real attacker domain on screen.

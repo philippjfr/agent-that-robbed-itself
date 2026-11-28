@@ -77,7 +77,7 @@ export function coldOpenScene(container: HTMLElement): Scene {
   const srcText = 'Source: JFrog, 24 November 2026.';
   text(src, srcText, { x: AREA.x0, y: 1044, font: 'body', size: 21, weight: 700, fill: v('--text-muted-on-dark') });
   const tagX = AREA.x0 + textWidth(srcText, 'body', 21) + 16;
-  const tag = evidenceTag(src, 'VENDOR-REPORTED', tagX, 1028);
+  const tag = evidenceTag(src, 'REPORTED', tagX, 1028);
   // The hedges sit in the source line so the clock stays the only large element.
   const hedgeText = 'JFrog assesses this with high confidence. Hugging Face disabled all 13 repositories the same day.';
   const hedge = text(ov, hedgeText, { x: tagX + tag.width + 24, y: 1044, font: 'body', size: 21, fill: v('--text-muted-on-dark') });

@@ -34,7 +34,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'chart',
   notes:
-    'For content moderation, the reason to choose a specialised guard is latency and cost, not detection. The top four open guards sit within three points of gpt-oss-120b as a judge at about a quarter of its latency, all under 1% false positives.',
+    'Qwen3Guard here is Qwen3Guard-Gen-8B in strict mode, the variant BELLS-O tested. For content moderation, the reason to choose a specialised guard is latency and cost, not detection. The top four open guards sit within three points of gpt-oss-120b as a judge at about a quarter of its latency, all under 1% false positives.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

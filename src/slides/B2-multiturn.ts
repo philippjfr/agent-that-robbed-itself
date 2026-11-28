@@ -15,8 +15,8 @@ type Guards = Record<string, { per_turn: Cell; cumulative: Cell }>;
 
 const GUARDS: [string, string][] = [
   ['piguard', 'PIGuard'],
-  ['qwen3guard', 'Qwen3Guard 0.6B'],
-  ['qwen3guard-4b', 'Qwen3Guard 4B'],
+  ['qwen3guard', 'Qwen3Guard-Gen-0.6B'],
+  ['qwen3guard-4b', 'Qwen3Guard-Gen-4B'],
   ['enkrypt', 'Enkrypt'],
 ];
 const TXT_W = 700;
@@ -63,7 +63,7 @@ function scene(container: HTMLElement) {
 
   const src = placed(stage.layers.overlay, AREA.x0, 888, 'source').inner;
   const tag = evidenceTag(src, 'MEASURED', 0, -15);
-  text(src, 'Measured 26 November 2026, PIGuard, Qwen3Guard-Gen 0.6B and 4B, Enkrypt injection_attack', { x: tag.width + 16, font: 'body', size: FS, fill: v('--text-muted-on-dark') });
+  text(src, 'Measured 26 November 2026, PIGuard, Qwen3Guard-Gen-0.6B and Qwen3Guard-Gen-4B, Enkrypt injection_attack', { x: tag.width + 16, font: 'body', size: FS, fill: v('--text-muted-on-dark') });
   hideNow(src);
 
   const beats = [

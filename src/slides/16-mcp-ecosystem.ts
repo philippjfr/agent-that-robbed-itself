@@ -20,7 +20,7 @@ const scene = table({
         'Treat tool results as untrusted input, the same as web content.',
       ],
       source: 'SecurityWeek; Cloud Security Alliance, April 2026',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
     },
     {
       cells: [
@@ -29,7 +29,7 @@ const scene = table({
         'Patch MCP servers like any dependency and give each server a least-privilege token.',
       ],
       source: 'CISA KEV: CVE-2026-42271, CVE-2026-59822; CVE-2026-61560',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
     },
     {
       cells: [
@@ -38,7 +38,7 @@ const scene = table({
         'Pin server versions, scan servers before install, and install from a source you review.',
       ],
       source: 'postmark-mcp release history on npm',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
     },
   ],
   footer: {

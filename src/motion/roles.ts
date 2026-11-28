@@ -58,6 +58,7 @@ export const EVIDENCE: Record<EvidenceKind, { fill: string; text: string }> = {
   MEASURED: { fill: '--tag-measured-bg', text: '--tag-measured-fg' },
   SURVEY: { fill: '--tag-survey-bg', text: '--tag-survey-fg' },
   'VENDOR-REPORTED': { fill: '--tag-vendor-bg', text: '--tag-vendor-fg' },
+  REPORTED: { fill: '--tag-reported-bg', text: '--tag-reported-fg' },
 };
 
 /** Surface-dependent text tokens. */

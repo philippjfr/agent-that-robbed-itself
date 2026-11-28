@@ -46,7 +46,7 @@ const spec: FlowSpec = {
     },
     {
       caption: 'In April 2026, one PR title leaked CI secrets from three vendors\u2019 agents this way.',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
       do: [],
     },
     {
@@ -84,7 +84,7 @@ const spec: FlowSpec = {
       append: true,
       do: [send('agent', 'registry', { text: `pip install ${PKG}`, role: 'untrusted', maxWidth: 520 })],
       after: [
-        { caption: 'The Miasma worm ran through agent config files that execute when a repo opens.', evidence: 'MEASURED', do: [] },
+        { caption: 'The Miasma worm ran through agent config files that execute when a repo opens.', evidence: 'REPORTED', do: [] },
         { caption: 'Review .claude, .cursor and .vscode like code, and allowlist egress from runners.', do: [] },
         { caption: 'ShadowPickle evaded 10 model scanners, so load safetensors instead of pickle.', evidence: 'MEASURED', do: [] },
       ],

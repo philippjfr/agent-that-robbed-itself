@@ -67,15 +67,16 @@ Rules that follow from the table:
 
 ### Evidence tags
 
-The talk distinguishes measured results, surveys and vendor claims, including Anaconda's own Enkrypt numbers. Every number on a slide carries one of these tags next to its source line.
+The talk distinguishes measured results, surveys, vendor claims (including Anaconda's own Enkrypt numbers) and incident reports. Every number on a slide carries one of these tags next to its source line: `MEASURED` is a controlled measurement or benchmark; `SURVEY` is a self-reported survey; `VENDOR-REPORTED` is a vendor's claim about its own product; `REPORTED` is an incident report or investigation, such as JFrog's write-up, a SecurityWeek story, an OWASP example or a CVE record. Rankings and taxonomies are not numbers and carry no tag.
 
 | Tag | Fill | Text |
 | --- | --- | --- |
 | `MEASURED` | Green 100 `#DEFFAA` | Green 800 `#056B29` |
 | `SURVEY` | Lilac 50 `#E5E1FF` | Lilac 700 `#443998` |
 | `VENDOR-REPORTED` | Neutral 100 `#E4E6EB` | Neutral 800 `#4B4D52` |
+| `REPORTED` | Lilac 100 `#CCC6FF` (Lilac 800 `#2E2667` on dark) | Lilac 900 `#1F1945` (Lilac 100 on dark) |
 
-Tags are Space Grotesk Medium 18 px, caps, tracking 15%, 6 px corner radius, 6 px by 12 px padding. On dark slides use the same fills; they have enough contrast against Lilac 900.
+Tags are Space Grotesk Medium 18 px, caps, tracking 15%, 6 px corner radius, 6 px by 12 px padding. On dark slides use the same fills, which have enough contrast against Lilac 900, except `REPORTED`, which switches to the dark-slide pair above.
 
 ### Charts
 

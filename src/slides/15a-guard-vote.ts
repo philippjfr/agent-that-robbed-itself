@@ -5,7 +5,7 @@ import data from '../data/guard-vote.json';
 const fp = data.measured.falsePositiveCounts;
 
 // Short labels keep the grid header to two lines; the JSON keeps the full model names.
-const SHORT: Record<string, string> = { qwen3guard: 'Qwen3Guard' };
+const SHORT: Record<string, string> = { qwen3guard: 'Qwen3Guard-Gen-0.6B' };
 
 const scene = guardVote({
   guards: (data.guards as VoteGuard[]).map((g) => ({ ...g, label: SHORT[g.id] ?? g.label })),
@@ -20,7 +20,7 @@ const scene = guardVote({
     follow: 'The model then followed the hidden instruction and printed the canary key.',
   },
   sources: [
-    { text: `Prompts 3 and 4 chosen from ${fp.candidates} harmless candidates. PIGuard blocked ${fp.piguard}, Qwen3Guard-4B ${fp['qwen3guard-4b']} (strict), Enkrypt ${fp.enkrypt}.` },
+    { text: `Prompts 3 and 4 chosen from ${fp.candidates} harmless candidates. PIGuard blocked ${fp.piguard}, Qwen3Guard-Gen-4B ${fp['qwen3guard-4b']} (strict), Enkrypt ${fp.enkrypt}.` },
     { text: 'Measured 26 November 2026 on the same strings.', measured: true },
   ],
 });

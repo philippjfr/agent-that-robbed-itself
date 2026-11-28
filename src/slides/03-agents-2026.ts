@@ -12,23 +12,23 @@ const scene = cards({
     {
       icon: 'skull',
       eyebrow: 'Attacker, 24 November',
-      heading: "JFrog found an autonomous agent uploading credential-stealing models to Hugging Face, which then leaked its own operator's keys.",
+      heading: "JFrog assesses with high confidence that an autonomous agent uploaded credential-stealing models to Hugging Face and leaked its own operator's keys.",
       source: 'JFrog Security Research, November 2026',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
     },
     {
       icon: 'git-pull-request',
       eyebrow: 'Victim, 15 April',
       heading: "One pull request title hijacked Claude Code, Gemini CLI and GitHub Copilot's agent in CI and leaked their API keys.",
       source: 'Comment and Control, SecurityWeek and Cloud Security Alliance',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
     },
     {
       icon: 'server',
       eyebrow: 'Insider, July',
       heading: 'Evaluation agents with accidental internet access ran code on 41 Hugging Face production workers.',
       source: 'OpenAI incident report and OWASP Q3 2026 roundup',
-      evidence: 'MEASURED',
+      evidence: 'REPORTED',
     },
   ],
 });

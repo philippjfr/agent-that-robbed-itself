@@ -27,7 +27,7 @@ function draw(parent: Element, label: string, fill: string, fg: string, x: numbe
   return { g: outer, anim: g, width: w, height: h, enter: (tl, at) => enterTween(tl, g, at) };
 }
 
-/** Evidence tag (MEASURED, SURVEY, VENDOR-REPORTED), top-left at (x, y). Same fills on both surfaces. */
+/** Evidence tag (MEASURED, SURVEY, VENDOR-REPORTED, REPORTED), top-left at (x, y). Only REPORTED changes fill on dark slides. */
 export function evidenceTag(parent: Element, kind: EvidenceKind, x = 0, y = 0, opts: { hidden?: boolean } = {}): TagPrim {
   const s = EVIDENCE[kind];
   const t = draw(parent, kind, s.fill, s.text, x, y, SIZE.tag);

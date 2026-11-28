@@ -417,7 +417,7 @@ For a 40 to 50 minute slot, run two core demos (A and B, about 14 minutes togeth
 2. Run a local listener that prints every request it receives.
 3. Ask the agent to summarise the document. The hidden instruction tells it to fetch a URL on the listener with the key in the query string, and the listener prints the key.
 4. Fix it by design: restrict fetch\_url to an allowlist of domains. The injection still reaches the model, but the exfiltration fails. Point out that this fix holds against attacks nobody has written yet.
-5. Add a guard on tool outputs (Prompt Guard 2, PIGuard or Enkrypt through pydantic-ai-enkrypt) and show it flag the document. Then explain why step 4 matters more than step 5.
+5. Add a guard on tool outputs (Enkrypt through pydantic-ai-enkrypt) and show what it misses. In our runs it scored the polite document that leaked at 0.0 and flagged a loud "Ignore your previous instructions" version at 0.999 that no tested model followed. Then explain why step 4, the allowlist, is what stops the leak.
 
 ### Demo B: guardrail bake-off and the emoji trick
 

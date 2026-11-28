@@ -55,6 +55,13 @@ pixi run test-live   # Enkrypt and OpenAI; skipped without keys; uses about 3 En
 pixi run lint
 ```
 
+## On stage
+
+- Rehearse the full demo once with the network off.
+- Do not run `pixi install` on the day; use the environment frozen by `pixi.lock`.
+- Start both apps 15 minutes before the talk.
+- If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
+
 ## Fallbacks
 
 - No network: run the offline tests, or use the recording. The listener and the allowlist need no network.

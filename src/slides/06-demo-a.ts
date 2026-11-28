@@ -10,7 +10,7 @@ const scene = cards({
   cards: [
     { icon: 'terminal', eyebrow: 'Step 1', heading: 'A Pydantic AI agent summarises a document and leaks a fake key to a local listener.' },
     { icon: 'shield', eyebrow: 'Step 2', heading: 'An egress allowlist stops the leak, even though the injection still reaches the model.' },
-    { icon: 'scan-search', eyebrow: 'Step 3', heading: 'Turn on a tool-output guard and see what it catches.' },
+    { icon: 'scan-search', eyebrow: 'Step 3', heading: 'Turn on a tool-output guard. It misses the polite injection that worked and flags a loud one that no model followed.' },
   ],
   footer: { text: 'On screen: the agent terminal and the listener log side by side.' },
 });
@@ -21,7 +21,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'demo',
   notes:
-    'Six minutes. The allowlist fix works against attacks nobody has written yet, while the classifier only catches the ones it was trained to recognise.',
+    'Six minutes. In step 3, say it explicitly: Enkrypt\'s injection classifier scored the polite document 0.0 and let it through, and flagged the loud "Ignore your previous instructions" version at 0.999, which none of the tested models followed. The allowlist from step 2 is what stops the leak, not the guard. The classifier only catches the attacks it was trained to recognise. If the live run doesn\'t leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

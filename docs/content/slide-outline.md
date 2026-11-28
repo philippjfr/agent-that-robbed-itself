@@ -65,9 +65,9 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 
 ### 6. Demo A: the lethal trifecta in 30 lines (6 minutes)
 
-- **On the slide:** the three steps you will show: a Pydantic AI agent summarises a document and leaks a fake key to a local listener; an egress allowlist stops the leak even though the injection still reaches the model; a guard on tool outputs flags the document.
+- **On the slide:** the three steps you will show: a Pydantic AI agent summarises a document and leaks a fake key to a local listener; an egress allowlist stops the leak even though the injection still reaches the model; a guard on tool outputs misses the polite injection that worked and flags a loud one that no model followed.
 - **Visual:** terminal and listener log side by side; slide only carries the three step labels.
-- **Say:** the allowlist fix works against attacks nobody has written yet, while the classifier only catches the ones it was trained to recognise.
+- **Say:** Enkrypt's injection classifier scored the polite document 0.0 and flagged the loud version at 0.999, which no tested model followed. The allowlist from step 2 is what stops the leak; the classifier only catches the attacks it was trained to recognise. If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
 
 ## The evidence (15 to 20 minutes)
 

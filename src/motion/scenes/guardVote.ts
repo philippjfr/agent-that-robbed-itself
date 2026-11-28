@@ -42,18 +42,21 @@ const lang = (id: string) => (id.endsWith('-de') ? 'German' : '');
 const CARD = { x: 58, y: 236, w: 760, h: 640 };
 const GX = 872;
 const LABEL_W = 230;
-const COL_W = 152;
+const MAX_COL_W = 152;
+// Right edge of the grid, mirroring the card's 58 px left margin.
+const GRID_RIGHT = 1862;
 const HEAD_Y = 236;
 const ROW0 = 352;
 const ROW_H = 64;
-const CELL = { w: 132, h: 52 };
+const CELL_H = 52;
+const CELL_PAD = 20;
 const MONO = 28;
 const LH = 40;
 
 /** One verdict cell. Unmeasured verdicts render as an explicit "to measure" state. */
-function cell(parent: Element, x: number, y: number, verdict: Verdict | string | null): SVGGElement {
+function cell(parent: Element, x: number, y: number, verdict: Verdict | string | null, w: number): SVGGElement {
   const g = placed(parent, x, y, 'vote-cell').inner;
-  const r = el('rect', { x: -CELL.w / 2, y: -CELL.h / 2, width: CELL.w, height: CELL.h, rx: 8, 'stroke-width': 1.5 }, g);
+  const r = el('rect', { x: -w / 2, y: -CELL_H / 2, width: w, height: CELL_H, rx: 8, 'stroke-width': 1.5 }, g);
   if (verdict === 'block') {
     g.dataset.role = 'blocked';
     r.style.fill = v('--role-blocked');
@@ -80,6 +83,8 @@ export function guardVote(spec: GuardVoteSpec): (container: HTMLElement) => Scen
     const cap = caption(stage);
     const L = stage.layers.nodes;
     const cols = ['Audience', ...spec.guards.map((g) => g.label)];
+    const COL_W = Math.min(MAX_COL_W, Math.floor((GRID_RIGHT - GX - LABEL_W) / cols.length));
+    const CELL = { w: COL_W - CELL_PAD, h: CELL_H };
     const colX = (i: number) => GX + LABEL_W + i * COL_W + COL_W / 2;
 
     const card = panel(stage, { ...CARD, eyebrow: 'Allow or block?', hidden: true });
@@ -123,7 +128,7 @@ export function guardVote(spec: GuardVoteSpec): (container: HTMLElement) => Scen
       const ar = el('rect', { x: -CELL.w / 2, y: -CELL.h / 2, width: CELL.w, height: CELL.h, rx: 8, fill: 'none', 'stroke-width': 1.5 }, aud);
       ar.style.stroke = v('--green-400');
       hideNow(aud);
-      const verdicts = spec.guards.map((g, j) => cell(L, colX(j + 1), y, p.verdicts[g.id]?.verdict ?? null));
+      const verdicts = spec.guards.map((g, j) => cell(L, colX(j + 1), y, p.verdicts[g.id]?.verdict ?? null, CELL.w));
 
       // Card content for this prompt, crossfaded in on its beat.
       const content = placed(card.body, 0, 0, 'vote-prompt').inner;

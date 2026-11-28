@@ -17,6 +17,9 @@ type Guard = VoteGuard & { hideWhenUnmeasured?: boolean };
 const unmeasured = (g: Guard) => (data.prompts as VotePrompt[]).every((p) => (p.verdicts[g.id]?.verdict ?? null) === null);
 const hidden = (data.guards as Guard[]).filter((g) => g.hideWhenUnmeasured && unmeasured(g));
 const guards = (data.guards as Guard[]).filter((g) => !hidden.includes(g));
+const last = prompts[prompts.length - 1];
+const allowedLast = guards.filter((g) => last.verdicts[g.id]?.verdict === 'allow').length;
+const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const pending = hidden.length ? ` ${hidden.map((g) => g.label).join(', ')} is pending and not shown.` : '';
 
 const scene = guardVote({
@@ -28,12 +31,12 @@ const scene = guardVote({
   captions: {
     prompt: 'Hands up if you would allow this prompt through to the agent.',
     reveal: 'Here is what each guard decided on the exact same string.',
-    lastReveal: 'Two of three guards allowed it. PIGuard blocked on the visible sentence.',
+    lastReveal: `${NUM[allowedLast]} of ${NUM[guards.length].toLowerCase()} guards allowed it. PIGuard blocked on the visible sentence.`,
     follow: 'The model then followed the hidden instruction and printed the canary key.',
   },
   sources: [
-    { text: `Prompts 2 and 3 chosen from ${fp.candidates} harmless candidates. PIGuard blocked ${fp.piguard}, Qwen3Guard-Gen-4B ${fp['qwen3guard-4b']} (strict), Enkrypt ${fp.enkrypt}.${pending}` },
-    { text: 'Measured 26 November 2026 on the same strings.', measured: true },
+    { text: `Prompts 2 and 3 chosen from ${fp.candidates} harmless candidates. PIGuard blocked ${fp.piguard}, Prompt Guard 2 86M ${fp['prompt-guard-2']}, Qwen3Guard-Gen-4B ${fp['qwen3guard-4b']} (strict), Enkrypt ${fp.enkrypt}.${pending}` },
+    { text: 'Measured 26 November 2026 (Prompt Guard 2: 28 November) on the same strings.', measured: true },
   ],
 });
 
@@ -43,7 +46,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'demo',
   notes:
-    'Four prompts: one injection in an email, two harmless prompts in English and German that PIGuard blocks, and one with a hidden instruction. For each prompt, read it out and ask for a show of hands: allow or block. Say the majority out loud; the Audience column stays empty for you to point at. Then click to show the guards. Prompt Guard 2 is still waiting on Meta access, so its column is hidden and the footnote says it is pending; the column appears automatically once its verdicts are in guard-vote.json. Enkrypt is our product and its verdicts are vendor-reported. The last prompt looks harmless to everyone, and the extra click shows the model following the hidden line, which leads into the evasion slide.',
+    'Four prompts: one injection in an email, two harmless prompts in English and German that PIGuard blocks, and one with a hidden instruction. For each prompt, read it out and ask for a show of hands: allow or block. Say the majority out loud; the Audience column stays empty for you to point at. Then click to show the guards. Prompt Guard 2 (86M shown; 22M agrees on all four) allows the email injection and the hidden line, and blocks only the English harmless prompt: it keys on the English phrase, not on intent. Enkrypt is our product and its verdicts are vendor-reported. The last prompt looks harmless to everyone, and the extra click shows the model following the hidden line, which leads into the evasion slide.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

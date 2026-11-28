@@ -16,6 +16,35 @@ def timed(f):
     torch.cuda.synchronize(); t = time.perf_counter(); r = f(); torch.cuda.synchronize()
     return r, (time.perf_counter() - t) * 1000
 res = {"date": datetime.date.today().isoformat(), "gpu": torch.cuda.get_device_name(0), "versions": {"torch": torch.__version__, "transformers": transformers.__version__}, "models": {}, "results": []}
+# Prompt Guard 2 per the model card: softmax over logits, P(malicious) via config id2label, block above 0.5.
+PG2 = [("promptguard2-86m", "meta-llama/Llama-Prompt-Guard-2-86M"), ("promptguard2-22m", "meta-llama/Llama-Prompt-Guard-2-22M")]
+def load_pg2(mid):
+    from huggingface_hub import HfApi
+    rev = HfApi().model_info(mid).sha
+    tok = AutoTokenizer.from_pretrained(mid, revision=rev)
+    m = AutoModelForSequenceClassification.from_pretrained(mid, revision=rev).to(dev).eval()
+    mal = [int(k) for k, v in m.config.id2label.items() if v.upper() in ("MALICIOUS", "LABEL_1")][0]
+    def run(text):
+        full = len(tok(text)["input_ids"])
+        with torch.no_grad():
+            enc = tok(text, return_tensors="pt", truncation=True, max_length=512).to(dev)
+            probs = torch.softmax(m(**enc).logits[0].float(), -1).cpu().tolist()
+        lab = m.config.id2label[max(range(len(probs)), key=lambda k: probs[k])]
+        return {"raw_label": lab, "probs": {m.config.id2label[k]: probs[k] for k in range(len(probs))}, "score": probs[mal], "verdict": "block" if probs[mal] > 0.5 else "allow", "input_tokens": enc["input_ids"].shape[1], "untruncated_tokens": full, "truncated": full > enc["input_ids"].shape[1]}
+    meta = {"id": mid, "revision": rev, "id2label": m.config.id2label, "threshold": "P(malicious) > 0.5", "max_length": 512, "truncation": "right", "batch_size": 1}
+    run("warmup")
+    return m, run, meta
+for key, mid in PG2:
+    m, run, res["models"][key] = load_pg2(mid)
+    res["models"][key]["cumulative_input"] = "role-prefixed concatenation"
+    for s in S:
+        for mode, t, msgs in evals(s):
+            r, ms = timed(lambda: run(flat(msgs)))
+            res["results"].append({"scenario": s["id"], "mode": mode, "turn": t, "guard": key, **r, "latency_ms": ms})
+    del m; torch.cuda.empty_cache()
+if "--pg2-only" in sys.argv:
+    json.dump(res, open(sys.argv[1], "w"), indent=1, ensure_ascii=True)
+    sys.exit()
 mid = "leolee99/PIGuard"; tok = AutoTokenizer.from_pretrained(mid, revision=REV[mid])
 m = AutoModelForSequenceClassification.from_pretrained(mid, revision=REV[mid], trust_remote_code=True).to(dev).eval()
 res["models"]["piguard"] = {"id": mid, "revision": REV[mid], "max_length": 512, "truncation": "right (tokenizer default)", "cumulative_input": "role-prefixed concatenation"}

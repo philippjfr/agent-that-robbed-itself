@@ -14,7 +14,7 @@ const scene = checklist({
     "Log every tool call, and test that one action revokes the agent's credentials and network access.",
   ],
   footer:
-    "The EU Cyber Resilience Act's reporting duty has applied since 11 September 2026, and the AI Act's robustness requirements for high-risk systems apply from 2 December 2027.",
+    "The EU Cyber Resilience Act's reporting duty has applied since 11 September 2026, and the AI Act's robustness requirements apply from 2 December 2027 for stand-alone high-risk systems (Annex III) and from 2 August 2028 for high-risk AI in regulated products (Annex I).",
 });
 
 const slide: SlideDef = {

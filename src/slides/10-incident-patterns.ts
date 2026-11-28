@@ -4,8 +4,8 @@ import data from '../data/incidents-2026.json';
 
 const COLORS: Record<string, string> = {
   'untrusted-text': '--lilac-500',
-  infrastructure: '--green-600',
-  'in-scope': '--lilac-800',
+  infrastructure: '--green-800',
+  'in-scope': '--neutral-700',
 };
 const patterns = data.patterns as Record<string, string>;
 
@@ -15,10 +15,8 @@ const scene = timeline({
   end: '2026-11-30',
   axisY: 450,
   highlight: true,
-  // Entries marked confirm have no confirmed pattern yet, so they stay neutral.
-  events: data.events.map((e) => ({ date: e.date, label: e.label, group: 'confirm' in e && e.confirm ? null : e.pattern })),
+  events: data.events.map((e) => ({ date: e.date, label: e.label, group: e.pattern })),
   groups: Object.fromEntries(Object.entries(patterns).map(([k, s]) => [k, { color: COLORS[k], sentence: `${s}.` }])),
-  neutralLabel: 'Grey: pattern not yet assigned.',
 });
 
 const slide: SlideDef = {

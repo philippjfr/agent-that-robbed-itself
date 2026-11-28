@@ -1,5 +1,5 @@
 import type { SlideDef } from '../motion/types';
-import { context, emit, fade, idle, flow, relabel, send, type FlowSpec } from '../motion/scenes/flow';
+import { context, emit, fade, idle, flow, relabel, send, setRole, type FlowSpec } from '../motion/scenes/flow';
 
 const params = new URLSearchParams(location.search);
 
@@ -56,6 +56,7 @@ export const spec: FlowSpec = {
           do: [
             fade('user'),
             idle('agent', 'attacker'),
+            setRole('inbound', 'untrusted', { icon: 'package' }),
             relabel('inbound', 'HF model', 'untrusted content'),
             relabel('mailbox', 'Container secrets', 'private data'),
             relabel('agent', 'Uploader agent'),

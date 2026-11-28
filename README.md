@@ -48,7 +48,7 @@ The talk is on Wednesday 2 December at 11:00. A workable plan: shell, motion cor
 ## Open decisions
 
 1. **Footer.** The template footer says "Confidential & Proprietary © 2026 Anaconda". Decide whether that clause belongs on slides shared with PwC after the talk, or whether the footer should read "© 2026 Anaconda" with the slide number.
-2. **Timeline patterns.** The research brief does not assign Clinejection, the Deadbugz campaign or the November agent-run malware to one of the three incident patterns. `src/data/incidents-2026.json` marks them with `confirm: true`.
+2. **Timeline patterns (resolved).** Clinejection and the November JFrog agent-run malware are assigned to the untrusted-text pattern and the Deadbugz campaign to the infrastructure pattern, following the brief's descriptions of each incident; `src/data/incidents-2026.json` records the reasoning.
 3. **Slides 16 and 18.** Each now has an animated flow as well as text content. Either split each into two slides (flow on dark, then table or list on white) or let the flow occupy the first beats and the text the last.
 4. **Section openers.** The outline has five sections but no opener slides. Template section openers would add about five seconds each and give the dark and white rhythm a clear reset.
 5. **Projector.** Check the venue's resolution and connection. The deck is designed for 1920 by 1080; at 16:10 it letterboxes, which is fine on a dark slide but shows bars on white ones.

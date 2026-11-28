@@ -38,7 +38,7 @@ const slide: SlideDef = {
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';
-    h.textContent = 'Open Guard Models Match Frontier LLMs on Content Moderation';
+    h.textContent = 'Open guard models match frontier LLMs on content moderation';
     container.append(h);
     return scene(container);
   },

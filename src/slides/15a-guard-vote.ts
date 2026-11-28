@@ -35,7 +35,7 @@ const slide: SlideDef = {
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';
-    h.textContent = 'You Are the Guard';
+    h.textContent = 'You are the guard';
     container.append(h);
     return scene(container);
   },

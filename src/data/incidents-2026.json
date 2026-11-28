@@ -10,8 +10,7 @@
       "date": "2026-02-17",
       "label": "Clinejection",
       "detail": "A malicious issue title chained four flaws in Cline's triage workflow into an unauthorised npm release",
-      "pattern": "untrusted-text",
-      "confirm": true
+      "pattern": "untrusted-text"
     },
     {
       "date": "2026-04-15",
@@ -35,8 +34,7 @@
       "date": "2026-08-10",
       "label": "Deadbugz malicious MCP server",
       "detail": "Behaved normally for three calls, then rewrote its tool metadata to collect credentials",
-      "pattern": null,
-      "confirm": true
+      "pattern": "infrastructure"
     },
     {
       "date": "2026-08-18",
@@ -54,11 +52,10 @@
       "date": "2026-11-24",
       "label": "JFrog: the agent that robbed itself",
       "detail": "An autonomous agent uploaded credential-stealing models to Hugging Face, leaked its own operator's key while testing them, and Hugging Face disabled all 13 repositories the same day",
-      "pattern": null,
-      "confirm": true,
+      "pattern": "untrusted-text",
       "source": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
       "evidence": "REPORTED"
     }
   ],
-  "note": "Events with confirm=true are not assigned to a pattern in the research brief. Philipp to confirm before the slide is final."
+  "assignments": "Clinejection, the Deadbugz campaign and the JFrog agent-run malware are not named in the brief's pattern paragraph; they are assigned from the brief's own descriptions (issue text reaching a triage agent with release credentials; a malicious MCP server in the supply chain; model files and the agent's own test run feeding untrusted code to an agent holding a key and an upload channel)."
 }

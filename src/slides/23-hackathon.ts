@@ -10,6 +10,7 @@ const scene = cards({
   headingSize: 30,
   gap: 20,
   bodySize: 26,
+  closing: 'If the key had not been in the container that loaded the model, the loot file would have been empty.',
   cards: [
     {
       icon: 'key-round',
@@ -62,7 +63,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'columns',
   notes:
-    'Offer the demo code and the normaliser as starting points. The footer lists tools teams may use: the open-source ones (garak, PyRIT, the open guard models) and, as one option alongside them, Enkrypt\'s free Explore tier for red teaming and guardrails and the open-source secure-mcp-gateway, which fits Challenge 3. Before the talk, confirm with the Enkrypt team that the free tier can take a hackathon\'s traffic or that event credits are available; this is still unconfirmed (enkrypt.md section 7, question 6). If it is not confirmed, drop the Explore tier from the footer and from what you say. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."',
+    'Offer the demo code and the normaliser as starting points. The footer lists tools teams may use: the open-source ones (garak, PyRIT, the open guard models) and, as one option alongside them, Enkrypt\'s free Explore tier for red teaming and guardrails and the open-source secure-mcp-gateway, which fits Challenge 3. Before the talk, confirm with the Enkrypt team that the free tier can take a hackathon\'s traffic or that event credits are available; this is still unconfirmed (enkrypt.md section 7, question 6). If it is not confirmed, drop the Explore tier from the footer and from what you say. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it.The last click dims the cards and puts the closing line on screen; say it, pause, then move to questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

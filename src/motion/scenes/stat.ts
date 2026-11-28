@@ -23,6 +23,8 @@ export interface StatItem {
   /** false shows the final number at once, e.g. when a node row already does the counting. */
   count?: boolean;
   visual?: StatVisual;
+  /** When the measurement was made, shown above the number so old results are not read as current. */
+  date?: string;
   caption: string;
   source: string;
   evidence: EvidenceKind;
@@ -83,6 +85,7 @@ export function stat(spec: StatSpec): (container: HTMLElement) => SceneHandle {
           enterTween(tl, tail, t0 + DUR.state + rows.length * DUR.stagger + DUR.state);
         };
       } else {
+        if (item.date) text(inner, item.date, { y: -96, font: 'heading', size: 30, weight: 600, fill: v(light ? '--eyebrow-on-light' : '--eyebrow-on-dark') });
         const num = counter(inner, spec.surface, { x: 0, y: 0, value: item.value, decimals: item.decimals, prefix: item.prefix, suffix: item.suffix });
         y = 90;
         let visual: ((tl: Timeline, at: number) => number) | null = null;
@@ -129,10 +132,9 @@ export function stat(spec: StatSpec): (container: HTMLElement) => SceneHandle {
       const lines = item.kind === 'list' ? [] : wrap(item.caption, 'body', CAP, colW);
       lines.forEach((l, k) => text(tail, l, { y: y + k * CAP_LH, font: 'body', size: CAP, fill: v(st.text) }));
       y += lines.length * CAP_LH + (lines.length ? 24 : 0);
-      wrap(item.source, 'body', SRC, colW).forEach((l, k) => {
-        text(tail, l, { y: y + k * 30, font: 'body', size: SRC, fill: v(st.muted) });
-        y += k === 0 ? 0 : 30;
-      });
+      const srcLines = wrap(item.source, 'body', SRC, colW);
+      srcLines.forEach((l, k) => text(tail, l, { y: y + k * 30, font: 'body', size: SRC, fill: v(st.muted) }));
+      y += (srcLines.length - 1) * 30;
       evidenceTag(tail, item.evidence, 0, y + 30);
       return { id: `stat-${i}`, build };
     });

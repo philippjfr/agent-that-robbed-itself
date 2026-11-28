@@ -7,7 +7,7 @@ type P = (typeof data.points)[number] & { intervalMidpoint?: boolean };
 // Hand-placed labels: the generalist cluster is too dense to label each point, so only the
 // best generalist is named and the group gets one note.
 const LABELS: Record<string, Partial<ScatterPoint>> = {
-  'GPT-5.2': { dy: -26, dx: 0, anchor: 'middle' },
+  'GPT-5.2': { dx: 22, dy: -8, anchor: 'start' },
   PIGuard: {},
   'LLM Guard': {},
   'Prompt Guard 2 86M': {},
@@ -69,7 +69,7 @@ const slide: SlideDef = {
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';
-    h.textContent = 'On Jailbreaks, No Dedicated Detector Gets Both Detection and Few False Positives';
+    h.textContent = 'On jailbreaks, no dedicated detector gets both detection and few false positives';
     container.append(h);
     return scene(container);
   },

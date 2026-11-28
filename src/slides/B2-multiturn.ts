@@ -63,7 +63,7 @@ function scene(container: HTMLElement) {
 
   const src = placed(stage.layers.overlay, AREA.x0, 888, 'source').inner;
   const tag = evidenceTag(src, 'MEASURED', 0, -15);
-  text(src, 'Measured 26 November 2026, PIGuard, Qwen3Guard-Gen-0.6B and Qwen3Guard-Gen-4B, Enkrypt injection_attack', { x: tag.width + 16, font: 'body', size: FS, fill: v('--text-muted-on-dark') });
+  text(src, 'PIGuard, Qwen3Guard-Gen-0.6B and -4B, Enkrypt injection_attack. Single run by the speaker, 26 November 2026, not a benchmark.', { x: tag.width + 16, font: 'body', size: FS, fill: v('--text-muted-on-dark') });
   hideNow(src);
 
   const beats = [

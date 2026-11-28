@@ -8,7 +8,7 @@ import { DUR, EASE } from '../motion/timing';
 import { CHART, legend, sourceLine, typeIn } from '../motion/primitives/chartParts';
 import { hideNow } from '../motion/primitives/common';
 
-const TITLE = 'Published defences fail once the attacker adapts';
+const TITLE = 'Published defences fail once the attacker adapts, and the best still leak';
 
 // The paper reports bands ("near zero", "above 90%"), not per-category values, so the defence rows
 // use a tick and an arrow into a shaded band instead of bars with invented lengths.
@@ -63,7 +63,7 @@ function scene(container: HTMLElement): SceneHandle {
   const bar = el('rect', { x: x0, y: cy - 20, width: 0, height: 40, rx: 4 }, root);
   bar.style.fill = v('--chart-compare-light');
   const val = text(root, '1.4%', { x: x0 + bw + 12, y: cy, font: 'body', size: CHART.data, weight: 600, fill: v('--neutral-950') });
-  const note = text(root, 'adaptive attacks, best safeguards', { x: x0 + bw + 80, y: cy, font: 'body', size: CHART.data, fill: v('--chart-label-light') });
+  const note = text(root, 'Claude Opus 4.5, November 2025: adaptive attacks, best safeguards', { x: x0 + bw + 80, y: cy, font: 'body', size: CHART.data, fill: v('--chart-label-light') });
 
   const items = [
     { label: 'As published', fill: '--neutral-500' },
@@ -108,7 +108,7 @@ function scene(container: HTMLElement): SceneHandle {
         build(tl, t0) {
           tl.fromTo(bar, { attr: { width: 0 } }, { attr: { width: bw }, duration: DUR.bar, ease: EASE.enter, immediateRender: true }, t0);
           typeIn(tl, val, '1.4%', t0 + DUR.bar * 0.7, 0.3);
-          typeIn(tl, note, 'adaptive attacks, best safeguards', t0 + DUR.bar * 0.7 + 0.12, 0.3);
+          typeIn(tl, note, 'Claude Opus 4.5, November 2025: adaptive attacks, best safeguards', t0 + DUR.bar * 0.7 + 0.12, 0.3);
         },
       },
     ],

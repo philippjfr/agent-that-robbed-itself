@@ -39,7 +39,7 @@ const slide: SlideDef = {
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';
-    h.textContent = 'Normalise Input Before the Guard Sees It';
+    h.textContent = 'Normalise input before the guard sees it';
     container.append(h);
     return scene(container);
   },

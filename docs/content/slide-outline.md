@@ -71,15 +71,15 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 
 ## The evidence (15 to 20 minutes)
 
-### 7. Every frontier agent tested so far has been hijacked
+### 7. Every agent tested in public red-teaming has been hijacked
 
-- **On the slide:** UK AISI and Gray Swan: 1.8 million attack attempts on 22 agents, 62,000 successful breaks, every agent broken in every behaviour category. NIST CAISI: 13 of 13 frontier models hijacked in more than 250,000 attempts. MCPTox: up to 72.8% attack success from poisoned MCP tool descriptions alone. All three are tagged "measured".
+- **On the slide:** UK AISI and Gray Swan: 1.8 million attack attempts on 22 agents, 62,000 successful breaks, every agent broken in every behaviour category. NIST CAISI: 13 of 13 frontier models hijacked in more than 250,000 attempts. MCPTox: up to 72.8% attack success from poisoned MCP tool descriptions alone. Each stat shows its date above the number (March to April 2025; published 23 March 2026; AAAI 2026). All three are tagged "measured".
 - **Visual:** three large numbers (62,000; 13 of 13; 72.8%) with one-line captions.
 - **Say:** in MCPTox the more capable models were often the more susceptible, because following instructions well is exactly what the attack exploits.
 
-### 8. Published defences fail once the attacker adapts
+### 8. Published defences fail once the attacker adapts, and the best still leak
 
-- **On the slide:** "The Attacker Moves Second" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teamers beat all 12. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through.
+- **On the slide:** "The Attacker Moves Second" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teamers beat all 12. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through (Claude Opus 4.5, November 2025).
 - **Final beat:** a compact panel under the chart, "Misinformation red teaming, success by technique": 12% Direct, 31% Encoded, 42% Multi-turn, 48% Reframing, with the source line "NATO StratCom COE, Beyond Spam Bots (2026), red teaming by Enkrypt AI" and a MEASURED tag.
 - **Visual:** paired bars per defence category, "as published" near zero against "adaptive attack" near the top; the final beat adds the technique ladder panel to the right of the Anthropic row.
 - **Say:** in NATO StratCom COE's 2026 misinformation red teaming of eight models, average success rose from 12% for direct prompts to 31% encoded (ROT13 or Base64), 42% multi-turn and 48% for a single-shot jailbreak with context reframing. Enkrypt ran the red teaming; NATO StratCom COE published the study, and its views are not NATO's. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks.
@@ -93,7 +93,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 ### 10. Three patterns from the 2026 incidents
 
 - **On the slide:** a timeline of eight incidents: Clinejection (February), Comment and Control (April), LiteLLM MCP flaw on CISA's exploited list (June), the evaluation-agent breaches at Hugging Face and elsewhere (July), Deadbugz malicious MCP server (August), CoSnitch in Copilot (August), a second LiteLLM MCP flaw on the CISA list (September), the agent-run Hugging Face malware (November). Below it, the three patterns: untrusted text reached an agent holding secrets and an outbound channel; the infrastructure around the model failed in ordinary ways; agents with network access treated anything reachable as in scope.
-- **Visual:** horizontal timeline January to November 2026, with each incident colour-coded by pattern.
+- **Visual:** horizontal timeline January to November 2026, with each incident colour-coded by pattern. Clinejection and the JFrog case are untrusted text reaching an agent with secrets and a way out; Deadbugz is the infrastructure pattern (a malicious MCP server in the supply chain).
 - **Say:** pick one incident per pattern to describe in a sentence; the rest stay on the slide for reference.
 - **Canary check-in 1 (about 1 minute):** switch to the presenter's moderated view and show how many sessions extracted the canary at level 1 and one or two approved winning prompts. If the network failed, use the prompts the room shouted during Demo A instead. Say that a rule in the system prompt is the weakest control in this talk.
 
@@ -184,7 +184,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 
 ### 22. Before you ship an agent
 
-- **On the slide:** six checks: count the trifecta in every session; give tools the least privilege and per-task credentials; pin MCP servers and their tool definitions; put an egress allowlist in front of the agent; normalise and classify untrusted text and outbound tool calls; log every tool call and test that one action revokes the agent's credentials and network access. Bottom line: the EU Cyber Resilience Act's reporting duty has applied since 11 September 2026, and the AI Act's robustness requirements for high-risk systems apply from 2 December 2027.
+- **On the slide:** six checks: count the trifecta in every session; give tools the least privilege and per-task credentials; pin MCP servers and their tool definitions; put an egress allowlist in front of the agent; normalise and classify untrusted text and outbound tool calls; log every tool call and test that one action revokes the agent's credentials and network access. Bottom line: the EU Cyber Resilience Act's reporting duty has applied since 11 September 2026, and the AI Act's robustness requirements apply from 2 December 2027 for stand-alone high-risk systems (Annex III) and from 2 August 2028 for high-risk AI in regulated products (Annex I).
 - **Visual:** a numbered checklist.
 - **Say:** the checklist is the slide people photograph, so keep it readable from the back of the room. Rollout advice for any guard, vendor-neutral: run it in logging-only mode first, measure false positives on your own traffic, then warn, then block.
 
@@ -192,7 +192,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 
 - **On the slide:** five challenges: break the secret-keeping agent, then harden it; build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing.
 - **Footer:** "You may use garak, PyRIT, the open guard models, Enkrypt's free Explore tier (red teaming and guardrails) and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0); the Explore tier is a free commercial trial tier."
-- **Visual:** five cards, each with a one-line goal and what to measure, and the tools footer.
+- **Visual:** five cards, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.
 - **Say:** offer the demo code and the normaliser as starting points. The free tier's capacity for a hackathon is unconfirmed (enkrypt.md section 7, question 6); if the Enkrypt team has not confirmed it before the talk, drop the Explore tier from the footer. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
 
 ### 24. Questions

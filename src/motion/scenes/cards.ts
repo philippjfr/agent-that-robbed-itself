@@ -46,6 +46,8 @@ export interface CardsSpec {
   segments?: CardSegment[];
   /** Line under the cards, shown with the last card. */
   footer?: { text: string; source?: string; evidence?: EvidenceKind; /** Second, untagged line below. */ note?: string };
+  /** Final beat: the cards dim and this sentence takes the centre of the slide. */
+  closing?: string;
   top?: number;
   gap?: number;
   headingSize?: number;
@@ -210,6 +212,27 @@ export function cards(spec: CardsSpec): (container: HTMLElement) => SceneHandle 
         build(tl, t0);
         enterTween(tl, inner, t0 + DUR.enter, { y: 8 });
       };
+    }
+
+    if (spec.closing) {
+      const { inner } = placed(stage.layers.overlay, AREA.x0, 0, 'card-closing');
+      hideNow(inner);
+      const w = AREA.x1 - AREA.x0;
+      const lines = wrap(spec.closing, 'heading', 56, w - 160);
+      const lh = 72;
+      const y0 = 600 - (lines.length * lh) / 2;
+      const bg = el('rect', { x: 0, y: y0 - lh / 2 - 40, width: w, height: (lines.length - 1) * lh + lh + 80, rx: 16 }, inner);
+      bg.style.fill = v(spec.surface === 'light' ? '--white' : '--panel-dark');
+      bg.style.stroke = v(spec.surface === 'light' ? '--neutral-200' : '--panel-dark-stroke');
+      lines.forEach((l, k) => text(inner, l, { x: w / 2, y: y0 + k * lh, font: 'heading', size: 56, weight: 600, fill: v(st.text), anchor: 'middle' }));
+      const nodes = stage.layers.nodes;
+      beats.push({
+        id: 'closing',
+        build: (tl, t0) => {
+          tl.to(nodes, { opacity: 0.2, duration: DUR.state, ease: EASE.state }, t0);
+          enterTween(tl, inner, t0 + DUR.state / 2, { y: 16 });
+        },
+      });
     }
 
     return createScene({ el: stage.svg, beats, onDestroy: () => stage.svg.remove() });

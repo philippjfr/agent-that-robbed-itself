@@ -4,7 +4,7 @@ import { table } from '../motion/scenes/table';
 const TITLE = 'MCP has the security problems of any package ecosystem';
 
 const scene = table({
-  surface: 'light',
+  surface: 'dark',
   top: 256,
   lead: 'The last two slides covered poisoned tool descriptions and rug pulls. Three more threats follow.',
   columns: [
@@ -50,7 +50,7 @@ const scene = table({
 const slide: SlideDef = {
   id: '16-mcp-ecosystem',
   title: TITLE,
-  surface: 'light',
+  surface: 'dark',
   archetype: 'table',
   notes:
     'Slides 16a and 16b showed how a tool description can carry instructions and how a server can change its definitions after approval; this table adds the threats that look like any other package ecosystem. Approving an MCP server once is not enough, because the server can change after approval. Scanners for MCP servers include Snyk Agent Scan, Cisco MCP Scanner and Enkrypt\'s MCP Hub. Enkrypt scanned 268,000 tools on 25,000 public MCP servers, June to August 2026, and reported vulnerabilities in 73% of servers (VENDOR-REPORTED, Dealroom, August 2026); the definition of a vulnerability is Enkrypt\'s own.',

@@ -68,7 +68,7 @@
   "title": "Demo A: the lethal trifecta in 30 lines (6 minutes)",
   "surface": "dark",
   "archetype": "demo",
-  "notes": "the allowlist fix works against attacks nobody has written yet, while the classifier only catches the ones it was trained to recognise.",
+  "notes": "the allowlist fix does not depend on recognising the attack, while the classifier only catches the ones it was trained to recognise. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy.",
   "body": "the three steps you will show: a Pydantic AI agent summarises a document and leaks a fake key to a local listener; an egress allowlist stops the leak even though the injection still reaches the model; a guard on tool outputs flags the document."
  },
  {

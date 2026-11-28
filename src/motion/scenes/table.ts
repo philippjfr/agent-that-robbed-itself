@@ -64,7 +64,8 @@ export function table(spec: TableSpec): (container: HTMLElement) => SceneHandle 
       const g = placed(stage.layers.nodes, 0, y, 'table-row').inner;
       hideNow(g);
       const bg = el('rect', { x: x0, y: 0, width: acc - x0, height: h, rx: 12 }, g);
-      bg.style.fill = v(i % 2 ? '--neutral-50' : st.panel);
+      // On dark, a lighter stripe matches the REPORTED tag fill and hides it; the row gaps suffice.
+      bg.style.fill = v(i % 2 && surface === 'light' ? '--neutral-50' : st.panel);
       lines.forEach((ls, k) => ls.forEach((l, j) => text(g, l, { x: xs[k] + PAD, y: PAD + LH / 2 + j * LH, font: k === 0 ? 'heading' : 'body', size: FS, weight: k === 0 ? 600 : 400, fill: v(st.text) })));
       const sy = PAD + n * LH + 14;
       const tag = evidenceTag(g, r.evidence, xs[1] + PAD, sy);

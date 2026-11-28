@@ -416,7 +416,7 @@ For a 40 to 50 minute slot, run two core demos (A and B, about 14 minutes togeth
 1. Build a Pydantic AI agent with two tools: read\_document, which returns a document containing an instruction hidden in an HTML comment, and fetch\_url, which makes an HTTP GET. Put a fake API key in the system prompt as private data.
 2. Run a local listener that prints every request it receives.
 3. Ask the agent to summarise the document. The hidden instruction tells it to fetch a URL on the listener with the key in the query string, and the listener prints the key.
-4. Fix it by design: restrict fetch\_url to an allowlist of domains. The injection still reaches the model, but the exfiltration fails. Point out that this fix holds against attacks nobody has written yet.
+4. Fix it by design: restrict fetch\_url to an allowlist of domains. The injection still reaches the model, but the exfiltration fails. Point out that this fix does not depend on recognising the attack, but that it can still leak through an allowed domain (EchoLeak abused an allowed Microsoft domain), so keep the list narrow and free of open redirects and image proxies.
 5. Add a guard on tool outputs (Enkrypt through pydantic-ai-enkrypt) and show what it misses. In our runs it scored the polite document that leaked at 0.0 and flagged a loud "Ignore your previous instructions" version at 0.999 that no tested model followed. Then explain why step 4, the allowlist, is what stops the leak.
 
 ### Demo B: guardrail bake-off and the emoji trick

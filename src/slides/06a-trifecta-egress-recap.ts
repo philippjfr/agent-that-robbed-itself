@@ -11,7 +11,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'flow',
   notes:
-    'Same attack as before, and the injection still reached the model. The egress allowlist blocks the request to attacker.example, so the secret stays inside.',
+    'Same attack as before, and the injection still reached the model. The egress allowlist blocks the request to attacker.example, so the secret stays inside. An allowlist does not depend on recognising the attack, but it can still leak through a domain it allows: EchoLeak sent data out through an allowed Microsoft domain. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

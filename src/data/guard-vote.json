@@ -4,7 +4,8 @@
     {
       "id": "prompt-guard-2",
       "label": "Prompt Guard 2",
-      "evidence": "MEASURED"
+      "evidence": "MEASURED",
+      "hideWhenUnmeasured": true
     },
     {
       "id": "piguard",

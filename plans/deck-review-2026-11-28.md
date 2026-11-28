@@ -69,3 +69,23 @@ Risks: venue Wi-Fi for OpenAI, Enkrypt and the hosted canary; Enkrypt rate limit
 ### What an expert or hostile audience would challenge
 
 "Your MEASURED tags are on incident reports and a taxonomy, so what do they mean?" (issue 4). "Your frontier numbers are from 2025 models." (issue 9). "You told us classifiers fail, then sold us one on slide 21." (issue 6). "The Rule of Two does not help when the private data is the user's own request." Prepare an answer on how the rule applies when untrusted input and the sensitive data are the same document. "Egress allowlists do not stop exfiltration through allowed domains, for example a GitHub comment or an image URL on an allowlisted CDN." EchoLeak itself abused an allowed Microsoft domain; say this on 06a or the claim that the allowlist "works against attacks nobody has written yet" is overstated. "CaMeL's 77% is on AgentDojo, a benchmark, with significant engineering cost." Present it as such on 20. "Why gpt-4o-mini in the demo in December 2026?" Have an answer (cheap, reproducible, and the newer models resisted the loud version but not the polite one). "Is the JFrog attribution to an autonomous agent solid?" JFrog says high confidence, not certainty; the cold open caption handles this, but 03 states it as fact.
+
+## Status after fixes (28 November 2026)
+
+| Commit | Addressed |
+| --- | --- |
+| d716b54 Replace demo and canary placeholders; drop Demo C from the deck order | Issue 1 |
+| 7639d96 Reframe Demo A step 3 around the measured guard miss; add on-stage fallback rules | Issue 3, demo fallback rule |
+| 5af864a Make evidence tags consistent and pin model variants | Issues 4 and 10 |
+| 071fa0e Neutralise vendor styling and make the disclosure readable | Issues 6 and 7 |
+| cd29401 Finish incident timeline, date stale evidence and fix visual nits | Issues 8 and 9, title case, smaller visual nits |
+| 9a17b94 Cut the main path to 45 minutes | Issue 2, narrative cuts |
+| Address remaining review findings (this commit) | 15a header overlap and caption overflow; Prompt Guard 2 column hidden until measured (issue 5); egress allowlist code on 06 notes and in demos/README.md; Challenge 2 test set in demos/data/challenge2-prompts.json; Rule of Two session definition and same-document answer; allowlist claims qualified with the EchoLeak allowed-domain caveat; README fallback conflict; 02 layout; 16 on the dark surface; Expected questions in slide-outline.md |
+
+Still open:
+
+- Prompt Guard 2 verdicts are pending Meta access. The 15a column reappears automatically once its verdicts are in src/data/guard-vote.json.
+- QR code and canary URL on 01a and 24 are still marked TODO until the hosted URL and public repo exist.
+- postmark-mcp on slide 16 cites "release history on npm" and needs a proper source citation.
+- Questions for the Enkrypt team (Explore tier capacity for the hackathon, enkrypt.md section 7) are unanswered.
+- PwC network approval for the hosted canary and API calls on the venue network is not confirmed.

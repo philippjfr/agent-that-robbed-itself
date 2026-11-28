@@ -6,7 +6,9 @@ const TITLE = 'Coding agents now act with nobody reviewing each step';
 const scene = cards({
   surface: 'dark',
   cols: 3,
-  top: 280,
+  top: 320,
+  headingSize: 40,
+  bodySize: 32,
   segments: [
     { label: 'What the agent reads', span: 2, color: '--lilac-500', icon: 'file-text' },
     { label: 'What the agent holds', span: 1, color: '--green-400', icon: 'key-round' },

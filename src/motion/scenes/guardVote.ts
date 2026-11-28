@@ -86,7 +86,8 @@ export function guardVote(spec: GuardVoteSpec): (container: HTMLElement) => Scen
     const grid = placed(L, 0, 0, 'vote-grid').inner;
     hideNow(grid);
     cols.forEach((c, i) => {
-      const lines = wrap(c, 'heading', 22, COL_W - 12);
+      // An explicit newline in a label sets the break; otherwise wrap to the column.
+      const lines = c.includes('\n') ? c.split('\n') : wrap(c, 'heading', 22, COL_W - 12);
       lines.forEach((l, j) => text(grid, l, { x: colX(i), y: HEAD_Y + 14 + j * 28, font: 'heading', size: 22, weight: 500, fill: v(i === 0 ? '--green-400' : '--white'), anchor: 'middle' }));
     });
     // A full-size tag is wider than a column, so vendor-reported columns get a footnote instead.

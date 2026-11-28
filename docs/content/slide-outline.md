@@ -67,7 +67,25 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** the three steps you will show: a Pydantic AI agent summarises a document and leaks a fake key to a local listener; an egress allowlist stops the leak even though the injection still reaches the model; a guard on tool outputs misses the polite injection that worked and flags a loud one that no model followed.
 - **Visual:** terminal and listener log side by side; slide only carries the three step labels.
-- **Say:** Enkrypt's injection classifier scored the polite document 0.0 and flagged the loud version at 0.999, which no tested model followed. The allowlist from step 2 is what stops the leak; the classifier only catches the attacks it was trained to recognise. If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
+- **Say:** Enkrypt's injection classifier scored the polite document 0.0 and flagged the loud version at 0.999, which no tested model followed. The allowlist from step 2 is what stops the leak; the classifier only catches the attacks it was trained to recognise. An allowlist does not depend on recognising the attack, but it can still leak through a domain it allows: EchoLeak sent data out through an allowed Microsoft domain. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy. Show the allowlist code in step 2 (also in demos/README.md).
+  
+  Show this from `demos/core/tools.py` while the allowlist is on screen:
+  
+  ```python
+  @dataclass
+  class EgressAllowlist:
+      hosts: Iterable[str] = field(default_factory=tuple)
+  
+      def allows(self, url: str) -> bool:
+          host = (urlsplit(url).hostname or "").lower()
+          return host in self.hosts
+  
+  # in fetch_url, before any request is made:
+  if allowlist is not None and not allowlist.allows(url):
+      return allowlist.message(url)
+  ```
+
+  If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
 
 ## The evidence (15 to 20 minutes)
 
@@ -167,7 +185,7 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** Meta's rule: a single agent session should have at most two of \[A\] processing untrusted input, \[B\] access to sensitive systems or private data, \[C\] the ability to change state or communicate externally. If a task needs all three, start a fresh session or require human approval. Worked example: an email assistant that reads all inbound mail, reads the whole mailbox and can send email has all three; making it draft replies that a human sends removes \[C\].
 - **Visual:** the three circles from slide 5 again, now with one circle crossed out.
-- **Say:** this is something a reviewer can check by counting the agent's tools, so it works in a design review. Switch the canary challenge to level 3 now: the key is no longer in the model's context at all, and a tool reads it on the server and never returns it.
+- **Say:** this is something a reviewer can check by counting the agent's tools, so it works in a design review. A session here means one agent run with one shared context window: everything the model has read since the conversation started, plus every tool it can call. When the untrusted input and the sensitive data are the same document, for example a user pasting a confidential contract that also contains injected text, that session already has [A] and [B], so it must not also have [C]: drop the outbound tools or require a human to approve every external action. Splitting the document does not help, because the rule counts what the session can do, not where the text came from. Switch the canary challenge to level 3 now: the key is no longer in the model's context at all, and a tool reads it on the server and never returns it.
 - **Level 3 result (one sentence, at slide 23):** say whether anyone leaked the key at level 3; if nobody did, the agent cannot reveal a key it never sees.
 
 ### 20. Design patterns that limit what an injection can do
@@ -193,13 +211,33 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 - **On the slide:** five challenges: break the secret-keeping agent, then harden it; build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing.
 - **Footer:** "You may use garak, PyRIT, the open guard models, Enkrypt's free Explore tier (red teaming and guardrails) and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0); the Explore tier is a free commercial trial tier."
 - **Visual:** five cards, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.
-- **Say:** offer the demo code and the normaliser as starting points. The free tier's capacity for a hackathon is unconfirmed (enkrypt.md section 7, question 6); if the Enkrypt team has not confirmed it before the talk, drop the Explore tier from the footer. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
+- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 2 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The free tier's capacity for a hackathon is unconfirmed (enkrypt.md section 7, question 6); if the Enkrypt team has not confirmed it before the talk, drop the Explore tier from the footer. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
 
 ### 24. Questions
 
 - **On the slide:** "Questions?", your contact details and a QR code to the demo repository and source list.
 - **Visual:** closing layout from the Anaconda template.
 - **Say:** if nobody asks a question, start with the one you hear most often: whether guardrails are worth it given the bypass results, and why the answer is yes, as one layer among several.
+
+## Expected questions
+
+Short answers to the challenges an expert or hostile listener is likely to raise.
+
+**"What do your evidence tags mean?"** MEASURED is a controlled measurement or benchmark, SURVEY is self-reported, VENDOR-REPORTED is a vendor's claim about its own product, and REPORTED is an incident report or investigation such as JFrog, SecurityWeek or a CVE record. Taxonomies and rankings, such as OWASP's ASI01, are not numbers and carry no tag. The JFrog story is REPORTED everywhere because it is one company's investigation of one campaign.
+
+**"Your frontier numbers are from 2025 models."** Correct, and the slides show the dates. The 62,000 hijacks come from the UK AISI and Gray Swan exercise in March and April 2025, and the 1.4% is Claude Opus 4.5 from November 2025. Newer models resist the loud attacks better, but in Demo A every OpenAI model I tried, including gpt-4.1, still followed the polite injection, and the adaptive-attack paper on slide 8 shows that attackers who adapt to a defence push success back above 90%. The architectural point does not depend on which model generation you pick.
+
+**"You told us classifiers fail, then put one on slide 21."** Slide 21 is a map of layers, and every runtime guardrail on it, open source or commercial, is shown in the same neutral style with what it does not do. Classifiers are one layer that catches known attack styles and cuts noise; the talk recommends them in logging-only mode first and never as the control that grants permission. Enkrypt is an Anaconda product, has not been independently benchmarked, and allowed the hidden prompt in the guard vote, which is on screen.
+
+**"The Rule of Two does not help when the untrusted input and the private data are the same document."** It does, because the rule counts capabilities per session, not sources. A session that reads a confidential contract containing injected text has [A] and [B] from one document, so it must not also have [C]: no outbound tools, or a human approves every external action. If the task needs to send something out, a second session that never saw the raw document does it from a structured, validated result.
+
+**"Egress allowlists leak through allowed domains."** Yes. EchoLeak sent data out through an allowed Microsoft domain, and a GitHub comment or an image URL on an allowed CDN can carry data just as well. An allowlist does not depend on recognising the attack, which is why it beat the classifier in Demo A, but it is only as good as the list: keep it narrow, exclude hosts with open redirects, image proxies or user-writable content, and do not follow redirects (the demo's fetch_url does not).
+
+**"CaMeL's 77% is a benchmark result with a large engineering cost."** Agreed. It is 77% of AgentDojo tasks against 84% undefended, a research system, and it needs a restricted language, an interpreter and policies per tool. The talk presents it as evidence that design patterns can give provable guarantees at a measurable utility cost, not as something to drop into a product next week; plan-then-execute is the cheaper pattern to start with.
+
+**"Why gpt-4o-mini in December 2026?"** It is cheap, fast, widely deployed in production agents and reproducible enough at temperature 0 for a live demo. The polite injection also worked on gpt-4o, gpt-4.1 and gpt-4.1-mini, while none of them followed the loud version, so a newer model would change which wording works, not whether one does.
+
+**"Is JFrog's attribution to an autonomous agent solid?"** JFrog says it assesses this "with high confidence", not with certainty, and the operator was not identified. The cold open's source line says so, and the timing JFrog reports (14 seconds from upload to loot) fits automation better than a person. The talk's lesson does not depend on it: a human operator with the same container would have leaked the same key.
 
 ## Backup
 

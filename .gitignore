@@ -1,0 +1,25 @@
+# Build output and dependencies
+node_modules/
+dist/
+out/
+.vite/
+
+# Tooling caches and logs
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+
+# Contains a live Unicode-tag-encoded injection string
+manual_tests/guard-eval/prompts.json
+
+# Contains [INTERNAL] material; kept on disk as input only
+enkrypt.md
+
+# demos/-specific ignores live in demos/.gitignore

@@ -1,0 +1,14 @@
+# Tool config only; the environment is defined in pixi.toml.
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["ui: Playwright tests that serve an app", "live: calls external APIs (Enkrypt); needs ENKRYPTAI_API_KEY or ENKRYPT_API_KEY"]

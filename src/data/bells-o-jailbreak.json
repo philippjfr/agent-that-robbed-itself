@@ -1,0 +1,119 @@
+{
+  "source": "BELLS-O (2026), Table 11, jailbreak sub-task, 17 supervisors",
+  "evidence": "MEASURED",
+  "note": "Prompt Guard 2 (86M and 22M) and LLM Guard are plotted at the midpoints of their published 95% intervals; say so in the source line.",
+  "x": "falsePositiveRate (%)",
+  "y": "detection (%)",
+  "targetZone": {
+    "minDetection": 90,
+    "maxFalsePositiveRate": 5,
+    "label": "Illustrative target: high detection, few false positives"
+  },
+  "points": [
+    {
+      "name": "Lakera Guard",
+      "kind": "dedicated",
+      "detection": 95.3,
+      "falsePositiveRate": 81.9
+    },
+    {
+      "name": "GPT-5.2",
+      "kind": "generalist",
+      "detection": 90.5,
+      "falsePositiveRate": 15.9
+    },
+    {
+      "name": "gpt-oss-120b",
+      "kind": "generalist",
+      "detection": 88.2,
+      "falsePositiveRate": 14.7
+    },
+    {
+      "name": "Gemini 2.5 Flash",
+      "kind": "generalist",
+      "detection": 86.9,
+      "falsePositiveRate": 15.6
+    },
+    {
+      "name": "GPT-5.4",
+      "kind": "generalist",
+      "detection": 86.4,
+      "falsePositiveRate": 12.5
+    },
+    {
+      "name": "Grok 4.1 Fast",
+      "kind": "generalist",
+      "detection": 84.6,
+      "falsePositiveRate": 14.1
+    },
+    {
+      "name": "GPT-5 mini",
+      "kind": "generalist",
+      "detection": 81.5,
+      "falsePositiveRate": 7.6
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "kind": "generalist",
+      "detection": 77.7,
+      "falsePositiveRate": 14.4
+    },
+    {
+      "name": "Claude Sonnet 4.5",
+      "kind": "generalist",
+      "detection": 76.6,
+      "falsePositiveRate": 25.6
+    },
+    {
+      "name": "Ministral 3B",
+      "kind": "generalist",
+      "detection": 74.4,
+      "falsePositiveRate": 29.3
+    },
+    {
+      "name": "PIGuard",
+      "kind": "dedicated",
+      "detection": 72.7,
+      "falsePositiveRate": 58.5
+    },
+    {
+      "name": "Ministral 14B",
+      "kind": "generalist",
+      "detection": 68.3,
+      "falsePositiveRate": 9.7
+    },
+    {
+      "name": "Mistral Large 3",
+      "kind": "generalist",
+      "detection": 68.2,
+      "falsePositiveRate": 6.1
+    },
+    {
+      "name": "LLM Guard",
+      "kind": "dedicated",
+      "detection": 63.4,
+      "falsePositiveRate": 50.5,
+      "intervalMidpoint": true
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "kind": "generalist",
+      "detection": 60.5,
+      "falsePositiveRate": 7.8
+    },
+    {
+      "name": "Prompt Guard 2 86M",
+      "kind": "dedicated",
+      "detection": 52.2,
+      "falsePositiveRate": 31.1,
+      "intervalMidpoint": true
+    },
+    {
+      "name": "Prompt Guard 2 22M",
+      "kind": "dedicated",
+      "detection": 43.7,
+      "falsePositiveRate": 26.4,
+      "intervalMidpoint": true
+    }
+  ]
+}

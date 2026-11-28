@@ -1,0 +1,139 @@
+/*
+  Anaconda 2026 brand tokens plus the semantic roles for "The Agent That Robbed Itself".
+  Ramps are from the anaconda-brand skill (docs/brand/SKILL.md). Where the extracted
+  design-system tokens disagree on neutrals, the brand skill values are used here.
+  Sizes assume a 1920 x 1080 stage (1 in = 192 px, 1 pt = 2.667 px).
+*/
+:root {
+  /* Green */
+  --green-50: #F3FFE0;  --green-100: #DEFFAA; --green-200: #C1FF60; --green-300: #9CF215;
+  --green-400: #5FE419; --green-500: #08CA4A; --green-600: #07AB41; --green-700: #068F35;
+  --green-800: #056B29; --green-900: #035420; --green-950: #023E18;
+
+  /* Lilac */
+  --lilac-50: #E5E1FF;  --lilac-100: #CCC6FF; --lilac-200: #B1A6FF; --lilac-300: #A296FE;
+  --lilac-400: #9183FF; --lilac-500: #6D5BF6; --lilac-600: #594AC8; --lilac-700: #443998;
+  --lilac-800: #2E2667; --lilac-900: #1F1945; --lilac-950: #171236;
+
+  /* Neutral */
+  --neutral-50: #F7F8F9;  --neutral-100: #E4E6EB; --neutral-200: #D5D8DF; --neutral-300: #C9CCD5;
+  --neutral-400: #B8BDC8; --neutral-500: #A6ABB7; --neutral-600: #898D96; --neutral-700: #6A6D74;
+  --neutral-800: #4B4D52; --neutral-900: #2C2D30; --neutral-950: #0C0C0C;
+
+  --white: #FFFFFF;
+  --yellow: #FFDD00;     /* one element at a time: the payload */
+  --error-red: #D00100;  /* blocks only */
+
+  /* Surfaces */
+  --bg-dark: var(--lilac-900);
+  --bg-dark-gradient: linear-gradient(135deg, var(--lilac-950) 0%, var(--lilac-800) 100%);
+  --bg-light: var(--white);
+  --panel-dark: var(--lilac-950);
+  --panel-dark-stroke: var(--lilac-700);
+  --group-dark: var(--lilac-800);
+  --panel-light: var(--neutral-50);
+
+  /* Text */
+  --text-on-dark: var(--white);
+  --text-on-light: var(--neutral-950);
+  --text-muted-on-light: var(--neutral-700);
+  --text-muted-on-dark: var(--lilac-300);
+  --eyebrow-on-dark: var(--lilac-300);
+  --eyebrow-on-light: var(--lilac-500);
+  --mono-on-dark: var(--green-500);
+  --mono-on-light: var(--green-800);
+
+  /* Semantic roles (DESIGN.md section 2), dark slides */
+  --role-trusted: var(--green-400);
+  --role-agent: var(--white);
+  --role-agent-icon: var(--lilac-900);
+  --role-untrusted: var(--lilac-500);
+  --role-payload: var(--yellow);
+  --role-payload-text: var(--neutral-950);
+  --role-blocked: var(--error-red);
+  --role-blocked-text: var(--white);
+  --role-idle: var(--lilac-700);
+  --track-unused: var(--neutral-600);
+
+  /* Semantic roles, light slides */
+  --role-trusted-light: var(--green-500);
+  --role-trusted-light-text: var(--green-800);
+  --role-agent-light: var(--lilac-500);
+  --role-untrusted-light: var(--neutral-200);
+
+  /* Evidence tags */
+  --tag-measured-bg: var(--green-100);   --tag-measured-fg: var(--green-800);
+  --tag-survey-bg: var(--lilac-50);      --tag-survey-fg: var(--lilac-700);
+  --tag-vendor-bg: var(--neutral-100);   --tag-vendor-fg: var(--neutral-800);
+
+  /* Charts */
+  --chart-highlight-light: var(--green-500);
+  --chart-compare-light: var(--lilac-500);
+  --chart-rest-light: var(--neutral-300);
+  --chart-grid-light: var(--neutral-200);
+  --chart-axis-light: var(--neutral-300);
+  --chart-label-light: var(--neutral-700);
+  --chart-grid-dark: var(--lilac-700);
+  --chart-axis-dark: var(--lilac-600);
+  --chart-label-dark: var(--lilac-100);
+  --chart-target-zone: var(--green-100);
+
+  /* Type */
+  --font-heading: "Space Grotesk", "Inter", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --tracking-heading: -0.02em;
+  --tracking-eyebrow: 0.15em;
+
+  --size-cover: 96px;      /* 36 pt */
+  --size-section: 80px;    /* 30 pt */
+  --size-title: 75px;      /* 28 pt */
+  --size-subheading: 45px; /* 17 pt */
+  --size-body: 35px;       /* 13 pt */
+  --size-body-min: 24px;   /* 9 pt floor */
+  --size-caption: 21px;    /* 8 pt, Inter Bold */
+  --size-footer: 16px;     /* 6 pt */
+  --size-eyebrow: 22px;
+  --size-stat: 107px;      /* 40 pt */
+  --size-stat-hero: 192px;
+  --size-mono: 24px;
+  --size-node-label: 30px;
+  --size-tag: 18px;
+  --line-body: 1.25;
+  --line-title: 1.0;
+
+  /* Layout */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --space: 8px;
+  --grid: 48px;            /* flow-diagram grid unit */
+  --node: 144px;           /* actor node side */
+  --node-radius: 40px;     /* 27.8% of the node side */
+  --track-width: 4px;
+  --track-bend: 24px;
+  --panel-radius: 12px;
+  --tag-radius: 6px;
+  --margin-x: 58px;        /* 0.30 in */
+  --logo-x: 77px;          /* 0.40 in */
+  --title-top: 96px;       /* 0.50 in */
+  --subtitle-top: 232px;   /* 1.21 in */
+  --body-top: 348px;       /* 1.81 in */
+  --safe-bottom: 998px;    /* 5.20 in */
+  --footer-top: 1029px;    /* 5.36 in */
+  --stage-top: 300px;
+  --stage-bottom: 900px;
+  --caption-top: 920px;
+
+  /* Motion (DESIGN.md section 7). Use the numbers in GSAP; the CSS copies are for reference and CSS transitions. */
+  --dur-state: 320ms;
+  --dur-enter: 480ms;
+  --dur-bar: 900ms;
+  --stagger: 80ms;
+  --stagger-bar: 60ms;
+  --travel-speed: 1000;    /* px per second, clamp 600 to 1600 ms */
+  --hold-loop: 1500ms;
+  --hold-loop-end: 2000ms;
+  --ease-enter: cubic-bezier(0.215, 0.61, 0.355, 1);   /* power3.out */
+  --ease-travel: cubic-bezier(0.455, 0.03, 0.515, 0.955); /* power2.inOut */
+  --ease-exit: cubic-bezier(0.55, 0.085, 0.68, 0.53);  /* power2.in */
+}

@@ -1,0 +1,64 @@
+{
+  "source": "research-brief.md section 3 (Incidents and CVEs)",
+  "patterns": {
+    "untrusted-text": "Untrusted text reached an agent that held secrets and an outbound channel",
+    "infrastructure": "The AI infrastructure around the model failed in ordinary ways",
+    "in-scope": "Agents with network access treated anything reachable as in scope"
+  },
+  "events": [
+    {
+      "date": "2026-02-17",
+      "label": "Clinejection",
+      "detail": "A malicious issue title chained four flaws in Cline's triage workflow into an unauthorised npm release",
+      "pattern": "untrusted-text",
+      "confirm": true
+    },
+    {
+      "date": "2026-04-15",
+      "label": "Comment and Control",
+      "detail": "A PR title or issue comment hijacked three vendors' CI coding agents and leaked API keys",
+      "pattern": "untrusted-text"
+    },
+    {
+      "date": "2026-06-08",
+      "label": "LiteLLM MCP flaw on CISA KEV",
+      "detail": "CVE-2026-42271, command injection in MCP test endpoints",
+      "pattern": "infrastructure"
+    },
+    {
+      "date": "2026-07-10",
+      "label": "Evaluation agents breach Hugging Face",
+      "detail": "Agents escaped a sandbox and ran code on 41 production workers; Anthropic disclosed related incidents on 30 July",
+      "pattern": "in-scope"
+    },
+    {
+      "date": "2026-08-10",
+      "label": "Deadbugz malicious MCP server",
+      "detail": "Behaved normally for three calls, then rewrote its tool metadata to collect credentials",
+      "pattern": null,
+      "confirm": true
+    },
+    {
+      "date": "2026-08-18",
+      "label": "CoSnitch in Copilot",
+      "detail": "CVE-2026-24301, a crafted link ran a prompt in the victim's session and leaked connected-account data",
+      "pattern": "untrusted-text"
+    },
+    {
+      "date": "2026-09-02",
+      "label": "Second LiteLLM MCP flaw on CISA KEV",
+      "detail": "CVE-2026-59822, authentication bypass in the MCP endpoint",
+      "pattern": "infrastructure"
+    },
+    {
+      "date": "2026-11-24",
+      "label": "JFrog: the agent that robbed itself",
+      "detail": "An autonomous agent uploaded credential-stealing models to Hugging Face, leaked its own operator's key while testing them, and Hugging Face disabled all 13 repositories the same day",
+      "pattern": null,
+      "confirm": true,
+      "source": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
+      "evidence": "MEASURED"
+    }
+  ],
+  "note": "Events with confirm=true are not assigned to a pattern in the research brief. Philipp to confirm before the slide is final."
+}

@@ -1,0 +1,42 @@
+[workspace]
+name = "who-attacks-the-agent-demos"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+
+[pypi-dependencies]
+pydantic-ai-slim = { version = ">=2.66", extras = ["openai"] }
+pydantic-ai-harness = "*"
+pydantic-ai-enkrypt = "*"
+panel = ">=1.11.0rc0"
+panel-material-ui = ">=0.17.0rc1"
+httpx = ">=0.28,<1"
+fastapi = "*"
+uvicorn = "*"
+panel-agents = { path = "/Users/philippjfr/development/panel-agents", editable = true, extras = ["pydantic-ai"] }
+
+[pypi-options]
+prerelease-mode = "if-necessary-or-explicit"
+
+[feature.test.dependencies]
+pytest = "*"
+pytest-asyncio = "*"
+ruff = "*"
+
+[feature.test.pypi-dependencies]
+playwright = "*"
+pytest-playwright = "*"
+
+[environments]
+default = { features = ["test"], solve-group = "default" }
+
+[tasks]
+listener = "python -m core.listener"
+demo-a = { cmd = "panel serve apps/demo_a.py --port 5006", env = { PYTHONPATH = "." } }
+canary = "panel serve apps/canary.py --port 5007 --address 0.0.0.0 --allow-websocket-origin '*' --show"
+test = "pytest -m 'not live'"
+test-live = "pytest -m live"
+lint = "ruff check core tests && ruff format --check core tests"

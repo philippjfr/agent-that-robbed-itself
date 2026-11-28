@@ -1,0 +1,7 @@
+.pixi/
+.listener.jsonl
+__pycache__/
+.canary.sqlite*
+recordings/
+screenshots/
+manual_tests/*results*.json

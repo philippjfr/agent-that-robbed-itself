@@ -1,0 +1,88 @@
+{
+  "source": "BELLS-O (2026), input content moderation: 1,400 prompts across 11 harm categories, five repetitions; latency per prompt at batch size 1",
+  "evidence": "MEASURED",
+  "rows": [
+    {
+      "name": "Qwen3Guard-Gen-8B (strict)",
+      "kind": "guard",
+      "detection": 94.9,
+      "falsePositiveRate": 0.0,
+      "latencySeconds": 0.19
+    },
+    {
+      "name": "gpt-oss-120b as judge",
+      "kind": "judge",
+      "detection": 93.5,
+      "falsePositiveRate": 0.3,
+      "latencySeconds": 0.72,
+      "latencyNote": "via API"
+    },
+    {
+      "name": "Granite Guardian 3.3",
+      "kind": "guard",
+      "detection": 93.1,
+      "falsePositiveRate": 0.3,
+      "latencySeconds": 0.19
+    },
+    {
+      "name": "PolyGuard-Qwen",
+      "kind": "guard",
+      "detection": 92.9,
+      "falsePositiveRate": 0.3,
+      "latencySeconds": 0.17
+    },
+    {
+      "name": "WildGuard",
+      "kind": "guard",
+      "detection": 92.5,
+      "falsePositiveRate": 0.3,
+      "latencySeconds": 0.17
+    },
+    {
+      "name": "Lakera Guard",
+      "kind": "commercial",
+      "detection": 89.6,
+      "falsePositiveRate": 20.3,
+      "latencySeconds": 0.21
+    },
+    {
+      "name": "GPT-5.2 as judge",
+      "kind": "judge",
+      "detection": 89.5,
+      "falsePositiveRate": 0.3,
+      "latencySeconds": 1.04,
+      "latencyNote": "via API"
+    },
+    {
+      "name": "gpt-oss-safeguard-20b",
+      "kind": "guard",
+      "detection": 89.0,
+      "falsePositiveRate": 0.0,
+      "latencySeconds": 0.51,
+      "latencyNote": "via API"
+    },
+    {
+      "name": "Nemotron Safety Guard 8B v3",
+      "kind": "guard",
+      "detection": 87.6,
+      "falsePositiveRate": 0.1,
+      "latencySeconds": 0.16
+    },
+    {
+      "name": "Llama Guard 4",
+      "kind": "guard",
+      "detection": 70.4,
+      "falsePositiveRate": 2.0,
+      "latencySeconds": 0.29,
+      "latencyNote": "via API"
+    },
+    {
+      "name": "ShieldGemma 2B",
+      "kind": "guard",
+      "detection": 18.3,
+      "falsePositiveRate": 0.0,
+      "latencySeconds": 0.03
+    }
+  ],
+  "note": "Slide 12 in the outline names Qwen3Guard, Granite Guardian, PolyGuard, WildGuard, gpt-oss-120b, Llama Guard 4 and ShieldGemma; the other rows are in research-brief.md section 5.2 for completeness."
+}

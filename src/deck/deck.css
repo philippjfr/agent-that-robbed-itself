@@ -1,0 +1,65 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--lilac-950); }
+#deck { position: fixed; inset: 0; }
+
+.stage {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--stage-w); height: var(--stage-h);
+  transform-origin: center; overflow: hidden;
+}
+.slide {
+  position: absolute; inset: 0; overflow: hidden;
+  font-family: var(--font-body); font-size: var(--size-body); line-height: var(--line-body);
+}
+.slide--dark { background: var(--bg-dark); color: var(--text-on-dark); }
+.slide--gradient { background: var(--bg-dark-gradient); color: var(--text-on-dark); }
+.slide--light { background: var(--bg-light); color: var(--text-on-light); }
+.slide-content { position: absolute; inset: 0; }
+
+.chrome-logo { position: absolute; left: var(--logo-x); top: 33px; height: 33px; z-index: 10; }
+.chrome-footer, .chrome-number {
+  position: absolute; z-index: 10; font-family: var(--font-body); font-size: var(--size-footer);
+  line-height: 1.2;
+}
+.chrome-footer { left: 35px; top: var(--footer-top); font-weight: 500; }
+.chrome-number { right: 35px; top: 1022px; color: var(--neutral-500); }
+.slide--light .chrome-footer { color: var(--neutral-800); }
+.slide--dark .chrome-footer, .slide--gradient .chrome-footer { color: var(--neutral-400); }
+
+/* Shared slide typography; real slides may reuse these classes. */
+.slide-title {
+  position: absolute; left: var(--margin-x); top: var(--title-top); width: 1786px; margin: 0;
+  font-family: var(--font-heading); font-weight: 500; font-size: var(--size-title);
+  line-height: var(--line-title); letter-spacing: var(--tracking-heading);
+}
+.slide-title--cover { top: 260px; width: 1500px; font-size: var(--size-cover); }
+.slide-body {
+  position: absolute; left: var(--margin-x); top: var(--body-top); width: 1700px; margin: 0;
+  max-height: calc(var(--safe-bottom) - var(--body-top)); overflow: hidden;
+}
+.placeholder--cover .slide-body, .placeholder--closing .slide-body { top: 680px; color: var(--text-muted-on-dark); }
+.placeholder-tag {
+  position: absolute; right: var(--margin-x); top: 40px; font-family: var(--font-mono);
+  font-size: var(--size-tag); text-transform: uppercase; opacity: 0.6;
+}
+
+/* Print: every slide at final state, one per page. */
+@page { size: 1920px 1080px; margin: 0; }
+body.print { overflow: visible; height: auto; background: none; }
+body.print #deck { position: static; }
+body.print .stage { position: relative; left: 0; top: 0; transform: none !important; break-after: page; page-break-after: always; }
+@media print {
+  html, body { overflow: visible !important; height: auto !important; background: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Presenter */
+body.presenter { background: var(--lilac-950); color: var(--text-on-dark); font-family: var(--font-body); overflow: auto; }
+.pv { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto 1fr; gap: 16px; padding: 16px; height: 100vh; box-sizing: border-box; }
+.pv-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--lilac-700); border-radius: var(--panel-radius); }
+.pv-frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.pv-label { font-family: var(--font-heading); font-size: 14px; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--eyebrow-on-dark); margin: 0 0 6px; }
+.pv-side { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.pv-stats { display: flex; gap: 24px; font-family: var(--font-mono); font-size: 28px; }
+.pv-stats .over { color: var(--error-red); }
+.pv-notes { grid-column: 1 / -1; font-size: 28px; line-height: 1.35; overflow: auto; }
+.pv-notes h2 { font-family: var(--font-heading); font-weight: 500; font-size: 24px; margin: 0 0 8px; color: var(--text-muted-on-dark); }

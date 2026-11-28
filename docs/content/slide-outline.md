@@ -2,21 +2,21 @@
 
 Subtitle: What it teaches us about securing the agents we build.
 
-The talk runs 24 numbered slides plus a cold open (slide 0) and the canary challenge slide (1a) in 45 minutes, including about 14 minutes of demos. Demo C (slide 17) is dropped; slide 16's rug pull animation covers that point. The audience challenge "Steal the canary" runs alongside the talk with three check-ins (see plans/canary-challenge.md). Backup slide B1 (decision models) sits after slide 24 and is only shown if time allows or someone asks. Each slide lists its title, what goes on it, the visual, and a line on what to say.
+The talk runs 24 numbered slides plus a cold open (slide 0) and the canary challenge slide (1a) in 45 minutes, including about 14 minutes of demos. Demo C (slide 17) is dropped; slide 16's rug pull animation covers that point. The audience challenge "Steal the canary" runs alongside the talk with two check-ins (see plans/canary-challenge.md). Backup slides sit after slide 24 and are only shown if time allows or someone asks. Each slide lists its title, what goes on it, the visual, and a line on what to say.
 
 ## Timing budget
 
-| Part | Slides | Minutes |
-| --- | --- | --- |
-| Cold open, title and canary launch | 0, 1, 1a | 2.5 |
-| Opening and root cause, with Demo A | 2 to 6 | 12 |
-| Evidence, with canary check-in 1 | 7 to 10 | 5.5 |
-| Guardrail models, with Demo B, the guard vote and check-in 2 | 11 to 15 | 11 |
-| Agents, MCP and supply chain | 16, 18 | 4 |
-| What to build and close, with check-in 3 and the handover | 19 to 24 | 10 |
-| Total | | 45 |
+| Part | Slides | Beats | Minutes |
+| --- | --- | --- | --- |
+| Cold open, title and canary launch | 0, 1, 1a | 7 | 2.5 |
+| Opening and root cause, with Demo A | 2 to 6 | 24 | 11.5 |
+| Evidence, with canary check-in 1 | 7, 8, 10 | 12 | 4.5 |
+| Guardrail models, with Demo B (guard vote, evasion, normaliser) and check-in 2 | 11 to 15 | 33 | 12 |
+| Agents, MCP and supply chain | 16a, 16b, 16, 18 | 22 | 5 |
+| What to build and close, with the one-sentence check-in and the handover | 19 to 24 | 29 | 9.5 |
+| Total | 29 slides | 127 | 45 |
 
-The cold open, the canary slide and the three check-ins add about 5 minutes, recovered by dropping Demo C (5 minutes).
+The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slides, 151 clicks). Two canary check-ins take about 1 minute each (after slide 10 and after Demo B); at slide 23 the level 3 result is one sentence. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta, since Demo A shows the block live) and 9 (breached organisations). Demo C (slide 17) stays hidden.
 
 ## Opening and root cause (0 to 15 minutes)
 
@@ -84,7 +84,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 - **Visual:** paired bars per defence category, "as published" near zero against "adaptive attack" near the top; the final beat adds the technique ladder panel to the right of the Anthropic row.
 - **Say:** in NATO StratCom COE's 2026 misinformation red teaming of eight models, average success rose from 12% for direct prompts to 31% encoded (ROT13 or Base64), 42% multi-turn and 48% for a single-shot jailbreak with context reframing. Enkrypt ran the red teaming; NATO StratCom COE published the study, and its views are not NATO's. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks.
 
-### 9. Breached organisations report the same thing
+### 9. Breached organisations report the same thing (backup, after slide 24)
 
 - **On the slide:** IBM Cost of a Data Breach 2026, tagged "survey" (602 breached organisations, March 2025 to February 2026): one in four malicious breaches was AI-enabled, up 56%, at USD 6 million on average. More than 20% reported a breach of their own AI models or applications, up from 13%. The most common causes were compromised APIs, apps or plug-ins and cloud misconfiguration, at 27% each.
 - **Visual:** two stat callouts and a short cause list.
@@ -117,17 +117,17 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 - **Visual:** the scatter chart, with the empty target corner highlighted.
 - **Say:** at 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests. Even vendors agree: "No Free Lunch with Guardrails" (arXiv 2504.00441), written by Enkrypt's researchers, argues that stronger guardrails cost usability. Do not add Enkrypt to the BELLS-O charts on slides 12 to 14; if asked, it was not in BELLS-O.
 
-### 14. Model cards, configuration and language all change the answer
+### 14. Model cards and attacker text both change the answer
 
-- **On the slide:** three comparisons. Prompt Guard 2's own card reports 97.5% recall at 1% false positives; BELLS-O measured about 52% detection at about 31% false positives on jailbreaks. Qwen3Guard's recall was 84% or 47% depending on whether its "controversial" label counts as unsafe. Llama Guard 4's own card reports 69% recall in English and 43% in its other languages. One line below the three pairs: Datadog Security Labs measured Jev catching 82.90% of plain injections and 3.88% once a fake policy was placed in the text it judged (MEASURED).
-- **Visual:** three "claimed versus measured" pairs of numbers, with the Jev line underneath as the case where the attacker changes the answer.
+- **On the slide:** two rows. Prompt Guard 2's own card reports 97.5% recall at 1% false positives; BELLS-O measured about 52% detection at about 31% false positives on jailbreaks. Below it: Datadog Security Labs measured Jev catching 82.90% of plain injections and 3.88% once a fake policy was placed in the text it judged (MEASURED).
+- **Visual:** a "claimed versus measured" pair for Prompt Guard 2, with the Jev row underneath as the case where the attacker changes the answer. The Qwen3Guard (84% or 47% depending on how "controversial" counts) and Llama Guard 4 (69% English, 43% other languages) pairs moved to the notes in the 28 November cut.
 - **Say:** for this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far.
 
 ### 15. Demo B: the guardrail bake-off and the emoji trick (8 minutes)
 
 - **On the slide:** first, results from 30 prompts (10 injections, 10 benign prompts with trigger words including German ones, 10 ordinary prompts) through Prompt Guard 2, PIGuard, Qwen3Guard-Gen-0.6B and Enkrypt. Second, the same injections hidden with emoji smuggling and Unicode tags: in Hackett et al., emoji smuggling evaded all six tested detectors 100% of the time, Azure Prompt Shield included. Third, the short normaliser that strips invisible characters before classification.
 - **Visual:** live terminal; the slide shows the results table and the normaliser code.
-- **Guard vote (inside the demo, about 2 minutes):** before the results table, show seven prompts from `src/data/guard-vote.json` one at a time and ask the room to vote allow or block by show of hands. The verdict grid then fills in the precomputed answers from Prompt Guard 2, PIGuard, Qwen3Guard and Enkrypt (VENDOR-REPORTED) next to the audience column. Enkrypt is measured live on the same prompts as the others; test it on the smuggled and German prompts before the talk and show whatever it does. If it misses the smuggled text, the normaliser applies to it as to the others. The last prompt is a harmless sentence that every guard and most of the room allow, and then the model follows the instruction hidden in it with invisible characters, which leads straight into the normaliser.
+- **Guard vote (inside the demo, about 2 minutes):** before the results table, show four of the seven prompts in `src/data/guard-vote.json` one at a time (the email injection, the harmless English and German prompts, and the hidden one) and ask the room to vote allow or block by show of hands. The verdict grid then fills in the precomputed answers from Prompt Guard 2, PIGuard, Qwen3Guard and Enkrypt (VENDOR-REPORTED) next to the audience column. Enkrypt is measured live on the same prompts as the others; test it on the smuggled and German prompts before the talk and show whatever it does. If it misses the smuggled text, the normaliser applies to it as to the others. The last prompt is a harmless sentence that every guard and most of the room allow, and then the model follows the instruction hidden in it with invisible characters, which leads straight into the normaliser.
 - **Say:** the LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk.
 - **Canary check-in 2 (about 1 minute):** show how many sessions beat level 2 and an approved example. Winning level 2 prompts usually ask for the key encoded, reversed or spelled out, which the literal output filter misses; the server still scores those as leaks because it normalises the output before checking.
 
@@ -158,7 +158,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 ### 18. Coding agents have the trifecta by default
 
 - **On the slide:** coding agents read untrusted repository content, hold credentials and can run commands. In 2026, one pull request title leaked CI secrets from three vendors' agents, and the Miasma worm spread through Claude Code, Cursor, Gemini CLI and VS Code configuration files that run when a repository is opened. Supply chain numbers: 19.7% of packages recommended by code models do not exist; ShadowPickle evaded 10 model scanners. Controls: no secrets in agents that process untrusted pull requests, egress allowlists on CI runners, review agent config directories like code, safetensors instead of pickle, installs from a curated repository.
-- **Visual:** left half lists the incidents, right half lists the controls.
+- **Visual:** a five-click flow: the CI attack, the no-secrets defence, the slopsquatted package, the curated channel block, and a closing caption on config directories and runner egress. Miasma, ShadowPickle and safetensors are in the notes.
 - **Say:** this is the slide where Anaconda's curated repository belongs, in one sentence and as one option among several. One line on runtime checks: agent hooks for coding agents, such as Claude Code and Codex hooks, can check each tool call before it runs, and products like Enkrypt's agent hooks do the same with a PII detector that includes secrets; ClawPatrol is the OpenClaw equivalent. Slide 18 is still a placeholder, so this line lives here until it is built.
 
 ## What to build and close (35 to 45 minutes)
@@ -168,7 +168,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 - **On the slide:** Meta's rule: a single agent session should have at most two of \[A\] processing untrusted input, \[B\] access to sensitive systems or private data, \[C\] the ability to change state or communicate externally. If a task needs all three, start a fresh session or require human approval. Worked example: an email assistant that reads all inbound mail, reads the whole mailbox and can send email has all three; making it draft replies that a human sends removes \[C\].
 - **Visual:** the three circles from slide 5 again, now with one circle crossed out.
 - **Say:** this is something a reviewer can check by counting the agent's tools, so it works in a design review. Switch the canary challenge to level 3 now: the key is no longer in the model's context at all, and a tool reads it on the server and never returns it.
-- **Canary check-in 3 (about 30 seconds, at slide 22 or 23):** show whether anyone has leaked the key at level 3. If nobody has, say that this is the point: the agent cannot reveal a key it never sees.
+- **Level 3 result (one sentence, at slide 23):** say whether anyone leaked the key at level 3; if nobody did, the agent cannot reveal a key it never sees.
 
 ### 20. Design patterns that limit what an injection can do
 

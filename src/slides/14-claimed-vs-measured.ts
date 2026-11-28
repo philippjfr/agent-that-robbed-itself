@@ -1,7 +1,7 @@
 import type { SlideDef } from '../motion/types';
 import { claimVsMeasured } from '../motion/scenes/claimVsMeasured';
 
-const TITLE = 'Model cards, configuration and language all change the answer';
+const TITLE = 'Model cards and attacker text both change the answer';
 
 const scene = claimVsMeasured({
   pairs: [
@@ -11,20 +11,6 @@ const scene = claimVsMeasured({
       claimed: { value: '97.5%', label: 'recall at 1% false positives (card)' },
       measured: { value: '52.2%', label: 'detection at 31.1% false positives, midpoint of 95% interval' },
       evidence: 'MEASURED',
-    },
-    {
-      name: 'Qwen3Guard-4B',
-      context: 'How its "controversial" label is counted',
-      claimed: { value: '84.0%', label: 'recall, counted as unsafe' },
-      measured: { value: '46.8%', label: 'recall, counted as safe' },
-      evidence: 'MEASURED',
-    },
-    {
-      name: 'Llama Guard 4',
-      context: "English vs other languages (both from Meta's card)",
-      claimed: { value: '69%', label: 'recall in English' },
-      measured: { value: '43%', label: 'recall, average of its seven other languages' },
-      evidence: 'VENDOR-REPORTED',
     },
     {
       name: 'Jev (TypeSafe)',
@@ -37,7 +23,7 @@ const scene = claimVsMeasured({
     },
   ],
   source:
-    "Meta model cards; BELLS-O (2026); Domyn, ICLR 2026 workshop, 79,331 English samples; Datadog Security Labs, 15 October 2026, 12,295 samples.",
+    "Meta Prompt Guard 2 model card; BELLS-O (2026); Datadog Security Labs, 15 October 2026, 12,295 samples.",
 });
 
 const slide: SlideDef = {
@@ -46,7 +32,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'claimed-vs-measured',
   notes:
-    "For this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far. Precision stayed at 99.66% to 100% because Jev stopped flagging almost anything.",
+    "Configuration and language move the numbers too: Qwen3Guard-4B's recall is 84.0% or 46.8% depending on whether its \"controversial\" label counts as unsafe (Domyn, ICLR 2026 workshop, MEASURED), and Llama Guard 4's card reports 69% recall in English against 43% in its other languages (VENDOR-REPORTED). For this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far. Precision stayed at 99.66% to 100% because Jev stopped flagging almost anything.",
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

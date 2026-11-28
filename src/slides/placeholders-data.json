@@ -74,6 +74,7 @@
  {
   "n": 6.5,
   "id": "06a-trifecta-egress-recap",
+  "backup": true,
   "title": "The lethal trifecta",
   "surface": "dark",
   "archetype": "flow",
@@ -101,6 +102,7 @@
  {
   "n": 9,
   "id": "09-breached-orgs",
+  "backup": true,
   "title": "Breached organisations report the same thing",
   "surface": "light",
   "archetype": "big-numbers",

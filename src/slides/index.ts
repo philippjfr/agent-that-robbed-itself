@@ -14,8 +14,10 @@ for (const [path, mod] of Object.entries(modules)) {
   if (mod.default?.id) overrides.set(mod.default.id, mod.default);
 }
 
-// Hidden placeholders (dropped backups such as Demo C) stay in the outline but out of the clicker order.
-export const slides: SlideDef[] = placeholders.filter((p) => !p.hidden).map((p) => overrides.get(p.id) ?? p);
+// Hidden placeholders (Demo C) stay out of the clicker order. Backup slides cut from the main path
+// stay reachable after the B slides, so they can still be shown if someone asks.
+const shown = placeholders.filter((p) => !p.hidden);
+export const slides: SlideDef[] = [...shown.filter((p) => !p.backup), ...shown.filter((p) => p.backup)].map((p) => overrides.get(p.id) ?? p);
 for (const [id, def] of overrides) {
   if (!placeholders.some((p) => p.id === id)) {
     console.warn(`slide ${id} has no placeholder id; appended at the end`);

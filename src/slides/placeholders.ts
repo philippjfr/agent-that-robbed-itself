@@ -11,12 +11,14 @@ interface PlaceholderData {
   notes: string;
   body: string;
   hidden?: boolean;
+  backup?: boolean;
 }
 
-function placeholder(d: PlaceholderData): SlideDef & { hidden?: boolean } {
+function placeholder(d: PlaceholderData): SlideDef & { hidden?: boolean; backup?: boolean } {
   return {
     id: d.id,
     hidden: d.hidden,
+    backup: d.backup,
     title: d.title,
     surface: d.surface,
     archetype: d.archetype,
@@ -46,4 +48,4 @@ function placeholder(d: PlaceholderData): SlideDef & { hidden?: boolean } {
   };
 }
 
-export const placeholders: (SlideDef & { hidden?: boolean })[] = (data as PlaceholderData[]).map(placeholder);
+export const placeholders: (SlideDef & { hidden?: boolean; backup?: boolean })[] = (data as PlaceholderData[]).map(placeholder);

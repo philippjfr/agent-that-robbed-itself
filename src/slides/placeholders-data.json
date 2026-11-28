@@ -218,6 +218,7 @@
  {
   "n": 17,
   "id": "17-demo-c",
+  "hidden": true,
   "title": "Demo C (optional): the MCP rug pull (5 minutes)",
   "surface": "dark",
   "archetype": "demo",

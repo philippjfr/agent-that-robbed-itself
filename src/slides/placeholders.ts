@@ -10,11 +10,13 @@ interface PlaceholderData {
   archetype: string;
   notes: string;
   body: string;
+  hidden?: boolean;
 }
 
-function placeholder(d: PlaceholderData): SlideDef {
+function placeholder(d: PlaceholderData): SlideDef & { hidden?: boolean } {
   return {
     id: d.id,
+    hidden: d.hidden,
     title: d.title,
     surface: d.surface,
     archetype: d.archetype,
@@ -44,4 +46,4 @@ function placeholder(d: PlaceholderData): SlideDef {
   };
 }
 
-export const placeholders: SlideDef[] = (data as PlaceholderData[]).map(placeholder);
+export const placeholders: (SlideDef & { hidden?: boolean })[] = (data as PlaceholderData[]).map(placeholder);

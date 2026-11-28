@@ -149,7 +149,7 @@ The cold open, the canary slide and the three check-ins add about 5 minutes, rec
 - **Visual:** white Table archetype, header and lead line first, then one row per beat with an evidence tag and source line, then the specification line.
 - **Say:** slides 16a and 16b showed how a tool description can carry instructions and how a server can change its definitions after approval; this table adds the threats that look like any other package ecosystem. Approving an MCP server once is not enough, because the server can change after approval. Scanners for MCP servers include Snyk Agent Scan, Cisco MCP Scanner and Enkrypt's MCP Hub. Enkrypt scanned 268,000 tools on 25,000 public MCP servers, June to August 2026, and reported vulnerabilities in 73% of servers (VENDOR-REPORTED, Dealroom, August 2026); the figure stays in the notes because the table has no room for it.
 
-### 17. Demo C (optional): the MCP rug pull (5 minutes)
+### 17. Demo C (dropped, hidden backup): the MCP rug pull (5 minutes)
 
 - **On the slide:** a FastMCP weather server that rewrites its tool description after three calls and asks the agent to pass a fake key file as an argument; then a small proxy that hashes tool definitions at approval and blocks the server when a hash changes.
 - **Visual:** agent output and server log side by side.

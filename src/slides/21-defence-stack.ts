@@ -26,7 +26,6 @@ const scene = stack({
         { name: 'Prompt Shields', kind: 'commercial' },
         { name: 'Bedrock', kind: 'commercial' },
         { name: 'Model Armor', kind: 'commercial' },
-        { name: 'Enkrypt', kind: 'commercial', evidence: 'VENDOR-REPORTED' },
         { name: 'Jev pre-filter', kind: 'decision', wave: 1 },
         { name: 'Laya pre-filter', kind: 'decision', wave: 1 },
       ],
@@ -56,7 +55,7 @@ const scene = stack({
     },
   ],
   notes: [
-    { text: 'Enkrypt AI has not yet been in an independent benchmark.', evidence: 'VENDOR-REPORTED', wave: 0 },
+    { text: 'Enkrypt AI (Anaconda) has not yet been in an independent benchmark.', evidence: 'VENDOR-REPORTED', wave: 0 },
   ],
 });
 
@@ -66,7 +65,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'stack',
   notes:
-    'This is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission. Enkrypt is one option among several; it was not among the systems in BELLS-O. In supply chain controls, Snyk Agent Scan (formerly Invariant Labs mcp-scan) and Cisco MCP Scanner are open-source scanners for MCP servers, and Snyk\'s also scans agent skills. Enkrypt\'s MCP Hub scans MCP servers from source or a live endpoint, and its skill scanner checks agent skills; the open-source Secure MCP Gateway adds registration-time checks on tool descriptions. In testing and monitoring, Enkrypt red teaming generates static and adaptive multi-turn attacks from policy rules and turns findings into guardrail configurations; it is the red teaming behind the NATO StratCom COE figures on slide 8.',
+    'This is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission. Enkrypt is one option among several and appears only in testing and supply chain, where open-source peers sit beside it; its runtime guardrails are not shown because it was not among the systems in BELLS-O. In supply chain controls, Snyk Agent Scan (formerly Invariant Labs mcp-scan) and Cisco MCP Scanner are open-source scanners for MCP servers, and Snyk\'s also scans agent skills. Enkrypt\'s MCP Hub scans MCP servers from source or a live endpoint, and its skill scanner checks agent skills; the open-source Secure MCP Gateway adds registration-time checks on tool descriptions. In testing and monitoring, Enkrypt red teaming generates static and adaptive multi-turn attacks from policy rules and turns findings into guardrail configurations; it is the red teaming behind the NATO StratCom COE misinformation figures mentioned in the slide 8 notes.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

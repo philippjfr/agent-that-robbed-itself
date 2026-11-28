@@ -90,7 +90,7 @@ const spec: FlowSpec = {
       ],
     },
     { caption: 'In MCPTox, poisoned descriptions alone reached up to 72.8% attack success.', evidence: 'MEASURED', do: [] },
-    { caption: 'Check tool descriptions at registration, with an MCP gateway such as Enkrypt\'s.', do: [] },
+    { caption: 'Check tool descriptions at registration with an MCP gateway or scanner.', do: [] },
   ],
 };
 

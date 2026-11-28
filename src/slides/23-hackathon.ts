@@ -51,8 +51,8 @@ const scene = cards({
     },
   ],
   footer: {
-    text: 'You may use garak, PyRIT, the open guard models, Enkrypt\'s free Explore tier (red teaming and guardrails) and secure-mcp-gateway.',
-    note: 'secure-mcp-gateway is open source (Apache-2.0); the Explore tier is a free commercial trial tier.',
+    text: 'You may use garak, PyRIT, the open guard models, secure-mcp-gateway and Enkrypt\'s Explore tier (free tier; capacity for the event to be confirmed).',
+    note: 'secure-mcp-gateway is open source (Apache-2.0). Enkrypt AI is an Anaconda product.',
   },
 });
 

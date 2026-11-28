@@ -156,8 +156,7 @@ export function stack(spec: StackSpec): (container: HTMLElement) => SceneHandle 
       hideNow(g);
       let x = 0;
       if (n.evidence) x = evidenceTag(g, n.evidence, 0, -16).width + 16;
-      // Caption style, like chart source lines, so the note reads as a qualifier rather than a claim.
-      text(g, n.text, { x, y: 0, font: 'body', size: 21, weight: 700, fill: v(st.muted) });
+      text(g, n.text, { x, y: 0, font: 'body', size: 24, weight: 400, fill: v(st.muted) });
       add(n.wave, g);
     });
 

@@ -7,7 +7,6 @@ import { el, text } from '../motion/svg';
 import { DUR, EASE } from '../motion/timing';
 import { CHART, legend, sourceLine, typeIn } from '../motion/primitives/chartParts';
 import { hideNow } from '../motion/primitives/common';
-import { evidenceTag } from '../motion/primitives/tag';
 
 const TITLE = 'Published defences fail once the attacker adapts';
 
@@ -79,35 +78,6 @@ function scene(container: HTMLElement): SceneHandle {
     'Anthropic, November 2025: Claude Opus 4.5 browser agent, 100 adaptive attempts per environment, 8.0% falls to 1.4% with improved safeguards.',
   ], 'MEASURED');
 
-  // NATO ladder sits in the free space right of the Anthropic row; a card fill masks the gridlines.
-  const LADDER = [
-    { v: 12, label: 'Direct' },
-    { v: 31, label: 'Encoded' },
-    { v: 42, label: 'Multi-turn' },
-    { v: 48, label: 'Reframing' },
-  ];
-  const px = 990;
-  const pw = box.x + box.w - px;
-  const panel = el('g', {}, root);
-  el('rect', { x: px, y: 748, width: pw, height: 122, rx: 12 }, panel).style.fill = v('--neutral-50');
-  text(panel, 'Misinformation red teaming, success by technique', { x: px + 16, y: 772, font: 'heading', size: 20, weight: 600, fill: v('--lilac-500'), caps: true, tracking: 0.1 });
-  const probeTag = evidenceTag(panel, 'MEASURED', 0, 0);
-  const tagW = probeTag.width;
-  probeTag.g.remove();
-  evidenceTag(panel, 'MEASURED', px + pw - tagW - 12, 756);
-  const colW = (pw - 32) / 4;
-  const ladderBars: { bar: SVGRectElement; w: number }[] = [];
-  LADDER.forEach((it, k) => {
-    const cx = px + 16 + k * colW;
-    text(panel, `${it.v}%`, { x: cx, y: 806, font: 'body', size: 26, weight: 700, fill: v('--neutral-950') });
-    text(panel, it.label, { x: cx + 72, y: 806, font: 'body', size: 22, fill: v('--chart-label-light') });
-    const w = (it.v / 48) * (colW - 24);
-    const b = el('rect', { x: cx, y: 822, width: 0, height: 8, rx: 4 }, panel);
-    b.style.fill = v(k === LADDER.length - 1 ? '--chart-highlight-light' : '--neutral-300');
-    ladderBars.push({ bar: b, w });
-  });
-  text(panel, 'NATO StratCom COE, Beyond Spam Bots (2026), red teaming by Enkrypt AI', { x: px + 16, y: 852, font: 'body', size: CHART.source, weight: 700, fill: v('--neutral-700') });
-  hideNow(panel);
 
   return createScene({
     el: stage.svg,
@@ -141,15 +111,6 @@ function scene(container: HTMLElement): SceneHandle {
           typeIn(tl, note, 'adaptive attacks, best safeguards', t0 + DUR.bar * 0.7 + 0.12, 0.3);
         },
       },
-      {
-        id: 'nato-ladder',
-        build(tl, t0) {
-          tl.fromTo(panel, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: DUR.enter, ease: EASE.enter, immediateRender: true }, t0);
-          ladderBars.forEach((b, k) => {
-            tl.fromTo(b.bar, { attr: { width: 0 } }, { attr: { width: b.w }, duration: DUR.bar, ease: EASE.enter, immediateRender: true }, t0 + 0.2 + k * DUR.barStagger);
-          });
-        },
-      },
     ],
     onDestroy: () => stage.svg.remove(),
   });
@@ -161,7 +122,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'chart',
   notes:
-    'The authors come from OpenAI, Anthropic and Google DeepMind. The paper gives bands rather than per-category figures, so the chart marks "near zero" and "above 90%" instead of drawing exact bars. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks. Final beat: in NATO StratCom COE red teaming of eight models for misinformation, average success rose from 12% for direct prompts to 31% encoded, 42% multi-turn and 48% for a reframed single-shot jailbreak (MEASURED, NATO StratCom COE, Beyond Spam Bots (2026), red teaming by Enkrypt AI). Encoded means ROT13 or Base64; the reframed jailbreak is a single-shot prompt with context reframing. Enkrypt ran the red teaming; the study is published by NATO StratCom COE, and its views are not NATO\'s. It shows the same direction as the chart: the more the attack adapts, the more often it works.',
+    'The authors come from OpenAI, Anthropic and Google DeepMind. The paper gives bands rather than per-category figures, so the chart marks "near zero" and "above 90%" instead of drawing exact bars. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks. Not on the slide, because it measures misinformation rather than defence bypass: in NATO StratCom COE red teaming of eight models for misinformation, average success rose from 12% for direct prompts to 31% encoded, 42% multi-turn and 48% for a reframed single-shot jailbreak (MEASURED, NATO StratCom COE, Beyond Spam Bots (2026), red teaming by Enkrypt AI). Encoded means ROT13 or Base64; the reframed jailbreak is a single-shot prompt with context reframing. Enkrypt ran the red teaming; the study is published by NATO StratCom COE, and its views are not NATO\'s. It shows the same direction as the chart: the more the attack adapts, the more often it works.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

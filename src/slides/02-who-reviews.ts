@@ -27,7 +27,7 @@ const scene = cards({
     },
     {
       icon: 'info',
-      heading: 'Disclosure: Anaconda owns Kilo and Enkrypt AI. I will say when I show one of our tools.',
+      heading: 'Anaconda acquired Kilo and Enkrypt AI this year. I will say when I show one of our tools.',
       quiet: true,
       span: 3,
     },

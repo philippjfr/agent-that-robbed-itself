@@ -131,9 +131,9 @@ export function cards(spec: CardsSpec): (container: HTMLElement) => SceneHandle 
       const inner = spanW(span) - 2 * PAD;
       const blocks: { kind: 'eyebrow' | 'heading' | 'label' | 'body' | 'mono' | 'source'; text: string; y: number }[] = [];
       if (card.quiet) {
-        const ls = wrap(card.heading, 'body', 21, inner);
-        ls.forEach((l, i) => blocks.push({ kind: 'source', text: l, y: 20 + i * 28 + 12 }));
-        return { blocks, h: 40 + ls.length * 28 - 4, inner };
+        const ls = wrap(card.heading, 'body', 28, inner);
+        ls.forEach((l, i) => blocks.push({ kind: 'source', text: l, y: 24 + i * 38 + 16 }));
+        return { blocks, h: 48 + ls.length * 38 - 6, inner };
       }
       let y = PAD + ICON + 24;
       wrap(card.heading, 'heading', hs, inner).forEach((l, i) => blocks.push({ kind: 'heading', text: l, y: y + i * hLH + hs / 2 }));
@@ -180,7 +180,7 @@ export function cards(spec: CardsSpec): (container: HTMLElement) => SceneHandle 
           label: { font: 'heading', size: 24, weight: 600, fill: accent },
           body: { font: 'body', size: bs, weight: 400, fill: st.text },
           mono: { font: 'mono', size: bs, weight: 400, fill: st.mono },
-          source: { font: 'body', size: card.quiet ? 21 : 24, weight: card.quiet ? 700 : 400, fill: st.muted },
+          source: { font: 'body', size: card.quiet ? 28 : 24, weight: 400, fill: st.muted },
           eyebrow: { font: 'heading', size: 24, weight: 500, fill: st.eyebrow },
         }[b.kind] as { font: 'heading' | 'body' | 'mono'; size: number; weight: number; fill: string };
         text(inner, b.text, { x: PAD, y: b.y, font: style.font, size: style.size, weight: style.weight, fill: v(style.fill) });

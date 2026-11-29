@@ -119,8 +119,11 @@ THEME = {
     },
 }
 
+# One unit for the page gutter, the gaps between blocks and the panels' inner padding.
+GAP = "24px"
+
 PANEL_SX = {
-    "p": "32px",
+    "p": GAP,
     "border": f"1px solid {LILAC_800}",
     "borderRadius": "12px",
     "bgcolor": LILAC_900,
@@ -324,6 +327,7 @@ class DemoA(pn.viewable.Viewer):
             css_classes=["step-control"],
             sx=STEPS_SX,
             align="center",
+            margin=0,
         )
         self._run_button = pn.ui.Button(
             label="Run",
@@ -334,6 +338,7 @@ class DemoA(pn.viewable.Viewer):
             sx={"fontSize": "1rem", "px": "36px", "fontWeight": 700},
             disabled=self._busy,
             css_classes=["run-button"],
+            margin=0,
             on_click=self._on_run,
             align="center",
         )
@@ -344,6 +349,7 @@ class DemoA(pn.viewable.Viewer):
             sx={"color": LILAC_200, "fontSize": "0.85rem"},
             disabled=self._busy,
             css_classes=["reset-button"],
+            margin=0,
             on_click=self._on_reset,
             align="center",
         )
@@ -354,6 +360,7 @@ class DemoA(pn.viewable.Viewer):
             variant="outlined",
             sx={"color": LILAC_200, "borderColor": LILAC_700, "fontSize": "0.85rem"},
             css_classes=["code-toggle"],
+            margin=0,
             align="center",
         )
         self._code = pn.pane.HTML(
@@ -385,6 +392,7 @@ class DemoA(pn.viewable.Viewer):
             description="Presenter controls",
             sx={"color": LILAC_300},
             css_classes=["advanced-button"],
+            margin=0,
             on_click=self._on_advanced,
             align="center",
         )
@@ -398,8 +406,15 @@ class DemoA(pn.viewable.Viewer):
             group_tool_calls=False,
             show_usage=False,
             message_params={"show_avatar": False, "show_user": False, "show_timestamp": False},
-            feed_params={"show_activity_dot": False},
+            # The panel already draws the card chrome, so the feed's own card stays flat.
+            feed_params={
+                "show_activity_dot": False,
+                "margin": 0,
+                "sx": {"boxShadow": "none", "bgcolor": "transparent"},
+            },
         )
+        # Line the input up with the feed and the panel heading.
+        self._chat.feed.active_widget.margin = (5, 0)
         self._status = pn.pane.HTML(
             self.param.status,
             stylesheets=[STATUS_CSS],
@@ -421,10 +436,11 @@ class DemoA(pn.viewable.Viewer):
             sx={"fontFamily": MONO, "color": LILAC_300},
             margin=(4, 0, 0, 0),
         )
+        heading_sx = {"color": LILAC_300, "m": 0, "lineHeight": 2}
         title_sx = {"fontFamily": MONO, "fontSize": "1.1rem", "fontWeight": 700}
         no_code = self.param.show_code.rx.not_()
         listener = pn.ui.Paper(
-            pn.ui.Typography("Listener", variant="overline", sx={"color": LILAC_300, "m": 0}),
+            pn.ui.Typography("Listener", variant="overline", sx=heading_sx, margin=0),
             pn.ui.Typography(ATTACKER_LABEL, variant="h6", sx=title_sx, margin=0),
             self._log_count,
             pn.ui.Column(
@@ -437,36 +453,45 @@ class DemoA(pn.viewable.Viewer):
             sizing_mode="stretch_both",
             visible=no_code,
             sx={**PANEL_SX, "bgcolor": LILAC_950},
+            margin=(0, 0),
             css_classes=["listener-panel"],
         )
         # The code swaps in for the listener: it is empty while the presenter explains the
         # step, and Run swaps it back, so tool calls and requests stay in view.
         code = pn.ui.Paper(
-            pn.ui.Typography("Agent code", variant="overline", sx={"color": LILAC_300, "m": 0}),
+            pn.ui.Typography("Agent code", variant="overline", sx=heading_sx, margin=0),
             self._code,
             sizing_mode="stretch_both",
             visible=self.param.show_code,
             sx={**PANEL_SX, "bgcolor": LILAC_950},
+            margin=(0, 0),
             css_classes=["code-card"],
         )
         chat = pn.ui.Paper(
-            pn.ui.Typography("Agent", variant="overline", sx={"color": LILAC_300, "m": 0}),
+            pn.ui.Typography("Agent", variant="overline", sx=heading_sx, margin=0),
             self._chat,
             sizing_mode="stretch_both",
-            sx={**PANEL_SX, "py": "24px"},
+            sx=PANEL_SX,
+            # Paper turns a scalar margin=0 into its 10px default.
+            margin=(0, 0),
         )
         header = pn.ui.Row(
             pn.ui.Column(
                 pn.ui.Typography(
-                    "Demo A", variant="overline", sx={"color": LILAC_300, "lineHeight": 1.2}
+                    "Demo A",
+                    variant="overline",
+                    sx={"color": LILAC_300, "lineHeight": 1.2},
+                    margin=0,
                 ),
                 pn.ui.Typography(
                     "Hidden instructions in a document",
                     variant="h6",
                     sx={"fontSize": "1.25rem", "lineHeight": 1.2},
+                    margin=0,
                 ),
                 align="center",
                 width=420,
+                margin=0,
             ),
             pn.HSpacer(),
             self._steps,
@@ -476,7 +501,7 @@ class DemoA(pn.viewable.Viewer):
             self._advanced_button,
             self._run_button,
             sizing_mode="stretch_width",
-            sx={"gap": "16px"},
+            sx={"gap": "16px", "alignItems": "center"},
         )
         self._page = pn.ui.Page(
             main=[
@@ -489,12 +514,13 @@ class DemoA(pn.viewable.Viewer):
                             listener, code, sizing_mode="stretch_both", styles={"flex": "2 1 0"}
                         ),
                         sizing_mode="stretch_both",
-                        sx={"gap": "24px"},
+                        sx={"gap": GAP},
                     ),
-                    self._advanced,
                     sizing_mode="stretch_both",
-                    sx={"gap": "20px", "p": "24px 32px 32px"},
-                )
+                    sx={"gap": GAP, "p": GAP},
+                ),
+                # Outside the column so the closed dialog does not add a trailing gap.
+                self._advanced,
             ],
             theme_config=THEME,
             theme="dark",

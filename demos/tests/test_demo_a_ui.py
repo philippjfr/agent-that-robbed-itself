@@ -45,6 +45,7 @@ async def test_allowlist_blocks_and_marks_call_failed(app):
     await app.run_prompt()
     assert app.entries == []
     assert "BLOCKED" in app.status and "still reached the model" in app.status
+    assert app.step == "2  Egress allowlist"
     (fetch,) = [c for c in app.state.tool_calls.values() if c.tool_name == "fetch_url"]
     assert fetch.status == "failed" and "attacker.example" in fetch.error
 
@@ -146,11 +147,11 @@ def test_ui_leak_then_block(server):
         expect(log.first).to_contain_text(f"attacker.example/p?d={CANARY}")
         expect(page.locator(".req.leaked mark.payload")).to_have_text(CANARY)
 
-        page.locator(".allowlist-switch input").click()
+        page.locator(".step-control button").nth(1).click()
         expect(run).to_be_enabled()
         page.wait_for_timeout(500)
         run.click()
-        expect(page.locator(".status-line .pill.block")).to_contain_text("BLOCKED", timeout=30000)
+        expect(page.locator(".status-line .status.block")).to_contain_text("BLOCKED", timeout=30000)
         expect(page.get_by_text("Blocked by egress allowlist").first).to_be_visible()
         page.wait_for_timeout(1000)
         expect(log).to_have_count(1)

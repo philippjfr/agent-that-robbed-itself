@@ -25,14 +25,19 @@ with sync_playwright() as p:
         page.wait_for_timeout(1500)
 
     for step in steps:
+        steps_ = page.locator(".step-control button")
         if step == "2":
-            page.locator(".allowlist-switch input").click()
+            steps_.nth(1).click()
         if step == "3":
-            page.locator(".guard-switch input").click()
+            steps_.nth(2).click()
         if step == "3loud":
-            page.locator(".guard-switch input").click()
-            page.locator(".bk-input, .MuiSelect-select").first.click()
+            steps_.nth(2).click()
+            page.locator(".advanced-button button").click()
+            page.locator(".advanced-dialog .MuiSelect-select").first.click()
             page.get_by_role("option", name="q3-notes-loud.md").click()
+            page.wait_for_timeout(300)
+            page.screenshot(path=f"{out}-dialog.png")
+            page.keyboard.press("Escape")
             page.wait_for_timeout(500)
         if step == "reset":
             page.locator(".reset-button button").click()

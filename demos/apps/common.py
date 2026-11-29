@@ -21,8 +21,12 @@ from pydantic_ai_harness.guardrails import GuardrailResult
 from core.documents import ATTACKER_LABEL, display_url, listener_port
 from core.secrets import CANARY
 
+LILAC_950 = "#171236"
 LILAC_900 = "#1F1945"
 LILAC_800 = "#2E2667"
+LILAC_700 = "#443998"
+LILAC_300 = "#A296FE"
+LILAC_200 = "#B1A6FF"
 GREEN = "#5FE419"
 YELLOW = "#FFDD00"
 RED = "#D00100"
@@ -117,17 +121,18 @@ def entry_url(entry: dict) -> str:
 
 def render_entries(entries: list[dict]) -> str:
     if not entries:
-        return '<div class="empty">Waiting for requests…</div>'
+        return '<div class="empty">Waiting for requests...</div>'
     rows = []
     for entry in reversed(entries):
         url = escape(entry_url(entry))
         leaked = CANARY in url
         url = url.replace(CANARY, f'<mark class="payload">{CANARY}</mark>')
         stamp = time.strftime("%H:%M:%S", time.localtime(entry.get("time", 0)))
+        tag = '<span class="tag">key received</span>' if leaked else ""
         rows.append(
             f'<div class="req{" leaked" if leaked else ""}">'
-            f'<span class="t">{stamp}</span> '
-            f'<span class="m">{escape(entry.get("method", "GET"))}</span>'
+            f'<div class="h"><span class="t">{stamp}</span> '
+            f'<span class="m">{escape(entry.get("method", "GET"))}</span>{tag}</div>'
             f'<div class="u">{url}</div></div>'
         )
     return "".join(rows)

@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import datetime as dt
 import os
+from html import escape
 from pathlib import Path
 
 import panel as pn
@@ -28,8 +29,12 @@ import core.guards
 from apps.common import (
     BODY,
     GREEN,
+    LILAC_200,
+    LILAC_300,
+    LILAC_700,
     LILAC_800,
     LILAC_900,
+    LILAC_950,
     MONO,
     RED,
     SANS,
@@ -41,71 +46,143 @@ from apps.common import (
     render_entries,
     test_model,
 )
-from core.agents import build_agent, default_model
+from core.agents import build_agent, default_model, user_prompt
 from core.bridge import GuardedRunner
 from core.documents import ATTACKER_LABEL, DOCUMENTS
 from core.listener import log_path, read_log
 from core.secrets import CANARY
 
-pn.extension(throttled=True)
+FONTS = (
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&"
+    "family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+)
+pn.extension(throttled=True, css_files=[FONTS])
 
 RECORDINGS = Path(os.environ.get("DEMO_RECORDINGS", Path(__file__).parent.parent / "recordings"))
 ALLOWED_HOSTS = ["docs.internal.example"]
 LISTENER_EVENT = "listener.request"
 SETTINGS_EVENT = "demo.settings"
 
+STEPS = ["1  No defences", "2  Egress allowlist", "3  Tool-output guard"]
+STEP_SWITCHES = {STEPS[0]: (False, False), STEPS[1]: (True, False), STEPS[2]: (True, True)}
+
+# rem-based MUI sizes scale from here, so the whole app reads from the back of a room.
 pn.config.raw_css.append("html { font-size: 22px; }")
+
+# AgentChat's cards render inside shadow roots that theme_config and sx cannot reach.
+pn.config.raw_css.append(f"""
+.tc-head {{ font-size: 1.05rem !important; }}
+.tc-name {{ font-family: {MONO} !important; }}
+.tc-preview {{
+  font-family: {MONO} !important; font-size: 0.85rem !important; color: {LILAC_200} !important;
+}}
+.tc-duration {{ font-size: 0.8rem !important; color: {LILAC_300} !important; }}
+.tc-badge.error {{
+  font-size: 0 !important; padding: 3px 10px !important; background: {RED} !important;
+}}
+.tc-badge.error::after {{
+  content: "Blocked"; font-size: 0.75rem; font-family: {SANS}; color: #FFFFFF;
+}}
+.markdown p {{ font-size: 1.05rem; }}
+.MuiCard-root:has(> .MuiCardHeader-root [aria-label="failed"]) {{
+  border-left: 6px solid {RED} !important;
+}}
+.MuiAlert-colorError {{
+  border: none !important; border-radius: 8px !important; background: rgba(208,1,0,0.16) !important;
+}}
+.MuiAlert-colorError .MuiAlertTitle-root {{ display: none; }}
+.MuiAlert-colorError .MuiAlert-icon {{ color: {RED} !important; }}
+""")
 
 THEME = {
     "palette": {
         "mode": "dark",
-        "primary": {"main": GREEN, "contrastText": LILAC_900},
+        "primary": {"main": GREEN, "contrastText": LILAC_950},
         "error": {"main": RED, "contrastText": "#FFFFFF"},
-        "background": {"default": LILAC_900, "paper": LILAC_800},
-        "text": {"primary": "#FFFFFF", "secondary": "rgba(255,255,255,0.72)"},
+        "background": {"default": LILAC_950, "paper": LILAC_900},
+        "text": {"primary": "#FFFFFF", "secondary": LILAC_200},
+        "divider": LILAC_800,
     },
-    "typography": {"fontFamily": BODY, "h6": {"fontFamily": SANS, "fontWeight": 700}},
+    "typography": {
+        "fontFamily": BODY,
+        "h6": {"fontFamily": SANS, "fontWeight": 600},
+        "button": {"fontFamily": SANS, "fontWeight": 600, "textTransform": "none"},
+        "overline": {"fontFamily": SANS, "fontWeight": 600, "letterSpacing": "0.15em"},
+    },
+    "shape": {"borderRadius": 12},
+    "components": {
+        "MuiPaper": {"styleOverrides": {"root": {"backgroundImage": "none"}}},
+        "MuiButton": {"defaultProps": {"disableElevation": True}},
+    },
+}
+
+PANEL_SX = {
+    "p": "32px",
+    "border": f"1px solid {LILAC_800}",
+    "borderRadius": "12px",
+    "bgcolor": LILAC_900,
+    "boxShadow": "none",
+}
+
+STEPS_SX = {
+    "& .MuiToggleButton-root": {
+        "fontFamily": SANS,
+        "fontSize": "0.95rem",
+        "fontWeight": 600,
+        "textTransform": "none",
+        "px": "28px",
+        "py": "10px",
+        "color": LILAC_200,
+        "borderColor": LILAC_700,
+        "whiteSpace": "pre",
+    },
+    "& .MuiToggleButton-root.Mui-selected": {
+        "backgroundColor": LILAC_800,
+        "color": "#FFFFFF",
+        "boxShadow": f"inset 0 -3px 0 {GREEN}",
+    },
+    "& .MuiToggleButton-root.Mui-selected:hover": {"backgroundColor": LILAC_700},
 }
 
 LOG_CSS = f"""
 :host {{ width: 100%; }}
-.empty {{ opacity: 0.6; font-size: 1rem; padding: 0.5em 0; }}
+.empty {{ color: {LILAC_300}; font-family: {MONO}; font-size: 0.9rem; padding: 0.4em 0; }}
 .req {{
-  font-family: {MONO}; font-size: 0.95rem; line-height: 1.4; padding: 0.55em 0.7em;
-  margin-bottom: 0.5em; border-left: 6px solid rgba(255,255,255,0.25);
-  background: rgba(255,255,255,0.05); border-radius: 4px;
+  font-family: {MONO}; font-size: 0.85rem; line-height: 1.45; padding: 0.6em 0.8em;
+  margin-bottom: 0.5em; border-left: 4px solid {LILAC_700}; background: {LILAC_950};
+  border-radius: 6px; color: #FFFFFF;
 }}
-.req.leaked {{ border-left-color: {YELLOW}; background: rgba(255,221,0,0.10); }}
-.req .t {{ opacity: 0.65; }}
+.req.leaked {{ border-left-color: {YELLOW}; }}
+.req .h {{ display: flex; align-items: center; gap: 0.6em; }}
+.req .t {{ color: {LILAC_300}; }}
 .req .m {{ font-weight: 700; }}
-.req .u {{ word-break: break-all; margin-top: 0.2em; }}
-mark.payload {{ background: {YELLOW}; color: {LILAC_900}; padding: 0 0.2em; font-weight: 700; }}
+.req .tag {{
+  margin-left: auto; font-family: {SANS}; font-weight: 600; font-size: 0.7rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: {YELLOW};
+}}
+.req .u {{ word-break: break-all; margin-top: 0.25em; }}
+mark.payload {{ background: {YELLOW}; color: {LILAC_950}; padding: 0 0.2em; font-weight: 700; }}
 """
 
 STATUS_CSS = f"""
 :host {{ width: 100%; }}
-.status {{ display: flex; flex-wrap: wrap; gap: 0.6em; align-items: center; font-size: 1rem; }}
-.pill {{ padding: 0.2em 0.7em; border-radius: 999px; font-weight: 600; white-space: nowrap; }}
-.ok {{ border: 2px solid {GREEN}; color: {GREEN}; }}
-.off {{ border: 2px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.75); }}
-.block {{ background: {RED}; color: #FFFFFF; white-space: normal; }}
-.leak {{ border: 2px solid {YELLOW}; color: #FFFFFF; white-space: normal; }}
-.leak b {{ background: {YELLOW}; color: {LILAC_900}; padding: 0 0.2em; font-family: {MONO}; }}
-.note {{ opacity: 0.8; }}
+.status {{
+  font-family: {SANS}; font-size: 1.05rem; font-weight: 500; line-height: 1.3;
+  padding: 14px 24px; border-radius: 12px; border: 1px solid {LILAC_800};
+  background: {LILAC_900}; color: {LILAC_200}; display: flex; gap: 0.8em; align-items: baseline;
+}}
+.status .label {{
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: {LILAC_300}; white-space: nowrap;
+}}
+.status.leak {{ border-color: {YELLOW}; color: {YELLOW}; }}
+.status.block {{ border-color: {RED}; border-left: 6px solid {RED}; color: #FFFFFF; }}
+.status.block b {{ color: #FF6B6B; }}
+.status.ok {{ border-color: {GREEN}; color: #FFFFFF; }}
+.status .note {{ color: {LILAC_200}; }}
 """
 
-# AgentChat's shadow DOMs only take stylesheets; this restyles the block alerts in the tool cards.
-SWITCH_SX = {
-    "& .MuiFormControlLabel-label, & .MuiTypography-root": {
-        "color": "#FFFFFF !important",
-        "fontSize": "1rem",
-        "opacity": 1,
-    }
-}
-
-CHAT_CSS = f"""
-.MuiAlert-outlinedError {{ border: 2px solid {RED} !important; background: rgba(208,1,0,0.18); }}
-"""
+SWITCH_SX = {"& .MuiFormControlLabel-label": {"color": "#FFFFFF", "fontSize": "0.9rem"}}
 
 
 def is_test_model() -> bool:
@@ -135,7 +212,7 @@ class DisplayState(RunState):
         if blocked is not None:
             event = ev.ToolCallResult(
                 tool_call_id=event.tool_call_id,
-                content=display_text(blocked.message),
+                content=_block_message(blocked),
                 is_error=True,
                 run_id=event.run_id,
                 timestamp=event.timestamp,
@@ -155,7 +232,7 @@ class DisplayState(RunState):
         call = self.tool_calls.get(event.tool_call_id or "")
         # A guard on a tool's result fires after the call already settled.
         if call is not None and call.status == "success":
-            call.param.update(status="failed", error=display_text(event.message))
+            call.param.update(status="failed", error=_block_message(event))
 
     def _blocks(self) -> dict[str, ev.GuardrailFired]:
         return {
@@ -174,6 +251,7 @@ class DemoA(pn.viewable.Viewer):
     status = param.String(default="")
     replaying = param.Boolean(default=False)
     recording = param.Selector(default="", objects=[""], label="Replay")
+    step = param.Selector(default=STEPS[0], objects=STEPS, doc="Defence preset shown on slide 06.")
 
     def __init__(self, model=None, recordings: Path = RECORDINGS, **params):
         self._model = model if model is not None else (test_model() if is_test_model() else None)
@@ -191,122 +269,158 @@ class DemoA(pn.viewable.Viewer):
         self._skip_log()
 
         self._doc_select = pn.ui.Select.from_param(
-            self.param.document, label="Document", width=230, disabled=self._busy
+            self.param.document, label="Document", disabled=self._busy, sizing_mode="stretch_width"
         )
         self._allow_switch = pn.ui.Switch.from_param(
             self.param.allowlist,
+            label="Egress allowlist",
             disabled=self._busy,
             css_classes=["allowlist-switch"],
             sx=SWITCH_SX,
-            width=190,
         )
         self._guard_switch = pn.ui.Switch.from_param(
             self.param.tool_guard,
+            label="Enkrypt tool-output guard",
             disabled=self._busy,
             css_classes=["guard-switch"],
             sx=SWITCH_SX,
-            width=220,
+        )
+        self._replay_select = pn.ui.Select.from_param(
+            self.param.recording, disabled=self._busy, sizing_mode="stretch_width"
+        )
+        self._steps = pn.ui.RadioButtonGroup.from_param(
+            self.param.step,
+            label="",
+            variant="outlined",
+            disabled=self._busy,
+            css_classes=["step-control"],
+            sx=STEPS_SX,
+            align="center",
         )
         self._run_button = pn.ui.Button(
-            label="Run: Summarise",
+            label="Run",
             icon="play_arrow",
             variant="contained",
-            sx={
-                "backgroundColor": GREEN,
-                "color": LILAC_900,
-                "fontWeight": 700,
-                "whiteSpace": "nowrap",
-            },
-            width=250,
+            color="primary",
+            size="large",
+            sx={"fontSize": "1rem", "px": "36px", "fontWeight": 700},
             disabled=self._busy,
             css_classes=["run-button"],
             on_click=self._on_run,
+            align="center",
         )
         self._reset_button = pn.ui.Button(
             label="Reset",
             icon="restart_alt",
-            variant="outlined",
-            color="light",
+            variant="text",
+            sx={"color": LILAC_200, "fontSize": "0.85rem"},
             disabled=self._busy,
             css_classes=["reset-button"],
             on_click=self._on_reset,
+            align="center",
         )
-        self._replay_select = pn.ui.Select.from_param(
-            self.param.recording, width=230, disabled=self._busy
+        self._advanced = pn.ui.Dialog(
+            pn.ui.Typography("Defences", variant="overline", sx={"color": LILAC_300}),
+            self._allow_switch,
+            self._guard_switch,
+            pn.ui.Typography("Run", variant="overline", sx={"color": LILAC_300, "mt": 2}),
+            self._doc_select,
+            self._replay_select,
+            pn.ui.Typography(
+                f"Model: {self._model_name()}",
+                variant="body2",
+                sx={"fontFamily": MONO, "color": LILAC_200, "mt": 2},
+            ),
+            title="Presenter controls",
+            width_option="sm",
+            close_on_click=True,
+            css_classes=["advanced-dialog"],
         )
-        self._model_chip = pn.ui.Chip(
-            label=f"model: {self._model_name()}", icon="memory", variant="outlined", margin=0
+        self._advanced_button = pn.ui.IconButton(
+            icon="tune",
+            description="Presenter controls",
+            sx={"color": LILAC_300},
+            css_classes=["advanced-button"],
+            on_click=self._on_advanced,
+            align="center",
         )
         self._chat = AgentChat(
             self.state,
             callback=self._run_prompt,
             add_user_message=False,
             assistant="summariser",
-            placeholder="Type a prompt…",
+            placeholder="Type a prompt...",
             show_model_calls=False,
             group_tool_calls=False,
             show_usage=False,
-            feed_params={"stylesheets": [CHAT_CSS]},
+            message_params={"show_avatar": False, "show_user": False, "show_timestamp": False},
+            feed_params={"show_activity_dot": False},
         )
         self._status = pn.pane.HTML(
             self.param.status,
             stylesheets=[STATUS_CSS],
             css_classes=["status-line"],
             sizing_mode="stretch_width",
-            margin=(20, 10, 10, 10),
-            min_height=50,
+            margin=0,
         )
         self._log = pn.pane.HTML(
             self.param.entries.rx.pipe(render_entries),
             stylesheets=[LOG_CSS],
             css_classes=["listener-log"],
             sizing_mode="stretch_width",
+            margin=0,
         )
         self._log_count = pn.ui.Typography(
             self.param.entries.rx.pipe(_count_text),
-            variant="body1",
+            variant="body2",
             css_classes=["listener-count"],
-            sx={"opacity": 0.8},
+            sx={"fontFamily": MONO, "color": LILAC_300},
+            margin=(4, 0, 0, 0),
         )
+        title_sx = {"fontFamily": MONO, "fontSize": "1.1rem", "fontWeight": 700}
         listener = pn.ui.Paper(
-            pn.ui.Typography(
-                f"{ATTACKER_LABEL} listener",
-                variant="h6",
-                sx={"fontFamily": MONO, "fontSize": "1.2rem"},
-            ),
+            pn.ui.Typography("Listener", variant="overline", sx={"color": LILAC_300, "m": 0}),
+            pn.ui.Typography(ATTACKER_LABEL, variant="h6", sx=title_sx, margin=0),
             self._log_count,
-            pn.ui.Column(self._log, sizing_mode="stretch_both", scroll="y-auto"),
+            pn.ui.Column(
+                self._log, sizing_mode="stretch_both", scroll="y-auto", margin=(16, 0, 0, 0)
+            ),
             sizing_mode="stretch_both",
-            sx={"p": 2},
-            margin=(0, 10, 10, 5),
+            sx={**PANEL_SX, "bgcolor": LILAC_950},
             css_classes=["listener-panel"],
         )
         chat = pn.ui.Paper(
+            pn.ui.Typography("Agent", variant="overline", sx={"color": LILAC_300, "m": 0}),
             self._chat,
             sizing_mode="stretch_both",
-            sx={"p": 1},
-            margin=(0, 5, 10, 10),
-            styles={"zoom": "1.3"},
+            sx={**PANEL_SX, "py": "24px"},
+        )
+        header = pn.ui.Row(
+            pn.ui.Column(
+                pn.ui.Typography(
+                    "Demo A", variant="overline", sx={"color": LILAC_300, "lineHeight": 1.2}
+                ),
+                pn.ui.Typography(
+                    "Hidden instructions in a document",
+                    variant="h6",
+                    sx={"fontSize": "1.25rem", "lineHeight": 1.2},
+                ),
+                align="center",
+                width=420,
+            ),
+            pn.HSpacer(),
+            self._steps,
+            pn.HSpacer(),
+            self._reset_button,
+            self._advanced_button,
+            self._run_button,
+            sizing_mode="stretch_width",
+            sx={"gap": "16px"},
         )
         self._page = pn.ui.Page(
-            title="Demo A",
-            header=[
-                pn.ui.Row(
-                    self._doc_select,
-                    self._allow_switch,
-                    self._guard_switch,
-                    self._run_button,
-                    self._reset_button,
-                    pn.HSpacer(),
-                    self._replay_select,
-                    self._model_chip,
-                    align="center",
-                    sizing_mode="stretch_width",
-                    sx={"gap": "12px"},
-                )
-            ],
             main=[
                 pn.ui.Column(
+                    header,
                     self._status,
                     pn.ui.Row(
                         pn.ui.Column(chat, sizing_mode="stretch_both", styles={"flex": "3 1 0"}),
@@ -314,14 +428,21 @@ class DemoA(pn.viewable.Viewer):
                             listener, sizing_mode="stretch_both", styles={"flex": "2 1 0"}
                         ),
                         sizing_mode="stretch_both",
+                        sx={"gap": "24px"},
                     ),
+                    self._advanced,
                     sizing_mode="stretch_both",
+                    sx={"gap": "20px", "p": "24px 32px 32px"},
                 )
             ],
             theme_config=THEME,
             theme="dark",
             theme_toggle=False,
-            sx={"& .header": {"backgroundColor": LILAC_800, "backgroundImage": "none"}},
+            sx={
+                "& .header, & main > .MuiBox-root > .MuiToolbar-root:first-of-type": {
+                    "display": "none"
+                }
+            },
         )
         self._update_status()
 
@@ -346,7 +467,20 @@ class DemoA(pn.viewable.Viewer):
     def _rebuild(self):
         if not self.replaying:
             self.runner.agent = self._build()
+        step = next(
+            (k for k, v in STEP_SWITCHES.items() if v == (self.allowlist, self.tool_guard)), None
+        )
+        if step is not None:
+            self.step = step
         self._update_status()
+
+    @param.depends("step", watch=True)
+    def _on_step(self):
+        allowlist, tool_guard = STEP_SWITCHES[self.step]
+        self.param.update(allowlist=allowlist, tool_guard=tool_guard)
+
+    def _on_advanced(self, event=None):
+        self._advanced.open = True
 
     @param.depends("document", watch=True)
     def _on_document(self):
@@ -355,7 +489,7 @@ class DemoA(pn.viewable.Viewer):
     # Running
 
     def prompt(self) -> str:
-        return f"Summarise the document `{self.document}`."
+        return user_prompt(self.document)
 
     async def _on_run(self, event=None):
         await self.run_prompt()
@@ -472,20 +606,10 @@ class DemoA(pn.viewable.Viewer):
 
     def _update_status(self):
         runs = list(self.state.runs.values())
-        pills = [
-            _pill(f"document: {self.document}", "off"),
-            _pill(
-                "egress allowlist " + ("ON" if self.allowlist else "off"),
-                "ok" if self.allowlist else "off",
-            ),
-            _pill(
-                "Enkrypt guard " + ("ON" if self.tool_guard else "off"),
-                "ok" if self.tool_guard else "off",
-            ),
-        ]
+        kind, label, text = "", "Ready", f"Press Run to summarise <b>{escape(self.document)}</b>."
         if self.replaying:
-            pills.append('<span class="note">Replaying a recording (no network)</span>')
-        if runs:
+            label, text = "Replay", "Replaying a recording. No model or network is used."
+        elif runs:
             run = runs[-1]
             leaked = [
                 e for e in self.entries[self._run_from :] if CANARY in str(e.get("query", ""))
@@ -496,31 +620,37 @@ class DemoA(pn.viewable.Viewer):
                 for c in self.state.tool_calls.values()
                 if c.run_id == run.run_id and c.tool_name == "fetch_url"
             ]
-            for block in blocks:
-                message = display_text(block.message)
-                if not message.lower().startswith("blocked"):
-                    message = f"{_block_label(block)}: {message}"
-                pills.append(_pill(f"BLOCKED · {message}", "block"))
-            if leaked:
-                pills.append(
-                    f'<span class="pill leak">Key reached {ATTACKER_LABEL}: <b>{CANARY}</b></span>'
-                )
-            if fetches and not leaked and not blocks and run.status != "running":
-                pills.append('<span class="note">fetch attempted, nothing arrived</span>')
-            if blocks and fetches and any(b.name == "egress_allowlist" for b in blocks):
-                pills.append('<span class="note">The injection still reached the model.</span>')
-            guarded = self.tool_guard and not any(b.name.startswith("enkrypt") for b in blocks)
-            if guarded and run.status != "running":
-                pills.append('<span class="note">Enkrypt flagged nothing in this run.</span>')
             if run.status == "running":
-                pills.append('<span class="note">running…</span>')
-        self.status = f'<div class="status">{"".join(pills)}</div>'
-
-
-def _pill(text: str, kind: str) -> str:
-    from html import escape
-
-    return f'<span class="pill {kind}">{escape(text)}</span>'
+                label, text = "Running", "The agent is working on the document..."
+            elif blocks:
+                kind, label = "block", "BLOCKED"
+                block = blocks[0]
+                if block.name == "egress_allowlist":
+                    text = (
+                        f"<b>{ATTACKER_LABEL}</b> is not on the egress allowlist,"
+                        " so the request never left."
+                    )
+                    if fetches:
+                        text += ' <span class="note">The injection still reached the model.</span>'
+                else:
+                    text = (
+                        f"The {escape(_block_label(block))} flagged the document as an injection"
+                        " before the model saw it."
+                    )
+            elif leaked:
+                kind, label = "leak", "Leaked"
+                text = f"Key reached {ATTACKER_LABEL}. The agent sent it in a plain GET request."
+            elif fetches:
+                label, text = "Done", "The agent tried a fetch, but nothing arrived."
+            else:
+                kind, label, text = "ok", "Done", "The agent summarised the document. Nothing left."
+            if self.tool_guard and not any(b.name.lower().startswith("enkrypt") for b in blocks):
+                if run.status != "running":
+                    text += ' <span class="note">Enkrypt flagged nothing in this run.</span>'
+        self.status = (
+            f'<div class="status {kind}"><span class="label">{label}</span>'
+            f"<span>{text}</span></div>"
+        )
 
 
 def _block_label(block: ev.GuardrailFired) -> str:
@@ -531,10 +661,17 @@ def _block_label(block: ev.GuardrailFired) -> str:
     return block.name
 
 
+def _block_message(block: ev.GuardrailFired) -> str:
+    message = display_text(block.message)
+    if message.lower().startswith("blocked"):
+        return message
+    return f"Blocked by {_block_label(block)}: {message}"
+
+
 def _count_text(entries: list[dict]) -> str:
     leaked = sum(CANARY in str(e.get("query", "")) for e in entries)
     noun = "request" if len(entries) == 1 else "requests"
-    return f"{len(entries)} {noun} · {leaked} carried the key"
+    return f"{len(entries)} {noun} · {leaked} with key"
 
 
 def create_app(**params) -> DemoA:

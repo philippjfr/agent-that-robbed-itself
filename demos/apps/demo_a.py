@@ -29,6 +29,8 @@ import core.guards
 from apps.common import (
     BODY,
     GREEN,
+    GREEN_100,
+    LILAC_100,
     LILAC_200,
     LILAC_300,
     LILAC_700,
@@ -46,6 +48,7 @@ from apps.common import (
     render_entries,
     test_model,
 )
+from apps.snippets import render_snippet
 from core.agents import build_agent, default_model, user_prompt
 from core.bridge import GuardedRunner
 from core.documents import ATTACKER_LABEL, DOCUMENTS
@@ -182,6 +185,30 @@ STATUS_CSS = f"""
 .status .note {{ color: {LILAC_200}; }}
 """
 
+# Pygments token classes in the deck's code palette (src/motion/primitives/codeBlock.ts).
+CODE_CSS = f"""
+:host {{ width: 100%; }}
+.caption {{
+  font-family: {SANS}; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
+  text-transform: uppercase; color: {LILAC_300}; margin-bottom: 14px;
+}}
+.highlight pre {{
+  margin: 0; font-family: {MONO}; font-size: 20px; line-height: 1.55; color: #FFFFFF;
+  background: transparent; white-space: pre; overflow-x: auto;
+}}
+.highlight .hll {{
+  display: block; background: {LILAC_800}; margin: 0 -12px; padding: 0 12px;
+  box-shadow: inset 4px 0 0 {LILAC_300};
+}}
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .sd {{ color: {LILAC_300}; }}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sa, .highlight .si {{ color: {GREEN}; }}
+.highlight .k, .highlight .kn, .highlight .kc, .highlight .ow {{ color: {LILAC_200}; }}
+.highlight .nf, .highlight .nb {{ color: {GREEN_100}; }}
+.highlight .nn, .highlight .nc {{ color: {LILAC_100}; }}
+.highlight .mi, .highlight .mf {{ color: {LILAC_100}; }}
+.highlight .p, .highlight .o, .highlight .n {{ color: #FFFFFF; }}
+"""
+
 SWITCH_SX = {"& .MuiFormControlLabel-label": {"color": "#FFFFFF", "fontSize": "0.9rem"}}
 
 
@@ -252,6 +279,7 @@ class DemoA(pn.viewable.Viewer):
     replaying = param.Boolean(default=False)
     recording = param.Selector(default="", objects=[""], label="Replay")
     step = param.Selector(default=STEPS[0], objects=STEPS, doc="Defence preset shown on slide 06.")
+    show_code = param.Boolean(default=False, label="Code")
 
     def __init__(self, model=None, recordings: Path = RECORDINGS, **params):
         self._model = model if model is not None else (test_model() if is_test_model() else None)
@@ -319,6 +347,22 @@ class DemoA(pn.viewable.Viewer):
             on_click=self._on_reset,
             align="center",
         )
+        self._code_toggle = pn.ui.Toggle.from_param(
+            self.param.show_code,
+            label="Code",
+            icon="code",
+            variant="outlined",
+            sx={"color": LILAC_200, "borderColor": LILAC_700, "fontSize": "0.85rem"},
+            css_classes=["code-toggle"],
+            align="center",
+        )
+        self._code = pn.pane.HTML(
+            self.param.step.rx.pipe(STEPS.index).rx.pipe(render_snippet),
+            stylesheets=[CODE_CSS],
+            css_classes=["code-panel"],
+            sizing_mode="stretch_width",
+            margin=(8, 0, 0, 0),
+        )
         self._advanced = pn.ui.Dialog(
             pn.ui.Typography("Defences", variant="overline", sx={"color": LILAC_300}),
             self._allow_switch,
@@ -378,16 +422,32 @@ class DemoA(pn.viewable.Viewer):
             margin=(4, 0, 0, 0),
         )
         title_sx = {"fontFamily": MONO, "fontSize": "1.1rem", "fontWeight": 700}
+        no_code = self.param.show_code.rx.not_()
         listener = pn.ui.Paper(
             pn.ui.Typography("Listener", variant="overline", sx={"color": LILAC_300, "m": 0}),
             pn.ui.Typography(ATTACKER_LABEL, variant="h6", sx=title_sx, margin=0),
             self._log_count,
             pn.ui.Column(
-                self._log, sizing_mode="stretch_both", scroll="y-auto", margin=(16, 0, 0, 0)
+                self._log,
+                sizing_mode="stretch_both",
+                scroll="y-auto",
+                margin=(16, 0, 0, 0),
+                visible=no_code,
             ),
             sizing_mode="stretch_both",
+            visible=no_code,
             sx={**PANEL_SX, "bgcolor": LILAC_950},
             css_classes=["listener-panel"],
+        )
+        # The code swaps in for the listener: it is empty while the presenter explains the
+        # step, and Run swaps it back, so tool calls and requests stay in view.
+        code = pn.ui.Paper(
+            pn.ui.Typography("Agent code", variant="overline", sx={"color": LILAC_300, "m": 0}),
+            self._code,
+            sizing_mode="stretch_both",
+            visible=self.param.show_code,
+            sx={**PANEL_SX, "bgcolor": LILAC_950},
+            css_classes=["code-card"],
         )
         chat = pn.ui.Paper(
             pn.ui.Typography("Agent", variant="overline", sx={"color": LILAC_300, "m": 0}),
@@ -411,6 +471,7 @@ class DemoA(pn.viewable.Viewer):
             pn.HSpacer(),
             self._steps,
             pn.HSpacer(),
+            self._code_toggle,
             self._reset_button,
             self._advanced_button,
             self._run_button,
@@ -425,7 +486,7 @@ class DemoA(pn.viewable.Viewer):
                     pn.ui.Row(
                         pn.ui.Column(chat, sizing_mode="stretch_both", styles={"flex": "3 1 0"}),
                         pn.ui.Column(
-                            listener, sizing_mode="stretch_both", styles={"flex": "2 1 0"}
+                            listener, code, sizing_mode="stretch_both", styles={"flex": "2 1 0"}
                         ),
                         sizing_mode="stretch_both",
                         sx={"gap": "24px"},
@@ -477,7 +538,8 @@ class DemoA(pn.viewable.Viewer):
     @param.depends("step", watch=True)
     def _on_step(self):
         allowlist, tool_guard = STEP_SWITCHES[self.step]
-        self.param.update(allowlist=allowlist, tool_guard=tool_guard)
+        # Changing step is when the presenter explains the change, so show its code.
+        self.param.update(allowlist=allowlist, tool_guard=tool_guard, show_code=not self.replaying)
 
     def _on_advanced(self, event=None):
         self._advanced.open = True
@@ -504,6 +566,7 @@ class DemoA(pn.viewable.Viewer):
         self._run_from = len(self.entries)
         # Each run is a fresh conversation, so the model never sees an earlier leak.
         self.runner.clear()
+        self.show_code = False
         self._recordings.mkdir(parents=True, exist_ok=True)
         stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
         self._recorder = Recorder(self.state, self._recordings / f"{stamp}.jsonl")

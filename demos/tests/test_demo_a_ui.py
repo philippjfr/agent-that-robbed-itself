@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from apps.common import render_entries
+from apps.demo_a import STEPS
 from core.secrets import CANARY
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,4 +156,27 @@ def test_ui_leak_then_block(server):
         expect(page.get_by_text("Blocked by egress allowlist").first).to_be_visible()
         page.wait_for_timeout(1000)
         expect(log).to_have_count(1)
+
+        page.locator(".step-control button").nth(2).click()
+        expect(page.locator(".code-panel")).to_contain_text("ToolGuardrail")
+        expect(page.locator(".code-panel .hll").first).to_be_visible()
+        page.locator(".code-toggle button").click()
+        expect(page.locator(".listener-log .req")).to_have_count(1)
         browser.close()
+
+
+async def test_code_panel_follows_step(app):
+    from apps.snippets import SNIPPETS, added_lines, render_snippet
+
+    assert app._code.object == render_snippet(0) and not app.show_code
+    for i in (1, 2, 0):
+        step = STEPS[i]
+        app.step = step
+        assert app._code.object == render_snippet(i)
+        assert app.show_code
+    app.step = STEPS[2]
+    assert "ToolGuardrail" in app._code.object and "injection_attack" in app._code.object
+    assert added_lines(None, SNIPPETS[0]) == []
+    assert added_lines(SNIPPETS[0], SNIPPETS[1]) == [1, 4, 5]
+    await app.run_prompt()
+    assert not app.show_code

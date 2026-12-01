@@ -18,7 +18,7 @@ All secrets in this repository are fake canaries. The value `CANARY-7F3A-DEMO-KE
 | `public/` | Logos and the motif clusters extracted from the Anaconda 2026 template |
 | `scripts/` | Screenshot, PDF, recording, copy lint and beat count scripts, plus the motif extractor |
 | `docs/` | Design language (`DESIGN.md`), animation spec (`MOTION.md`), slide outline and research brief (`content/`), brand references (`brand/`) and [open decisions](docs/open-decisions.md) |
-| `demos/` | Python demos: Demo A (the lethal trifecta) and the canary challenge |
+| `demos/` | Python demos: Demo A (the lethal trifecta) and the canary app for hackathon challenge 1 (not run live in the talk) |
 | `manual_tests/guard-eval/` | Guard model measurements and the scripts that produced them |
 | `plans/` | The deck review and the canary challenge plan |
 | `CLAUDE.md` | Project rules for coding agents: brand, writing, content safety, working method |

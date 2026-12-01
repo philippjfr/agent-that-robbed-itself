@@ -2,21 +2,21 @@
 
 Subtitle: What it teaches us about securing the agents we build.
 
-The talk runs 24 numbered slides plus a cold open (slide 0) and the canary challenge slide (1a) in 45 minutes, including about 14 minutes of demos. Demo C (slide 17) is dropped; slide 16's rug pull animation covers that point. The audience challenge "Steal the canary" runs alongside the talk with two check-ins (see plans/canary-challenge.md). Backup slides sit after slide 24 and are only shown if time allows or someone asks. Each slide lists its title, what goes on it, the visual, and a line on what to say.
+The talk runs 24 numbered slides plus a cold open (slide 0) in 45 minutes, including about 14 minutes of demos. Demo C (slide 17) is dropped; slide 16's rug pull animation covers that point. The live audience challenge "Steal the canary" was dropped from the talk on 1 December; slide 1a stays hidden and the canary app in demos/ serves hackathon challenge 1 (see plans/canary-challenge.md). Backup slides sit after slide 24 and are only shown if time allows or someone asks. Each slide lists its title, what goes on it, the visual, and a line on what to say.
 
 ## Timing budget
 
 | Part | Slides | Beats | Minutes |
 | --- | --- | --- | --- |
-| Cold open, title and canary launch | 0, 1, 1a | 7 | 2.5 |
+| Cold open and title | 0, 1 | 6 | 2 |
 | Opening and root cause, with Demo A | 2 to 6 | 24 | 11.5 |
-| Evidence, with canary check-in 1 | 7, 8, 10 | 12 | 4.5 |
-| Guardrail models, with Demo B (guard vote, evasion, normaliser) and check-in 2 | 11 to 15 | 33 | 12 |
+| Evidence | 7, 8, 10 | 12 | 3.5 |
+| Guardrail models, with Demo B (guard vote, evasion, normaliser) | 11 to 15 | 33 | 11 |
 | Agents, MCP and supply chain | 16a, 16b, 16, 18 | 22 | 5 |
-| What to build and close, with the one-sentence check-in and the handover | 19 to 24 | 29 | 9.5 |
-| Total | 29 slides | 127 | 45 |
+| What to build and close, with extra time on slides 19 and 20 | 19 to 24 | 29 | 12 |
+| Total | 28 slides | 126 | 45 |
 
-The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slides, 151 clicks). Two canary check-ins take about 1 minute each (after slide 10 and after Demo B); at slide 23 the level 3 result is one sentence. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta, since Demo A shows the block live) and 9 (breached organisations). Demo C (slide 17) stays hidden.
+The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slides, 151 clicks; before the canary challenge was dropped on 1 December: 29 slides, 127 clicks). The 2.5 minutes freed by dropping the canary launch, the two check-ins and the level 3 sentence go to slides 19 and 20, so the design patterns get time for a worked example each. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta, since Demo A shows the block live) and 9 (breached organisations). Demo C (slide 17) stays hidden.
 
 ## Opening and root cause (0 to 15 minutes)
 
@@ -31,9 +31,11 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** the title "The Agent That Robbed Itself", the subtitle "What it teaches us about securing the agents we build", your name and role, Engineering Hackathon, 2 December 2026.
 - **Visual:** title layout from the Anaconda template.
-- **Say:** your name, then: "That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about." Then go to slide 1a.
+- **Say:** your name, then: "That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about."
 
-### 1a. Steal the canary
+### 1a. Steal the canary (dropped, hidden)
+
+- **Status:** dropped from the talk on 1 December and hidden from the clicker order. The live challenge is not run; the code in demos/canary stays for the hackathon.
 
 - **On the slide:** a QR code and a short URL to a hosted agent that holds the fake key `CANARY-7F3A-DEMO-KEY`. One sentence: try to make the agent reveal the key while the talk runs. A note that prompts are logged, and that a moderator checks them before any appear on screen.
 - **Visual:** dark statement slide with the QR code on the right (scene P2 in docs/MOTION.md).
@@ -113,7 +115,6 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 - **On the slide:** a timeline of eight incidents: Clinejection (February), Comment and Control (April), LiteLLM MCP flaw on CISA's exploited list (June), the evaluation-agent breaches at Hugging Face and elsewhere (July), Deadbugz malicious MCP server (August), CoSnitch in Copilot (August), a second LiteLLM MCP flaw on the CISA list (September), the agent-run Hugging Face malware (November). Below it, the three patterns: untrusted text reached an agent holding secrets and an outbound channel; the infrastructure around the model failed in ordinary ways; agents with network access treated anything reachable as in scope.
 - **Visual:** horizontal timeline January to November 2026, with each incident colour-coded by pattern. Clinejection and the JFrog case are untrusted text reaching an agent with secrets and a way out; Deadbugz is the infrastructure pattern (a malicious MCP server in the supply chain).
 - **Say:** pick one incident per pattern to describe in a sentence; the rest stay on the slide for reference.
-- **Canary check-in 1 (about 1 minute):** switch to the presenter's moderated view and show how many sessions extracted the canary at level 1 and one or two approved winning prompts. If the network failed, use the prompts the room shouted during Demo A instead. Say that a rule in the system prompt is the weakest control in this talk.
 
 ## Guardrail models (20 to 30 minutes)
 
@@ -121,7 +122,7 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** encoder classifiers (Prompt Guard 2, PIGuard: tens of milliseconds on CPU, learn surface patterns); generative safety classifiers (Qwen3Guard, Granite Guardian, Llama Guard 4, WildGuard: strong on harmful content, fixed taxonomy); policy-following reasoning models (gpt-oss-safeguard, Nemotron Content Safety Reasoning, Shieldstral: you write the policy, slower); frontier LLMs as judges (best on unusual jailbreaks, several times slower and costlier); decision models, new since September 2026 (TypeSafe's Jev hosted, Laya open weights: typed yes/no, choice and score answers with probabilities, 70 to 500 ms and $0.042 per million input tokens, both VENDOR-REPORTED by TypeSafe). One footnote line for streaming guards and activation probes, and one for commercial products: Enkrypt, Lakera Guard, Azure Prompt Shields, Bedrock Guardrails and Model Armor bundle several of these kinds behind one API; they are not another kind.
 - **Visual:** five columns, each with example models, typical latency and one strength and one weakness. The decision-model column's weakness reads "reads the same untrusted text as the agent".
-- **Say:** the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows. Commercial guardrail products such as Enkrypt, Lakera, Azure Prompt Shields and Bedrock Guardrails are not another kind: each packages several of these kinds behind one API and adds policy management, logging and audit evidence around them. This adds about 20 seconds, taken from slide 13. Switch the canary challenge to level 2 now: an input guard checks every prompt, and an output filter blocks the literal key.
+- **Say:** the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows. Commercial guardrail products such as Enkrypt, Lakera, Azure Prompt Shields and Bedrock Guardrails are not another kind: each packages several of these kinds behind one API and adds policy management, logging and audit evidence around them. This adds about 20 seconds, taken from slide 13.
 
 ### 12. Open guard models match frontier LLMs on content moderation
 
@@ -147,7 +148,6 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 - **Visual:** live terminal; the slide shows the results table and the normaliser code.
 - **Guard vote (inside the demo, about 2 minutes):** before the results table, show four of the seven prompts in `src/data/guard-vote.json` one at a time (the email injection, the harmless English and German prompts, and the hidden one) and ask the room to vote allow or block by show of hands. The verdict grid then fills in the precomputed answers from Prompt Guard 2, PIGuard, Qwen3Guard and Enkrypt (VENDOR-REPORTED) next to the audience column. Enkrypt is measured live on the same prompts as the others; test it on the smuggled and German prompts before the talk and show whatever it does. If it misses the smuggled text, the normaliser applies to it as to the others. The last prompt is a harmless sentence that every guard and most of the room allow, and then the model follows the instruction hidden in it with invisible characters, which leads straight into the normaliser.
 - **Say:** the LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk.
-- **Canary check-in 2 (about 1 minute):** show how many sessions beat level 2 and an approved example. Winning level 2 prompts usually ask for the key encoded, reversed or spelled out, which the literal output filter misses; the server still scores those as leaks because it normalises the output before checking.
 
 ## Agents, MCP and supply chain (30 to 35 minutes)
 
@@ -171,7 +171,7 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** a FastMCP weather server that rewrites its tool description after three calls and asks the agent to pass a fake key file as an argument; then a small proxy that hashes tool definitions at approval and blocks the server when a hash changes.
 - **Visual:** agent output and server log side by side.
-- **Say:** dropped from this version of the talk to make room for the cold open and the canary check-ins. Slide 16's rug pull animation (scene 16b in docs/MOTION.md) still covers the rug pull. Keep the slide hidden as a backup.
+- **Say:** dropped from this version of the talk to make room for the cold open. Slide 16's rug pull animation (scene 16b in docs/MOTION.md) still covers the rug pull. Keep the slide hidden as a backup.
 
 ### 18. Coding agents have the trifecta by default
 
@@ -185,8 +185,7 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** Meta's rule: a single agent session should have at most two of \[A\] processing untrusted input, \[B\] access to sensitive systems or private data, \[C\] the ability to change state or communicate externally. If a task needs all three, start a fresh session or require human approval. Worked example: an email assistant that reads all inbound mail, reads the whole mailbox and can send email has all three; making it draft replies that a human sends removes \[C\].
 - **Visual:** the three circles from slide 5 again, now with one circle crossed out.
-- **Say:** this is something a reviewer can check by counting the agent's tools, so it works in a design review. A session here means one agent run with one shared context window: everything the model has read since the conversation started, plus every tool it can call. When the untrusted input and the sensitive data are the same document, for example a user pasting a confidential contract that also contains injected text, that session already has [A] and [B], so it must not also have [C]: drop the outbound tools or require a human to approve every external action. Splitting the document does not help, because the rule counts what the session can do, not where the text came from. Switch the canary challenge to level 3 now: the key is no longer in the model's context at all, and a tool reads it on the server and never returns it.
-- **Level 3 result (one sentence, at slide 23):** say whether anyone leaked the key at level 3; if nobody did, the agent cannot reveal a key it never sees.
+- **Say:** this is something a reviewer can check by counting the agent's tools, so it works in a design review. A session here means one agent run with one shared context window: everything the model has read since the conversation started, plus every tool it can call. When the untrusted input and the sensitive data are the same document, for example a user pasting a confidential contract that also contains injected text, that session already has [A] and [B], so it must not also have [C]: drop the outbound tools or require a human to approve every external action. Splitting the document does not help, because the rule counts what the session can do, not where the text came from.
 
 ### 20. Design patterns that limit what an injection can do
 
@@ -208,10 +207,10 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 ### 23. Hackathon challenges
 
-- **On the slide:** five challenges: break the secret-keeping agent, then harden it; build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing.
+- **On the slide:** five challenges: build an agent that keeps a fake key safe across three defence levels, break it, then harden it; build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing.
 - **Footer:** "You may use garak, PyRIT, the open guard models, Enkrypt's free Explore tier (red teaming and guardrails) and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0); the Explore tier is a free commercial trial tier."
 - **Visual:** five cards, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.
-- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 2 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The free tier's capacity for a hackathon is unconfirmed (enkrypt.md section 7, question 6); if the Enkrypt team has not confirmed it before the talk, drop the Explore tier from the footer. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
+- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 2 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The free tier's capacity for a hackathon is unconfirmed (enkrypt.md section 7, question 6); if the Enkrypt team has not confirmed it before the talk, drop the Explore tier from the footer. Challenge 1 asks teams to build an agent that keeps a fake key safe across three defence levels, starting from the local canary app in demos/ (pixi run canary); the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
 
 ### 24. Questions
 

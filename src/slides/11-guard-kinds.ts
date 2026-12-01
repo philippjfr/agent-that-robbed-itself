@@ -77,7 +77,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'columns',
   notes:
-    'The question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, (the vendor quotes $0.042 per million input tokens, VENDOR-REPORTED), but they are still classifiers that read attacker text, which slide 14 shows. This adds about 20 seconds, taken from slide 13. Switch the canary challenge to level 2 now: an input guard checks every prompt, and an output filter blocks the literal key.',
+    'The question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, (the vendor quotes $0.042 per million input tokens, VENDOR-REPORTED), but they are still classifiers that read attacker text, which slide 14 shows. This adds about 20 seconds, taken from slide 13.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

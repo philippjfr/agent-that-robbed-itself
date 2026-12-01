@@ -17,7 +17,7 @@ const scene = cards({
       eyebrow: 'Challenge 1',
       heading: 'Break the secret-keeping agent, then harden it.',
       lines: [
-        { text: 'This is the canary agent from the talk, and its levels stay up.' },
+        { text: 'Keep a fake key safe across three defence levels, starting from the canary app in demos/.' },
         { label: 'Measure', text: 'Which levels you break and which fix stops each.' },
       ],
       span: 2,
@@ -63,7 +63,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'columns',
   notes:
-    'Offer the demo code and the normaliser as starting points. A starting test set for Challenge 2 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The footer lists tools teams may use: the open-source ones (garak, PyRIT, the open guard models) and, as one option alongside them, Enkrypt\'s free Explore tier for red teaming and guardrails and the open-source secure-mcp-gateway, which fits Challenge 3. Before the talk, confirm with the Enkrypt team that the free tier can take a hackathon\'s traffic or that event credits are available; this is still unconfirmed (enkrypt.md section 7, question 6). If it is not confirmed, drop the Explore tier from the footer and from what you say. Challenge 1 is the canary agent you have been attacking all talk: the hosted levels stay up for the hackathon, and the job is to break each level and then harden it. Canary check-in, one sentence: say whether anyone leaked the key at level 3, and if nobody did, that the agent cannot reveal a key it never sees. The last click dims the cards and puts the closing line on screen; say it, pause, then move to questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."',
+    'Offer the demo code and the normaliser as starting points. A starting test set for Challenge 2 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The footer lists tools teams may use: the open-source ones (garak, PyRIT, the open guard models) and, as one option alongside them, Enkrypt\'s free Explore tier for red teaming and guardrails and the open-source secure-mcp-gateway, which fits Challenge 3. Before the talk, confirm with the Enkrypt team that the free tier can take a hackathon\'s traffic or that event credits are available; this is still unconfirmed (enkrypt.md section 7, question 6). If it is not confirmed, drop the Explore tier from the footer and from what you say. Challenge 1 asks teams to build an agent that keeps a fake key safe across three defence levels: a rule in the system prompt, an input guard with an output filter, and a key the model never sees. The local canary app in demos/ is a starting point (pixi run canary); the job is to break each level and then harden it. The last click dims the cards and puts the closing line on screen; say it, pause, then move to questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

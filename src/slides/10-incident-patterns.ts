@@ -25,7 +25,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'timeline',
   notes:
-    'Pick one incident per pattern to describe in a sentence; the rest stay on the slide for reference. Then canary check-in 1: show how many sessions extracted the canary at level 1 and say that a rule in the system prompt is the weakest control in this talk.',
+    'Pick one incident per pattern to describe in a sentence; the rest stay on the slide for reference.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

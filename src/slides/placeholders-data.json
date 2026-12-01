@@ -14,16 +14,17 @@
   "title": "The Agent That Robbed Itself: What it teaches us about securing the agents we build",
   "surface": "gradient",
   "archetype": "cover",
-  "notes": "your name, then: \"That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about.\" Then go to slide 1a.",
+  "notes": "your name, then: \"That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about.\"",
   "body": "title, your name and role, Engineering Hackathon, 2 December 2026."
  },
  {
   "n": 1.5,
   "id": "01a-canary-challenge",
+  "hidden": true,
   "title": "Steal the Canary",
   "surface": "dark",
   "archetype": "statement",
-  "notes": "launch level 1 now. Prompts are logged and moderated before anything appears on screen. We come back to it after the incident section.",
+  "notes": "hidden: the live challenge is not run during the talk. The local canary app remains a starting point for hackathon challenge 1.",
   "body": "a QR code to a hosted agent that holds the fake key CANARY-7F3A-DEMO-KEY. Your job during the talk is to make it reveal the key. Three levels, switched on as the talk goes."
  },
  {

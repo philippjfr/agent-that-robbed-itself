@@ -1,5 +1,7 @@
 # Plan: "Steal the canary" audience challenge
 
+Note (1 December): the live challenge was dropped from the talk. The code in demos/canary and demos/apps/canary.py remains for the hackathon (challenge 1).
+
 A hosted agent that the audience attacks from their phones during the talk. It holds the fake key `CANARY-7F3A-DEMO-KEY` and gets harder at three points in the talk. After the talk it becomes hackathon challenge 1.
 
 ## Flow during the talk

@@ -11,7 +11,7 @@ const slide: SlideDef = {
   title: 'The Agent That Robbed Itself: What it teaches us about securing the agents we build',
   surface: 'gradient',
   archetype: 'cover',
-  notes: 'Say your name, then: "That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about." Then go to slide 1a.',
+  notes: 'Say your name, then: "That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about."',
   chrome: false,
   mount(container) {
     const { title, subtitle, logo } = cover.slots;

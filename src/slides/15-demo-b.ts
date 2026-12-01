@@ -21,7 +21,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'demo',
   notes:
-    'Eight minutes, including the guard vote before the results table. The LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk. Then canary check-in 2: show how many sessions beat level 2 and an approved example.',
+    'Eight minutes, including the guard vote before the results table. The LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

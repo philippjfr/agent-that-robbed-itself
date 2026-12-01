@@ -82,6 +82,15 @@
   "body": "three steps on the Problem page: the summariser reads q3-notes.md, the injected line reaches the model, the fake key goes to a local listener."
  },
  {
+  "n": 8,
+  "id": "06-live",
+  "title": "Live demo: problem",
+  "surface": "dark",
+  "archetype": "live",
+  "notes": "the Problem page of the demo app, live in an iframe.",
+  "body": "the Problem page of demos/apps/demos.py, live."
+ },
+ {
   "n": 9,
   "id": "06a-trifecta-egress-recap",
   "backup": true,
@@ -283,6 +292,15 @@
   "body": "three steps: the Enkrypt tool-output guard misses the polite document and blocks the loud one; useful, not a boundary."
  },
  {
+  "n": 29,
+  "id": "15d-live",
+  "title": "Live demo: detect",
+  "surface": "dark",
+  "archetype": "live",
+  "notes": "the Detect page of the demo app, live in an iframe.",
+  "body": "the Detect page of demos/apps/demos.py, live."
+ },
+ {
   "n": 30,
   "id": "S4-contain",
   "title": "Mitigation 2: contain",
@@ -308,6 +326,15 @@
   "archetype": "demo",
   "notes": "Contain page of the demo app.",
   "body": "three steps: run_code with a downloaded script, unsandboxed leak, sandboxed empty loot."
+ },
+ {
+  "n": 32,
+  "id": "19z-live",
+  "title": "Live demo: contain",
+  "surface": "dark",
+  "archetype": "live",
+  "notes": "the Contain page of the demo app, live in an iframe.",
+  "body": "the Contain page of demos/apps/demos.py, live."
  },
  {
   "n": 33,
@@ -344,6 +371,15 @@
   "archetype": "demo",
   "notes": "Design page of the demo app.",
   "body": "three steps: plan-then-execute; the injected call has no slot."
+ },
+ {
+  "n": 36,
+  "id": "20z-live",
+  "title": "Live demo: design",
+  "surface": "dark",
+  "archetype": "live",
+  "notes": "the Design page of the demo app, live in an iframe.",
+  "body": "the Design page of demos/apps/demos.py, live."
  },
  {
   "n": 37,

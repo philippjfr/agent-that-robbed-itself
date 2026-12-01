@@ -2,7 +2,7 @@ import './deck.css';
 import type { SceneHandle, SceneKeys, SlideDef } from '../motion/types';
 import { slides } from '../slides/index';
 import { createStage, fitStage, mountSlide, unmount, type Mounted } from './stage';
-import { CHANNEL, LOOP_HOLD_END_MS, LOOP_HOLD_MS, MAX_BEAT_MOTION_MS } from './config';
+import { CHANNEL, DEMOS_ORIGIN, LOOP_HOLD_END_MS, LOOP_HOLD_MS, MAX_BEAT_MOTION_MS } from './config';
 import { startPresenter, type DeckMessage } from './presenter';
 
 export interface DeckApi {
@@ -139,24 +139,32 @@ function startDeck(host: HTMLElement): void {
   }
 
   if (!embedded) {
+    const navCommand = (k: string, shift: boolean): string | null => {
+      if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') return shift ? 'nextSlide' : 'next';
+      if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') return shift ? 'prevSlide' : 'prev';
+      if (k === 'Home') return 'first';
+      if (k === 'End') return 'last';
+      return null;
+    };
+    // The demo app forwards clicker keys once its iframe has focus (demos/apps/deck_keys.js).
+    window.addEventListener('message', (e: MessageEvent<{ type?: string; key?: string; shiftKey?: boolean }>) => {
+      if (e.origin !== DEMOS_ORIGIN || e.data?.type !== 'deck-key' || typeof e.data.key !== 'string') return;
+      const cmd = navCommand(e.data.key, !!e.data.shiftKey);
+      if (cmd) command(cmd);
+    });
     window.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
-      let cmd: string | null = null;
-      if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') cmd = e.shiftKey ? 'nextSlide' : 'next';
-      else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') cmd = e.shiftKey ? 'prevSlide' : 'prev';
-      else if (k === 'Home') cmd = 'first';
-      else if (k === 'End') cmd = 'last';
-      else if (k === 'p' || k === 'P') {
+      const cmd = navCommand(k, e.shiftKey);
+      if (cmd) {
+        e.preventDefault();
+        command(cmd);
+      } else if (k === 'p' || k === 'P') {
         window.open(`${location.pathname}?presenter${location.hash}`, 'deck-presenter', 'width=1400,height=900');
       } else if (k === 'f' || k === 'F') {
         if (document.fullscreenElement) void document.exitFullscreen();
         else void document.documentElement.requestFullscreen();
       } else if (!e.shiftKey && slideKey(k)) e.preventDefault();
-      if (cmd) {
-        e.preventDefault();
-        command(cmd);
-      }
     });
     channel!.onmessage = (e: MessageEvent<DeckMessage>) => {
       const m = e.data;

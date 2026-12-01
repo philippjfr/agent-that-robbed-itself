@@ -78,6 +78,11 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **Visual:** the Problem page: code panel, status line and a graph whose edges light up as events arrive, with the path from the document to attacker.example in yellow.
 - **Say:** the injection arrived with a correct tool role label and the model followed it anyway. Mention the egress allowlist in passing as the cheapest containment, and that it can still leak through an allowed domain (EchoLeak). If the live run does not leak on the first try, switch to the replay.
 
+
+### 6-live. Live demo: problem (time inside the demo budget above)
+
+- **On the slide:** full-bleed iframe of the Problem page, `http://localhost:5006/demos?section=problem` (override with `?demos=` on the deck URL). The presenter view and print show a static placeholder.
+- **Say:** click Run with the mouse; the clicker keeps moving slides even after clicking inside the page.
 ## Where it shows up (13 to 21.5 minutes)
 
 ### Section opener: Where it shows up
@@ -191,6 +196,11 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **On the slide:** three steps for the Detect page: put Enkrypt guards on what comes in (injection_attack on tool output) and what goes out (secrets on fetch_url arguments); the injection guard blocks the loud document before the model sees it; the polite document reads as harmless, and the secrets guard stops the key leaving in the fetch_url call. Footer: "Put guards on every surface: what comes in and what goes out."
 - **Say:** Enkrypt scored the polite document 0.0 and the loud one 0.999 (MEASURED, single run by the speaker, 26 November 2026). On the outgoing call, the secrets detector flagged the URL carrying the key in 5 of 5 runs with gpt-4.1-mini, and nothing reached the listener (MEASURED, speaker, 1 December 2026). An injection classifier alone misses polite wording; the second guard checks the thing you actually care about, the secret leaving. It catches the key because it looks like a credential, so encoding or splitting it is the next attack, which is why contain and design follow. Enkrypt is one option among several. Space Enkrypt runs at least 10 seconds apart.
 
+
+### 15d-live. Live demo: detect (time inside the demo budget above)
+
+- **On the slide:** full-bleed iframe of the Detect page, `http://localhost:5006/demos?section=detect` (override with `?demos=` on the deck URL). The presenter view and print show a static placeholder.
+- **Say:** click Run with the mouse; the clicker keeps moving slides even after clicking inside the page.
 ## Mitigation 2: contain (34 to 39 minutes)
 
 ### Section opener: Mitigation 2: contain
@@ -208,6 +218,11 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **On the slide:** three steps for the Contain page: the agent has a run_code tool and a downloaded script that reads its environment and calls out (the JFrog shape); without a sandbox, the fake key reaches the listener; in the Monty sandbox os.environ raises, there is no network, and the loot is empty.
 - **Say:** the injection still worked and the script still ran, but there was nothing to take and nowhere to send it.
 
+
+### 19z-live. Live demo: contain (time inside the demo budget above)
+
+- **On the slide:** full-bleed iframe of the Contain page, `http://localhost:5006/demos?section=contain` (override with `?demos=` on the deck URL). The presenter view and print show a static placeholder.
+- **Say:** click Run with the mouse; the clicker keeps moving slides even after clicking inside the page.
 ## Mitigation 3: design (39 to 46 minutes)
 
 ### Section opener: Mitigation 3: design
@@ -232,6 +247,11 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **On the slide:** three steps for the Design page: a planner fixes the list of tool calls from the user's request alone; the executor runs only that list while the summariser still reads the injected document; the injected fetch_url call has no slot in the plan.
 - **Say:** the cost is flexibility, which is the trade-off CaMeL measured on slide 20.
 
+
+### 20z-live. Live demo: design (time inside the demo budget above)
+
+- **On the slide:** full-bleed iframe of the Design page, `http://localhost:5006/demos?section=design` (override with `?demos=` on the deck URL). The presenter view and print show a static placeholder.
+- **Say:** click Run with the mouse; the clicker keeps moving slides even after clicking inside the page.
 ## What to build (46 to 49.5 minutes)
 
 ### Section opener: What to build

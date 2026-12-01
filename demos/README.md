@@ -92,6 +92,7 @@ pixi run lint
 - Rehearse the full demo once with the network off.
 - Do not run `pixi install` on the day; use the environment frozen by `pixi.lock`.
 - Start both apps 15 minutes before the talk.
+- The deck embeds each page on a live slide after its demo card (`src/deck/liveDemo.ts`), loaded on first visit and kept for the talk. Press Run with the mouse. After you click inside the page, `apps/deck_keys.js` forwards PageDown, PageUp, arrows, Space, Home and End to the deck, so the clicker still moves slides; keys typed in a text field stay in the app. If the app is down, the slide shows the start command and retries.
 - If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
 
 ## Fallbacks

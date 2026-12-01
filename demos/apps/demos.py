@@ -13,7 +13,9 @@ presenter controls or the ``replay`` query argument.
 # pyright: reportAssignmentType=false
 from __future__ import annotations
 
+import base64
 from functools import partial
+from pathlib import Path
 
 import panel as pn
 import param
@@ -24,6 +26,10 @@ from apps.shell import RECORDINGS, DemoShell
 from apps.theme import THEME
 
 pn.extension(throttled=True)
+
+# Inlined as a data URL so it needs no extra static route in pixi.toml.
+_DECK_KEYS = base64.b64encode((Path(__file__).parent / "deck_keys.js").read_bytes()).decode()
+pn.config.js_files["deck_keys"] = f"data:text/javascript;base64,{_DECK_KEYS}"
 
 HIDE_PAGE_HEADER = {
     "& .header, & main > .MuiBox-root > .MuiToolbar-root:first-of-type": {"display": "none"}

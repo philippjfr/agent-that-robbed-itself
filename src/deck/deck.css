@@ -63,3 +63,12 @@ body.presenter { background: var(--lilac-950); color: var(--text-on-dark); font-
 .pv-stats .over { color: var(--error-red); }
 .pv-notes { grid-column: 1 / -1; font-size: 28px; line-height: 1.35; overflow: auto; }
 .pv-notes h2 { font-family: var(--font-heading); font-weight: 500; font-size: 24px; margin: 0 0 8px; color: var(--text-muted-on-dark); }
+
+/* Live demo slides (liveDemo.ts): the iframe renders at the stage's 1920x1080 and scales with it. */
+.live-demo { position: absolute; inset: 0; z-index: 1; visibility: hidden; background: var(--lilac-950); }
+.live-demo--shown { visibility: visible; }
+.live-demo iframe { position: absolute; inset: 0; width: 1920px; height: 1080px; border: 0; }
+.live-demo__msg {
+  position: absolute; left: var(--margin-x); top: 480px; width: 1700px; margin: 0;
+  font-family: var(--font-mono); font-size: var(--size-body); color: var(--text-on-dark);
+}

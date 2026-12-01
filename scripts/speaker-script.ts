@@ -1,4 +1,4 @@
-// Writes docs/content/speaker-script.md from the live deck, so the notes never drift from the slides.
+// Writes docs/content/speaker-notes-full.md from the live deck, so the notes never drift from the slides.
 import { writeFileSync } from 'node:fs';
 import { openDeck } from './_server';
 
@@ -29,8 +29,8 @@ try {
     if (m.notes) out += `${m.notes}\n`;
     if (m.id === '24-questions') past = true;
   }
-  writeFileSync('docs/content/speaker-script.md', out);
-  console.log(`wrote docs/content/speaker-script.md (${meta.length} slides)`);
+  writeFileSync('docs/content/speaker-notes-full.md', out);
+  console.log(`wrote docs/content/speaker-notes-full.md (${meta.length} slides)`);
 } finally {
   await s.close();
 }

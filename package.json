@@ -12,7 +12,8 @@
     "pdf": "tsx scripts/pdf.ts",
     "record": "tsx scripts/record.ts",
     "lint:copy": "tsx scripts/lint-copy.ts",
-    "count-beats": "tsx scripts/count-beats.ts"
+    "count-beats": "tsx scripts/count-beats.ts",
+    "speaker-script": "tsx scripts/speaker-script.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

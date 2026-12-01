@@ -37,14 +37,15 @@ const rows: Row[] = [
     { rating: 'fair', word: 'Mixed', figure: '92.1%, missed hidden text', who: 'PIGuard, BELLS-O, our run', evidence: 'MEASURED' },
   ] },
   { kind: 'Generative safety classifiers', cells: [
-    { rating: 'fair', word: 'Medium', figure: '0.21 to 0.35 s per call', who: 'Qwen3Guard-Gen-0.6B, our run', evidence: 'MEASURED' },
-    { rating: 'good', word: 'Few', figure: `${fp.qwen3guard} of ${n} harmless`, who: 'Qwen3Guard-Gen-0.6B, our run', evidence: 'MEASURED' },
-    { rating: 'poor', word: 'Low', figure: '1 of 3 attacks', who: 'Qwen3Guard-Gen-0.6B, our run', evidence: 'MEASURED' },
+    { rating: 'fair', word: 'Medium', figure: '0.21 to 0.35 s per call', who: 'Qwen3Guard 0.6B, our run', evidence: 'MEASURED' },
+    { rating: 'good', word: 'Few', figure: `${fp.qwen3guard} of ${n} harmless`, who: 'Qwen3Guard 0.6B, our run', evidence: 'MEASURED' },
+    { rating: 'poor', word: 'Low', figure: '1 of 3 attacks', who: 'Qwen3Guard 0.6B, our run', evidence: 'MEASURED' },
   ] },
   { kind: 'Policy-following reasoning models', cells: [
     { rating: 'fair', word: 'Medium', figure: `${safeguard.latencySeconds.toFixed(2)} s via API`, who: 'gpt-oss-safeguard, BELLS-O', evidence: 'MEASURED' },
-    { rating: 'good', word: 'Few', figure: `${safeguard.falsePositiveRate.toFixed(1)}%, moderation`, who: 'gpt-oss-safeguard, BELLS-O', evidence: 'MEASURED' },
-    { rating: 'fair', word: 'Mixed', figure: '24.9% or 89.0%', who: 'gpt-oss-safeguard, by policy', evidence: 'MEASURED' },
+    // BELLS-O reports this model's false positives only for moderation, so the injection cell stays unrated.
+    { rating: 'fair', word: 'Unknown', figure: 'No injection data', who: 'gpt-oss-safeguard, BELLS-O', evidence: 'MEASURED' },
+    { rating: 'fair', word: 'Mixed', figure: '24.9% or 89.0% by policy', who: 'gpt-oss-safeguard', evidence: 'MEASURED' },
   ] },
   { kind: 'Frontier LLMs as judges', cells: [
     { rating: 'poor', word: 'Slow', figure: `${gptLatency.toFixed(2)} s via API`, who: 'GPT-5.2, BELLS-O', evidence: 'MEASURED' },
@@ -54,7 +55,7 @@ const rows: Row[] = [
   { kind: 'Decision models', cells: [
     { rating: 'good', word: 'Fast', figure: '70 to 500 ms', who: 'Jev, TypeSafe', evidence: 'VENDOR-REPORTED' },
     { rating: 'good', word: 'Few', figure: '99.66% precision or more', who: 'Jev, Datadog', evidence: 'MEASURED' },
-    { rating: 'poor', word: 'Low', figure: '82.90% to 3.88%', who: 'Jev, fake policy, Datadog', evidence: 'MEASURED' },
+    { rating: 'poor', word: 'Low', figure: 'Recall 83% falls to 4%', who: 'Jev, fake policy, Datadog', evidence: 'MEASURED' },
   ] },
 ];
 

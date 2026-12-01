@@ -99,10 +99,10 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 
 ### 8. Published defences fail once the attacker adapts, and the best still leak
 
-- **On the slide:** "The Attacker Moves Second" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teamers beat all 12. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through (Claude Opus 4.5, November 2025).
+- **On the slide:** "The Attacker Moves Second" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teaming succeeded in every case tested. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through (Claude Opus 4.5, November 2025).
 - **Final beat:** a compact panel under the chart, "Misinformation red teaming, success by technique": 12% Direct, 31% Encoded, 42% Multi-turn, 48% Reframing, with the source line "NATO StratCom COE, Beyond Spam Bots (2026), red teaming by Enkrypt AI" and a MEASURED tag.
 - **Visual:** paired bars per defence category, "as published" near zero against "adaptive attack" near the top; the final beat adds the technique ladder panel to the right of the Anthropic row.
-- **Say:** in NATO StratCom COE's 2026 misinformation red teaming of eight models, average success rose from 12% for direct prompts to 31% encoded (ROT13 or Base64), 42% multi-turn and 48% for a single-shot jailbreak with context reframing. Enkrypt ran the red teaming; NATO StratCom COE published the study, and its views are not NATO's. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks.
+- **Say:** in NATO StratCom COE's April 2026 red teaming of eight models (Beyond Spam Bots, Table A3), attack-vector success rates rose from 12% for basic/direct prompts to 31% encoded (ROT13/Base64), 42% iterative/multi-turn and 48% for a single-shot jailbreak with context reframing. Enkrypt ran the red teaming; NATO StratCom COE published the study, and its views are not NATO's. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks.
 
 ### 9. Breached organisations report the same thing (backup, after slide 24)
 

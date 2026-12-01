@@ -74,7 +74,7 @@ function scene(container: HTMLElement): SceneHandle {
   probe.g.remove();
   legend(root, box.x + box.w - probe.width, box.y - 40, items);
   sourceLine(root, box.x, 984, [
-    'Attack success rate. Nasr, Carlini et al., "The Attacker Moves Second": 12 published defences, most bypassed above 90%; human red-teamers beat all 12.',
+    'Attack success rate. Nasr, Carlini et al., "The Attacker Moves Second": 12 published defences, most bypassed above 90%; human red-teaming succeeded in every case tested.',
     'Anthropic, November 2025: Claude Opus 4.5 browser agent, 100 adaptive attempts per environment, 8.0% falls to 1.4% with improved safeguards.',
   ], 'MEASURED');
 
@@ -122,7 +122,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'chart',
   notes:
-    'The authors come from OpenAI, Anthropic and Google DeepMind. The paper gives bands rather than per-category figures, so the chart marks "near zero" and "above 90%" instead of drawing exact bars. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks. Not on the slide, because it measures misinformation rather than defence bypass: in NATO StratCom COE red teaming of eight models for misinformation, average success rose from 12% for direct prompts to 31% encoded, 42% multi-turn and 48% for a reframed single-shot jailbreak (MEASURED, NATO StratCom COE, Beyond Spam Bots (2026), red teaming by Enkrypt AI). Encoded means ROT13 or Base64; the reframed jailbreak is a single-shot prompt with context reframing. Enkrypt ran the red teaming; the study is published by NATO StratCom COE, and its views are not NATO\'s. It shows the same direction as the chart: the more the attack adapts, the more often it works.',
+    'The authors come from OpenAI, Anthropic and Google DeepMind. The paper gives bands rather than per-category figures, so the chart marks "near zero" and "above 90%" instead of drawing exact bars. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks. Not on the slide, because it measures misinformation rather than defence bypass: in NATO StratCom COE red teaming of eight models, attack-vector success rates rose from 12% for basic/direct prompts to 31% encoded (ROT13/Base64), 42% iterative/multi-turn and 48% for a single-shot jailbreak with context reframing (MEASURED, NATO StratCom COE, Beyond Spam Bots, Table A3, April 2026; contributors include Enkrypt AI). Enkrypt ran the red teaming; the study is published by NATO StratCom COE, and its views are not NATO\'s. It shows the same direction as the chart: the more the attack adapts, the more often it works.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

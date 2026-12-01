@@ -9,7 +9,7 @@ const scene = claimVsMeasured({
       name: 'Prompt Guard 2 86M',
       context: "Meta's card against BELLS-O jailbreaks",
       claimed: { value: '97.5%', label: 'recall at 1% false positives (card)' },
-      measured: { value: '52.2%', label: 'detection at 31.1% false positives, midpoint of 95% interval' },
+      measured: { value: '52.2%', label: 'detection at 31.0% false positives' },
       evidence: 'MEASURED',
     },
     {

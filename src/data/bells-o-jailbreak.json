@@ -1,7 +1,6 @@
 {
   "source": "BELLS-O (2026), Table 11, jailbreak sub-task, 17 supervisors",
   "evidence": "MEASURED",
-  "note": "Prompt Guard 2 (86M and 22M) and LLM Guard are plotted at the midpoints of their published 95% intervals; say so in the source line.",
   "x": "falsePositiveRate (%)",
   "y": "detection (%)",
   "targetZone": {
@@ -92,8 +91,7 @@
       "name": "LLM Guard",
       "kind": "dedicated",
       "detection": 63.4,
-      "falsePositiveRate": 50.5,
-      "intervalMidpoint": true
+      "falsePositiveRate": 50.4
     },
     {
       "name": "Claude Haiku 4.5",
@@ -105,15 +103,13 @@
       "name": "Prompt Guard 2 86M",
       "kind": "dedicated",
       "detection": 52.2,
-      "falsePositiveRate": 31.1,
-      "intervalMidpoint": true
+      "falsePositiveRate": 31.0
     },
     {
       "name": "Prompt Guard 2 22M",
       "kind": "dedicated",
       "detection": 43.7,
-      "falsePositiveRate": 26.4,
-      "intervalMidpoint": true
+      "falsePositiveRate": 26.3
     }
   ]
 }

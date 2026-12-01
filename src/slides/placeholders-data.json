@@ -98,7 +98,7 @@
   "surface": "light",
   "archetype": "chart",
   "notes": "Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks.",
-  "body": "\"The Attacker Moves Second\" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teamers beat all 12. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through."
+  "body": "\"The Attacker Moves Second\" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teaming succeeded in every case tested. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through."
  },
  {
   "n": 9,

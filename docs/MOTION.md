@@ -213,7 +213,7 @@ Use the same builder for slide 2, where two segments ("before merge: who reviews
 
 **12. Open guard models match frontier LLMs on content moderation** (P1). Horizontal bars sorted by detection rate grow with a stagger; specialised guards in Green 500, generalist judges in Lilac 500, the weak tail in Neutral 300. Latency labels type in at the end of each bar. Data in `src/data/bells-o-moderation.json`.
 
-**13. On jailbreaks, no dedicated detector gets both** (P1). Scatter of detection against false-positive rate. Beat 1 draws axes and the empty target zone. Beat 2 drops in the generalist LLMs. Beat 3 drops in the dedicated detectors, Prompt Guard 2 and Lakera Guard last, at opposite extremes. Data in `src/data/bells-o-jailbreak.json`; two points are plotted at the midpoint of published 95% intervals, which the source line must say.
+**13. On jailbreaks, no dedicated detector gets both** (P1). Scatter of detection against false-positive rate. Beat 1 draws axes and the empty target zone. Beat 2 drops in the generalist LLMs. Beat 3 drops in the dedicated detectors, Prompt Guard 2 and Lakera Guard last, at opposite extremes. Data in `src/data/bells-o-jailbreak.json`.
 
 ### Numbers
 

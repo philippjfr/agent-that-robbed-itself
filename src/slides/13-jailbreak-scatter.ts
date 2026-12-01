@@ -2,7 +2,7 @@ import type { SlideDef } from '../motion/types';
 import { scatter, type ScatterPoint } from '../motion/scenes/scatter';
 import data from '../data/bells-o-jailbreak.json';
 
-type P = (typeof data.points)[number] & { intervalMidpoint?: boolean };
+type P = (typeof data.points)[number];
 
 // Hand-placed labels: the generalist cluster is too dense to label each point, so only the
 // best generalist is named and the group gets one note.
@@ -25,7 +25,7 @@ const points: ScatterPoint[] = (data.points as P[])
       x: p.falsePositiveRate,
       y: p.detection,
       fill: dedicated ? '--lilac-500' : '--neutral-400',
-      label: lab ? `${p.name}${p.intervalMidpoint ? '*' : ''}` : undefined,
+      label: lab ? p.name : undefined,
       ...lab,
       beat: dedicated ? 2 : 1,
       order: dedicated ? ORDER.indexOf(p.name) : 0,
@@ -52,7 +52,6 @@ const scene = scatter({
     { label: 'Generalist LLM', fill: '--neutral-400', shape: 'circle' },
   ],
   source: [
-    '* Prompt Guard 2 (86M and 22M) and LLM Guard are plotted at the midpoint of their published 95% intervals.',
     'BELLS-O (2026), Table 11, jailbreak sub-task, 17 supervisors.',
   ],
   evidence: data.evidence as 'MEASURED',

@@ -79,7 +79,7 @@ The strongest measured number available is that every frontier model tested in t
 | --- | --- | --- |
 | 1.8 million attempts, 62,000 successful breaks | Public red-teaming of 22 anonymised LLM agents across 44 harmful agent behaviours, March to April 2025 | [UK AISI and Gray Swan](https://www.grayswan.ai/blog/uk-aisi-x-gray-swan-agent-red-teaming-challenge-results-snapshot) |
 | Every model failed, average attack success 12.7% | Each agent was successfully attacked at least once in every behaviour category | [The Decoder on the ART paper](https://the-decoder.com/every-leading-ai-agent-failed-at-least-one-security-test-during-a-massive-red-teaming-competition/) |
-| 13 of 13 frontier models hijacked | More than 250,000 agent-hijacking attempts from over 400 participants; attacks found against robust models transferred to weaker ones | [NIST CAISI, 23 March 2026](https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition) |
+| 13 of 13 frontier models hijacked | More than 250,000 agent-hijacking attempts from over 400 participants; attacks found against robust models transferred to weaker ones | [NIST CAISI, 23 March 2026](https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition) |
 | 72.8% attack success | Tool poisoning via MCP tool descriptions, 45 real MCP servers, 353 tools, 1,312 test cases, 20 agents; refusal rate under 3%; more capable models were often more susceptible | [MCPTox, AAAI 2026](https://arxiv.org/abs/2508.14925) |
 | 8.0% falls to 1.4% | Claude Opus 4.5 browser agent against an adaptive attacker with 100 attempts per environment, without and with Anthropic's improved safeguards | [Anthropic, November 2025](https://www.anthropic.com/research/prompt-injection-defenses) |
 | 80 to 90% of the operation done by AI | State-sponsored espionage campaign (GTG-1002) run through Claude Code against about 30 targets, with 4 to 6 human decision points per campaign | [Anthropic, November 2025](https://www.anthropic.com/news/disrupting-AI-espionage) |
@@ -90,7 +90,7 @@ The strongest measured number available is that every frontier model tested in t
 
 | Figure | What it measures | Source |
 | --- | --- | --- |
-| Above 90% bypass for most of 12 defences | Adaptive attacks (gradient, RL, search, human) against prompting, training and filtering defences that originally reported near-zero attack success; human red-teamers beat all 12 | [Nasr, Carlini et al., "The Attacker Moves Second"](https://arxiv.org/abs/2510.09023) |
+| Above 90% bypass for most of 12 defences | Adaptive attacks (gradient, RL, search, human) against prompting, training and filtering defences that originally reported near-zero attack success; human red-teaming succeeded in every case tested | [Nasr, Carlini et al., "The Attacker Moves Second"](https://arxiv.org/abs/2510.09023) |
 | 100% evasion | Emoji smuggling (text hidden in emoji variation selectors) against all six tested detectors, including Azure Prompt Shield and Meta Prompt Guard | [Hackett et al., Mindgard and Lancaster](https://arxiv.org/abs/2504.11168) |
 | Over 25% false positives | Every dedicated jailbreak detector in BELLS-O flagged more than a quarter of benign prompts that merely looked like jailbreaks | [BELLS-O, 2026](https://arxiv.org/abs/2606.20668) |
 | 86% to 4.4% | Jailbreak success against Claude without and with first-generation Constitutional Classifiers | [Anthropic, February 2025](https://www.anthropic.com/research/constitutional-classifiers) |
@@ -236,7 +236,7 @@ The table combines the independent BELLS-O results with each model's basic facts
 
 Recent releases not yet in an independent benchmark: [Mistral Shieldstral 1.0](https://mistral.ai/news/shieldstral/) (August 2026, 3B, text and image, plain-language policies, Apache 2.0, runs on one 16 GB GPU), [Nemotron 3.5 Content Safety](https://huggingface.co/blog/nvidia/nemotron-3-5-content-safety) (June 2026, 4B, multimodal and multilingual, custom policies, 128K context) and [Granite Guardian 4.1](https://research.ibm.com/blog/granite-4-1-ai-foundation-models) (April 2026, 8B).
 
-&#91;embedded content: BELLS-O (2026), Table 11, jailbreak sub-task, 17 supervisors · Prompt Guard 2 and LLM Guard plotted at the midpoints of the published 95% intervals\]
+&#91;embedded content: BELLS-O (2026), Table 11, jailbreak sub-task, 17 supervisors\]
 
 On jailbreaks, the dedicated detectors sit at the extremes: Prompt Guard 2 misses about half the attacks, while Lakera Guard catches 95% by flagging 82% of benign look-alikes. Generalist LLMs cluster between 60% and 91% detection with 6% to 29% false positives, and no system reaches the illustrative target corner.
 
@@ -387,7 +387,7 @@ Unconfirmed: an earlier draft of this brief said the MCP Gateway "blocks unsafe 
 
 **Enkrypt's own research.** "No Free Lunch with Guardrails" ([arXiv 2504.00441](https://arxiv.org/abs/2504.00441)), written by five Enkrypt researchers, argues that stronger guardrails cost usability and that over-blocking benign content is under-studied. Cite it on slide 13 as Enkrypt's own research agreeing with the independent results, not its F1 scores as evidence of quality (it reports no false-positive rates).
 
-**NATO StratCom COE, "Beyond Spam Bots"** ([April 2026](https://stratcomcoe.org/publications/download/Beyond-Spam-Bots-FINAL.pdf); the views are not NATO's). Eight models red-teamed for misinformation. Average success by technique: direct prompts 12%, encoded prompts (ROT13 or Base64) 31%, multi-turn 42%, single-shot jailbreak with context reframing 48%. Supports slide 8 as an extra data point. Tag MEASURED; source line "NATO StratCom COE (2026), red teaming by Enkrypt AI".
+**NATO StratCom COE, "Beyond Spam Bots"** ([April 2026](https://stratcomcoe.org/publications/download/Beyond-Spam-Bots-FINAL.pdf); the views are not NATO's). Eight models red-teamed; contributors include Enkrypt AI. Attack-vector success rates (Table A3): basic/direct 12%, encoded (ROT13/Base64) 31%, iterative/multi-turn 42%, single-shot jailbreak with context reframing 48%. Supports slide 8 as an extra data point. Tag MEASURED; source line "NATO StratCom COE (2026), red teaming by Enkrypt AI".
 
 Claims not to make: any Enkrypt detection rate without dataset, tag and source; "most accurate" or "fastest"; that it detects invisible-character smuggling, works in German or stops rug pulls unless tested before the talk; its detector architectures as facts; customer names; analyst recognition as evidence.
 
@@ -502,7 +502,7 @@ The outline below fits 45 minutes with two core demos and leaves five minutes fo
 
 - [UK AISI and Gray Swan: Agent Red-Teaming Challenge results](https://www.grayswan.ai/blog/uk-aisi-x-gray-swan-agent-red-teaming-challenge-results-snapshot)
 - [The Decoder: every leading AI agent failed at least one security test](https://the-decoder.com/every-leading-ai-agent-failed-at-least-one-security-test-during-a-massive-red-teaming-competition/)
-- [NIST CAISI: Insights into AI agent security from a large-scale red-teaming competition](https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition)
+- [NIST CAISI: Insights into AI agent security from a large-scale red-teaming competition](https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition)
 - [Nasr, Carlini et al.: The Attacker Moves Second](https://arxiv.org/abs/2510.09023)
 - [Anthropic: Mitigating the risk of prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses)
 - [Anthropic: Constitutional Classifiers](https://www.anthropic.com/research/constitutional-classifiers)

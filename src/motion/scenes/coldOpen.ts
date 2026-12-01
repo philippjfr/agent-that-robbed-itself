@@ -119,7 +119,7 @@ export function coldOpenScene(container: HTMLElement): Scene {
         },
       },
       {
-        caption: 'The loot file holds API keys, database credentials and a process list, in public.',
+        caption: 'The loot file holds an OpenAI key, database credentials and a process list, in public.',
         build(tl, t) {
           lootFile.exit(tl, t);
           loot.enter(tl, t);

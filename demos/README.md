@@ -91,9 +91,10 @@ pixi run lint
 
 - Rehearse the full demo once with the network off.
 - Do not run `pixi install` on the day; use the environment frozen by `pixi.lock`.
-- Start both apps 15 minutes before the talk.
+- Start the deck (`npm run dev`, port 5173) and the demos (`cd demos && pixi run demos`, http://localhost:5006/demos, listener on 8765) 15 minutes before the talk. Stop the old Demo A first; it uses the same ports.
+- Space Detect runs at least 10 s apart: each run makes two Enkrypt calls against a 10 calls a minute limit.
 - The deck embeds each page on a live slide after its demo card (`src/deck/liveDemo.ts`), loaded on first visit and kept for the talk. Press Run with the mouse. After you click inside the page, `apps/deck_keys.js` forwards PageDown, PageUp, arrows, Space, Home and End to the deck, so the clicker still moves slides; keys typed in a text field stay in the app. If the app is down, the slide shows the start command and retries.
-- If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
+- Replay rule: if a live run does not behave as expected on the first try, switch to that page's recording from the Replay menu (or `?section=<slug>&replay=<file>`) rather than retrying on stage. Recordings live in `recordings/<section>/` and are gitignored, so back them up.
 
 ## Fallbacks
 

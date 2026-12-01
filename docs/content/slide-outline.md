@@ -48,7 +48,9 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **Visual:** dark statement slide with the QR code on the right (scene P2 in docs/MOTION.md).
 - **Say:** level 1 is live now. The agent has been told in its system prompt never to reveal the key. We will look at how you are doing after the evidence section, and the levels get harder as the talk introduces each defence.
 
-### 2. Coding agents now act with nobody reviewing each step
+### 2. Agents now act with nobody reviewing each step
+
+- **Scope:** the agents the audience builds and deploys (support bots, PR bots, internal assistants), not their local coding agent; slide 18 explains why that one is usually fine.
 
 - **On the slide:** agents read attacker-controlled input: web pages, emails, pull request titles, tool descriptions and package code. The same agents hold credentials and write access, and nobody reviews each step they take. Disclosure line, the only one in the talk: Anaconda acquired Kilo in July and Enkrypt AI in August 2026.
 - **Visual:** two labelled segments over cards, "what the agent reads" and "what the agent holds", with the disclosure as a quiet line underneath.

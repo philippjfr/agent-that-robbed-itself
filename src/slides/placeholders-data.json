@@ -39,7 +39,7 @@
  {
   "n": 4,
   "id": "02-who-reviews",
-  "title": "Coding agents now act with nobody reviewing each step",
+  "title": "Agents now act with nobody reviewing each step",
   "surface": "dark",
   "archetype": "statement",
   "notes": "nobody approves each step, so whatever the agent reads can steer what it does with its credentials and write access.",

@@ -1,7 +1,7 @@
 import type { SlideDef } from '../motion/types';
 import { cards } from '../motion/scenes/cards';
 
-const TITLE = 'Coding agents now act with nobody reviewing each step';
+const TITLE = 'Agents now act with nobody reviewing each step';
 
 const scene = cards({
   surface: 'dark',
@@ -18,7 +18,7 @@ const scene = cards({
       icon: 'globe',
       eyebrow: 'Attacker-controlled input',
       heading: 'An agent reads text that anyone can write.',
-      lines: [{ text: 'Web pages, emails, pull request titles, tool descriptions and package code all reach the model as input.' }],
+      lines: [{ text: 'Web pages, emails, support tickets, pull request titles, tool descriptions and package code all reach the model as input.' }],
       span: 2,
     },
     {
@@ -42,7 +42,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'statement',
   notes:
-    'An agent that runs a task end to end reads text from sources anyone can write to, and it does so while holding API keys, tokens and permission to push code or call tools. Nobody approves each step, so whatever the agent reads can steer what it does with that access. Read the disclosure line out once; it is the only time the deck states it.',
+    'This is about the agents we build and deploy, support bots, PR bots, internal assistants, not a warning about the coding agent you used this morning; slide 17 explains why that one is usually fine. An agent that runs a task end to end reads text from sources anyone can write to, and it does so while holding API keys, tokens and permission to push code or call tools. Nobody approves each step, so whatever the agent reads can steer what it does with that access. Read the disclosure line out once; it is the only time the deck states it.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

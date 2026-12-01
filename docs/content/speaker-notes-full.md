@@ -20,11 +20,11 @@ Say your name, then: "That story is where the title comes from. In it, the agent
 
 About 10 seconds. The first act explains why prompt injection exists and ends with a live run of the problem.
 
-## 4. Coding agents now act with nobody reviewing each step
+## 4. Agents now act with nobody reviewing each step
 
 4 clicks.
 
-An agent that runs a task end to end reads text from sources anyone can write to, and it does so while holding API keys, tokens and permission to push code or call tools. Nobody approves each step, so whatever the agent reads can steer what it does with that access. Read the disclosure line out once; it is the only time the deck states it.
+This is about the agents we build and deploy, support bots, PR bots, internal assistants, not a warning about the coding agent you used this morning; slide 17 explains why that one is usually fine. An agent that runs a task end to end reads text from sources anyone can write to, and it does so while holding API keys, tokens and permission to push code or call tools. Nobody approves each step, so whatever the agent reads can steer what it does with that access. Read the disclosure line out once; it is the only time the deck states it.
 
 ## 5. In 2026, agents are the attacker, the victim and the careless insider
 

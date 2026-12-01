@@ -20,7 +20,8 @@ Short cues per slide; full notes are in the presenter view (P).
 ## 3. The problem
 - ~10 s. Why prompt injection exists; ends with a live run.
 
-## 4. Coding agents now act with nobody reviewing each step
+## 4. Agents now act with nobody reviewing each step
+- The agents we build and deploy, not your coding agent this morning (slide 17 says why that one is fine).
 - Reads text anyone can write, while holding keys, tokens, push rights.
 - No step approval, so what it reads steers what it does.
 - Read the disclosure line once; only time it is stated.

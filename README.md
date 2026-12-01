@@ -1,57 +1,70 @@
-# The Agent That Robbed Itself: starter bundle
+# The Agent That Robbed Itself
 
-Everything needed to build the talk deck in a Claude Code session: the content, the research, the design language, the animation framework spec, brand tokens, logos and chart data.
+What it teaches us about securing the agents we build.
+
+A talk for the PwC Engineering Hackathon, 2 December 2026, by Philipp Rudiger (Anaconda). This repository holds the animated slide deck, the motion framework it is built on, the data behind every chart, the live demos and the guard measurements quoted on the slides.
+
+All secrets in this repository are fake canaries. The value `CANARY-7F3A-DEMO-KEY`, the `demo` tokens in docs and test fixtures, and the `attacker.example` and `db.example` hosts exist only to be leaked on stage. No real credentials are committed; API keys are read from environment variables at runtime.
 
 ## What is in here
 
 | Path | Contents |
 | --- | --- |
-| `CLAUDE.md` | Project rules Claude Code reads automatically: brand, writing, content safety, working method |
-| `docs/DESIGN.md` | Design language: colour as trust level, type scale, 48 px flow grid, motifs, components, motion principles, slide archetypes |
-| `docs/MOTION.md` | Animation framework: stack, architecture, beat model, primitives, and the animated scene for every slide (attacks, defences, timeline, charts, counters, stack, checklist, code) with priorities |
-| `docs/content/slide-outline.md` | The 24-slide outline, exported from the research doc |
-| `docs/content/research-brief.md` | The full research brief, exported from the research doc |
-| `docs/brand/` | Anaconda brand references (core rules, motifs, SVG and chart rules, template layout guide) and the 2026 slide template |
-| `src/styles/tokens.css` | Brand ramps, semantic roles, type sizes, layout and motion tokens |
-| `src/data/` | BELLS-O moderation and jailbreak data, and the 2026 incident timeline |
-| `public/brand/` | Logo on dark, logo on light, logomark (SVG) |
+| `index.html`, `src/main.ts`, `src/deck/` | Deck shell: slide registry, beat navigation, URL hash, presenter window, print mode |
+| `src/motion/` | Motion framework: stage, beat model, roles, primitives (nodes, tracks, packets, gates, context windows) and reusable scenes (flow, bars, scatter, timeline, checklist and more) |
+| `src/slides/` | One file per slide, registered by id over the placeholders in `src/slides/placeholders-data.json` |
+| `src/data/` | Chart and timeline data: BELLS-O moderation and jailbreak results, the 2026 incident timeline, guard vote and multi-turn results |
+| `src/styles/tokens.css` | Brand ramps, semantic roles, type, layout and motion tokens |
+| `public/` | Logos and the motif clusters extracted from the Anaconda 2026 template |
+| `scripts/` | Screenshot, PDF, recording, copy lint and beat count scripts, plus the motif extractor |
+| `docs/` | Design language (`DESIGN.md`), animation spec (`MOTION.md`), slide outline and research brief (`content/`), brand references (`brand/`) and [open decisions](docs/open-decisions.md) |
+| `demos/` | Python demos: Demo A (the lethal trifecta) and the canary challenge |
+| `manual_tests/guard-eval/` | Guard model measurements and the scripts that produced them |
+| `plans/` | The deck review and the canary challenge plan |
+| `CLAUDE.md` | Project rules for coding agents: brand, writing, content safety, working method |
 
-The original research doc, with both tabs, is at https://claude.ai/artifact/GoumaWDirUqDUyQQZYhBQt.
+## Running the deck
 
-## Getting started
+```
+npm install
+npm run dev
+```
 
-1. Unzip into a working folder, for example `~/talks/2026-12-pwc-who-attacks-the-agent/`.
-2. `git init` there, then start Claude Code in that folder.
-3. Paste the kickoff prompt below.
+Open the URL Vite prints. Arrow keys, Page Up and Page Down, and Space step through beats; Shift with an arrow jumps a whole slide; Home and End go to the first and last slide. `p` opens the presenter window (notes, next slide and timer), which stays in sync with the audience window, and `f` toggles fullscreen. Every beat is reachable with a clicker's next and previous buttons.
 
-## Kickoff prompt
+The URL hash is `#/<slide>/<beat>`, with a 1-based slide and 0-based beat. Query flags: `?instant` skips animation, `?print` lays out the final beat of every slide, `?loop[=N]` loops a slide, `?presenter` opens the presenter view, `?embed` disables keyboard handling, and `?defence=<name>` picks a defence ending on flow slides.
 
-> Read `CLAUDE.md`, `docs/DESIGN.md` and `docs/MOTION.md` in full, and skim `docs/content/slide-outline.md`.
->
-> Set up the project: Vite with TypeScript, and install `gsap`, `d3-scale`, `d3-axis`, `d3-shape`, `d3-array`, `d3-time`, `d3-time-format`, `lucide`, `shiki`, `qrcode`, `@fontsource/space-grotesk`, `@fontsource/inter` and `@fontsource/space-mono`, plus `playwright` as a dev dependency. Import `src/styles/tokens.css` globally.
->
-> Build in this order, and after each step run the screenshot script and look at the output before moving on:
->
-> 1. The deck shell from `docs/MOTION.md` section 1 and 2: slide registry, keyboard and clicker navigation by beat, URL hash `#/slide/beat`, a presenter window with the "Say" notes from the outline and a timer, and print mode. Add `npm run shots` (Playwright, every slide at every beat, 1920 by 1080) and `npm run lint:copy` (fails on em or en dashes in slide text and notes).
-> 2. The motion core: `stage.ts`, `beats.ts`, `roles.ts` and the primitives `node`, `track`, `packet`, `contextWindow`, `gate`, `badge`, `caption` and `tag`.
-> 3. The `flow` builder, proved on slide 5 (the lethal trifecta) using the spec in `docs/MOTION.md` section 2, including the `egress-allowlist` defence variant. Stop here and show me screenshots of every beat before continuing.
-> 4. The remaining priority 1 scenes: slides 4, 7, 10, 12, 13, 15 (evasion flow and normaliser code), 16 (tool poisoning and rug pull), 19 and 22.
-> 5. All other slides as static layouts on the archetypes in `docs/DESIGN.md` section 8, then priority 2 animations.
-> 6. `npm run pdf` (final beat of every slide) and `npm run record` (MP4 of every priority 1 animated slide via ffmpeg).
->
-> Extract the cover, section opener and closer motif clusters from `docs/brand/Anaconda_Company_Template_2026.pptx` (zero-based layout indices 13, 18 and 24, as in `docs/brand/pptx.md`) instead of drawing new ones.
+## Scripts
 
-## Schedule
+| Command | What it does |
+| --- | --- |
+| `npm run shots [-- <slide-id> ...]` | Playwright screenshots of every slide at every beat, 1920 by 1080, into `out/shots/` |
+| `npm run pdf` | PDF of the final beat of every slide |
+| `npm run record` | MP4 recordings of the animated slides (needs ffmpeg) |
+| `npm run lint:copy` | Fails on em or en dashes in slide text and notes |
+| `npm run typecheck` | TypeScript check |
+| `npm run count-beats` | Prints slides and beats on the main path |
+| `npm run build` | Typecheck and production build into `dist/` |
 
-The talk is on Wednesday 2 December at 11:00. A workable plan: shell, motion core and the trifecta scene by Friday 27 November; all priority 1 scenes by Sunday 29 November; every slide in place by Monday 30 November; rehearsal, PDF and MP4 fallbacks on Tuesday 1 December, with no new features after that.
+## Demos
 
-## Open decisions
+See [demos/README.md](demos/README.md) for the full setup. In short:
 
-1. **Footer.** The template footer says "Confidential & Proprietary © 2026 Anaconda". Decide whether that clause belongs on slides shared with PwC after the talk, or whether the footer should read "© 2026 Anaconda" with the slide number.
-2. **Timeline patterns (resolved).** Clinejection and the November JFrog agent-run malware are assigned to the untrusted-text pattern and the Deadbugz campaign to the infrastructure pattern, following the brief's descriptions of each incident; `src/data/incidents-2026.json` records the reasoning.
-3. **Slides 16 and 18.** Each now has an animated flow as well as text content. Either split each into two slides (flow on dark, then table or list on white) or let the flow occupy the first beats and the text the last.
-4. **Section openers.** The outline has five sections but no opener slides. Template section openers would add about five seconds each and give the dark and white rhythm a clear reset.
-5. **Projector.** Check the venue's resolution and connection. The deck is designed for 1920 by 1080; at 16:10 it letterboxes, which is fine on a dark slide but shows bars on white ones.
-6. **Canary challenge network.** PwC must approve participants reaching an external URL during the talk; otherwise the challenge falls back to prompts shouted during Demo A (see plans/canary-challenge.md).
-7. **Canary challenge hosting.** Choose where the hosted agent runs and which model provider it uses; the build takes about a day.
-8. **Questions for the Enkrypt team** (see `enkrypt.md` section 7), to settle before 2 December: (1) may Enkrypt's unpublished benchmark numbers be cited publicly, and will updated numbers be ready in time; (2) does `injection_attack` catch Unicode tag characters and emoji variation selectors, and does the API normalise input first; (3) how do the injection and policy detectors perform on German; (4) what the "under 15 ms" MCP Gateway figure measures; (5) whether the gateway re-runs registration guardrails when a server's tool definitions change mid-session; (6) free-tier access or credits for hackathon teams; (7) what kinds of models sit behind the injection and policy detectors, at a level that can be said in public.
+```
+cd demos
+pixi install
+pixi run listener   # fake attacker endpoint on localhost
+pixi run demo-a     # Demo A app
+pixi run canary     # canary challenge app
+pixi run test       # tests that need no API keys
+```
+
+The demos read these environment variables, which you set yourself and which are never committed: `OPENAI_API_KEY`, `ENKRYPT_API_KEY` or `ENKRYPTAI_API_KEY`, `CANARY_PRESENTER_TOKEN` and `DEMO_MODEL`.
+
+The demo environment installs `panel-agents` in editable mode from a local checkout, so `demos/pixi.toml` needs that path adjusted on another machine.
+
+## Guard measurements
+
+`manual_tests/guard-eval/` contains the measurements behind the guard slides. `build_prompts.py` builds the test prompts from `src/data/guard-vote.json`; `run_guards.py` scores them with the open guard models (PIGuard, Qwen3Guard, Prompt Guard 2 and others) through Hugging Face transformers with greedy decoding, seed 0 and batch size 1, and records hardware and library versions in each results file. The `run_enkrypt*.py` scripts send the same prompts to the Enkrypt guardrails API and read the key from `ENKRYPT_API_KEY`. The other `build_*` and `run_*` scripts cover the false positive search and multi-turn injection, and each `*-summary.md` explains its run.
+
+The prompt file `prompts.json` is deliberately not committed, because it contains a live injection string encoded in invisible Unicode tag characters. Rebuild it with `python build_prompts.py` from that folder before rerunning a measurement.

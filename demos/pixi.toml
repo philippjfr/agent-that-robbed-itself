@@ -1,5 +1,5 @@
 [workspace]
-name = "who-attacks-the-agent-demos"
+name = "agent-that-robbed-itself-demos"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]
 

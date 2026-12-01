@@ -256,7 +256,7 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 
 ### Section opener: What to build
 
-- **On the slide:** template layout 18 with the logomark, the title "What to build" and the subtitle "The layers, a checklist for shipping and the hackathon challenges."
+- **On the slide:** template layout 18 with the logomark, the title "What to build" and the subtitle "The layers and a checklist for shipping."
 - **Say:** about 10 seconds; name the act and move on.
 
 ### 21. Detect, contain and design in the defence stack
@@ -269,10 +269,11 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 
 - **On the slide:** six checks: count the trifecta in every session; give tools the least privilege and per-task credentials; pin MCP servers and their tool definitions; put an egress allowlist in front of the agent; normalise and classify untrusted text and outbound tool calls; log every tool call and test that one action revokes the agent's credentials and network access. Bottom line: the EU Cyber Resilience Act's reporting duty has applied since 11 September 2026, and the AI Act's robustness requirements apply from 2 December 2027 for stand-alone high-risk systems (Annex III) and from 2 August 2028 for high-risk AI in regulated products (Annex I).
 - **Visual:** a numbered checklist.
-- **Say:** the checklist is the slide people photograph, so keep it readable from the back of the room. Rollout advice for any guard, vendor-neutral: run it in logging-only mode first, measure false positives on your own traffic, then warn, then block.
+- **Say:** the checklist is the slide people photograph, so keep it readable from the back of the room. Rollout advice for any guard, vendor-neutral: run it in logging-only mode first, measure false positives on your own traffic, then warn, then block. Close on: "If the key had not been in the container that loaded the model, the loot file would have been empty."
 
-### 23. Hackathon challenges
+### 23. Hackathon challenges (hidden)
 
+- **Status:** hidden from the clicker order on 1 December; the closing line moves to slide 22.
 - **On the slide:** four challenges: build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing. The canary app challenge is dropped for now.
 - **Footer:** "You may use garak, PyRIT, the open guard models and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0)."
 - **Visual:** four cards in one row, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.

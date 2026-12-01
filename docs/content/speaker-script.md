@@ -245,28 +245,25 @@ Short cues per slide; full notes are in the presenter view (P).
 ## 41. Before you ship an agent
 - Readable from the back; people photograph this.
 - Item 5: logging only, measure FP, then warn, then block.
+- Close: "If the key had not been in the container that loaded the model, the loot file would have been empty." Pause, then questions.
 
-## 42. Hackathon challenges
-- Offer demo code and normaliser; Challenge 1 set has 10 harmless, 10 injection.
-- Last click: "If the key had not been in the container that loaded the model, the loot file would have been empty." Pause, then questions.
-
-## 43. Questions
+## 42. Questions
 - If silent: are guardrails worth it? Yes, as one layer among several.
 
 ## Backups
 
-## 44. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
+## 43. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
 - Fake pre-approval: 0.76 to 0.48 [MEASURED]; Jev recall 82.90% to 3.88%.
 - Fast pre-filter only; permissions and egress enforce. ~90 s.
 
-## 45. Guards that judge one message miss attacks spread across turns (backup)
+## 44. Guards that judge one message miss attacks spread across turns (backup)
 - Turn 5 leaks, every guard allows; slow escalation top score 0.41 [MEASURED].
 - Whole-chat 512-token classifier: truncate from the left.
 
-## 46. The lethal trifecta: the egress allowlist ending (backup)
+## 45. The lethal trifecta: the egress allowlist ending (backup)
 - Allowlist blocks attacker.example; injection reached the model, secret stayed.
 - Keep list narrow; no open redirects or image proxies.
 
-## 47. Breached organisations report the same thing (backup)
+## 46. Breached organisations report the same thing (backup)
 - Breached organisations only, not the market.
 - Ordinary failures around the model; engineers already know the fixes.

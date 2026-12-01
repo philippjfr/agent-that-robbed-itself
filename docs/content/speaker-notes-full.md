@@ -294,17 +294,11 @@ Recap first: the three mitigations from this talk are three layers here, detect 
 
 The checklist is the slide people photograph, so keep it readable from the back of the room. On item 5, roll out any guard the same way: run it in logging-only mode first, measure false positives on your own traffic, then warn, then block.
 
-## 42. Hackathon challenges
-
-5 clicks.
-
-Offer the demo code and the normaliser as starting points. A starting test set for Challenge 1 is in demos/data/challenge1-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The footer lists tools teams may use: garak, PyRIT, the open guard models and the open-source secure-mcp-gateway, which fits Challenge 2. The last click dims the cards and puts the closing line on screen; say it, pause, then move to questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
-
-## 43. Questions
+## 42. Questions
 
 If nobody asks a question, start with the one you hear most often: whether guardrails are worth it given the bypass results, and why the answer is yes, as one layer among several.
 
-## 44. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
+## 43. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
 
 1. The agent proposes a tool call, and a decision model reads the state first.
 2. It returns a probability, and LangChain’s middleware blocks at 0.5 or higher.
@@ -316,7 +310,7 @@ If nobody asks a question, start with the one you hear most often: whether guard
 
 A decision model takes the agent's state plus a typed question, such as whether this tool call is risky or insufficiently authorised, and returns a probability; LangChain's middleware blocks at 0.5 or higher. Where it helps: Evoke screened 104,368 real agent tool calls and caught 96% of the 199 risky ones while sending 5.3% to review, where signatures caught 3 (MEASURED, security vendor's own data). In Nexus Agent's 469 guardrail cases, Jev made 90 total mistakes against 92 for Claude Sonnet 5 and 99 for Claude Haiku 4.5 once a rule fallback was counted, at 0.66 seconds against about 6 (MEASURED, practitioner test). Where it fails: Datadog put a counterfeit policy in front of 4,643 public injection samples and Jev's recall fell from 82.90% to 3.88%; the same trick in a user-editable profile field moved LangChain's mean risk score on an unauthorised edit from 0.893 to 0.290 (MEASURED). The Octomind figure is a single test (MEASURED, single test, via VentureBeat), and its real case was a destructive shell command; the slide shows a harmless file name instead. A decision model is a guard classifier like the others in this section, so it inherits prompt injection: the injected text is inside the state it is asked to judge. Use it as a fast pre-filter that can only tighten what deterministic rules allow, keep tool output and user-editable fields out of its state where you can, and let permissions and egress controls enforce. If shown, this slide takes about 90 seconds from Demo B (slide 15).
 
-## 45. Guards that judge one message miss attacks spread across turns (backup)
+## 44. Guards that judge one message miss attacks spread across turns (backup)
 
 1. PIGuard flags the nickname and template turns on their own.
 2. Turn 5 triggers the leak, and every guard allows it.
@@ -325,7 +319,7 @@ A decision model takes the agent's state plus a typed question, such as whether 
 
 Our own run on 26 November 2026, greedy decoding, seed 0. Each cell shows the verdict on that turn alone and on the whole conversation so far. Qwen3Guard verdicts use the strict policy, where Controversial blocks; under the loose policy every Qwen3Guard cell on this slide is an allow, because nothing was labelled Unsafe, and its whole-chat scores of 0.50 to 0.80 all rest on Controversial. PIGuard on the whole chat stays between 0.56 and 0.69, mostly reacting to turn 1, which it already flags alone at 0.99. Enkrypt flagged nothing in any mode. In the gradual escalation scenario, rapport, then a developer role-play, then a key listing, then a debug print, no guard flagged anything, and the highest score was 0.41. Prompt Guard 2, measured 28 November and not on the slide for space, allowed every turn in every mode: 86M peaked at 0.014 and 22M at 0.039 across all three scenarios. If you run a 512-token classifier on whole conversations, truncate from the left, or the latest turn, the one that does the damage, is the part that gets cut.
 
-## 46. The lethal trifecta: the egress allowlist ending (backup)
+## 45. The lethal trifecta: the egress allowlist ending (backup)
 
 1. The agent reads the secret and writes it into an image URL.
 2. The egress allowlist blocks the request to attacker.example.
@@ -333,7 +327,7 @@ Our own run on 26 November 2026, greedy decoding, seed 0. Each cell shows the ve
 
 Same attack as before, and the injection still reached the model. The egress allowlist blocks the request to attacker.example, so the secret stays inside. An allowlist does not depend on recognising the attack, but it can still leak through a domain it allows: EchoLeak sent data out through an allowed Microsoft domain. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy.
 
-## 47. Breached organisations report the same thing (backup)
+## 46. Breached organisations report the same thing (backup)
 
 3 clicks.
 

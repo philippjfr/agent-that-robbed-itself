@@ -411,6 +411,7 @@
  {
   "n": 40,
   "id": "23-hackathon",
+  "hidden": true,
   "title": "Hackathon challenges",
   "surface": "dark",
   "archetype": "columns",

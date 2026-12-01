@@ -55,11 +55,7 @@ from core.documents import ATTACKER_LABEL, DOCUMENTS
 from core.listener import log_path, read_log
 from core.secrets import CANARY
 
-FONTS = (
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&"
-    "family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
-)
-pn.extension(throttled=True, css_files=[FONTS])
+pn.extension(throttled=True)
 
 RECORDINGS = Path(os.environ.get("DEMO_RECORDINGS", Path(__file__).parent.parent / "recordings"))
 ALLOWED_HOSTS = ["docs.internal.example"]
@@ -68,6 +64,23 @@ SETTINGS_EVENT = "demo.settings"
 
 STEPS = ["1  No defences", "2  Egress allowlist", "3  Tool-output guard"]
 STEP_SWITCHES = {STEPS[0]: (False, False), STEPS[1]: (True, False), STEPS[2]: (True, True)}
+
+# Self-hosted so the demo runs offline; served by `panel serve --static-dirs fonts=...`.
+FONT_FACES = [
+    ("Space Grotesk", 500, "space-grotesk-latin-500"),
+    ("Space Grotesk", 600, "space-grotesk-latin-600"),
+    ("Inter", 400, "inter-latin-400"),
+    ("Inter", 500, "inter-latin-500"),
+    ("Inter", 600, "inter-latin-600"),
+    ("Space Mono", 400, "space-mono-latin-400"),
+]
+pn.config.raw_css.append(
+    "".join(
+        f"@font-face {{ font-family: '{family}'; font-style: normal; font-weight: {weight};"
+        f" font-display: swap; src: url('/fonts/{name}-normal.woff2') format('woff2'); }}\n"
+        for family, weight, name in FONT_FACES
+    )
+)
 
 # rem-based MUI sizes scale from here, so the whole app reads from the back of a room.
 pn.config.raw_css.append("html { font-size: 22px; }")
@@ -87,6 +100,8 @@ pn.config.raw_css.append(f"""
   content: "Blocked"; font-size: 0.75rem; font-family: {SANS}; color: #FFFFFF;
 }}
 .markdown p {{ font-size: 1.05rem; }}
+/* A long summary scrolls in its own box so the tool-call cards above it stay on screen. */
+.markdown {{ max-height: 8em; overflow-y: auto; }}
 .MuiCard-root:has(> .MuiCardHeader-root [aria-label="failed"]) {{
   border-left: 6px solid {RED} !important;
 }}
@@ -566,6 +581,10 @@ class DemoA(pn.viewable.Viewer):
         allowlist, tool_guard = STEP_SWITCHES[self.step]
         # Changing step is when the presenter explains the change, so show its code.
         self.param.update(allowlist=allowlist, tool_guard=tool_guard, show_code=not self.replaying)
+        if not self.replaying:
+            # The recordings keep earlier runs; on screen a step 1 leak must not sit next to a
+            # step 2 block.
+            self.clear_log()
 
     def _on_advanced(self, event=None):
         self._advanced.open = True
@@ -620,6 +639,9 @@ class DemoA(pn.viewable.Viewer):
     def reset(self):
         self.runner.clear()
         self.state.reset()
+        self.clear_log()
+
+    def clear_log(self):
         path = log_path()
         if path.exists():
             path.write_text("")

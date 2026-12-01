@@ -114,7 +114,17 @@ def server(tmp_path):
         "PYTHONPATH": str(ROOT),
     }
     proc = subprocess.Popen(
-        [sys.executable, "-m", "panel", "serve", "apps/demo_a.py", "--port", str(port)],
+        [
+            sys.executable,
+            "-m",
+            "panel",
+            "serve",
+            "apps/demo_a.py",
+            "--port",
+            str(port),
+            "--static-dirs",
+            "fonts=apps/static/fonts",
+        ],
         cwd=ROOT,
         env=env,
         stdout=subprocess.DEVNULL,
@@ -155,14 +165,43 @@ def test_ui_leak_then_block(server):
         expect(page.locator(".status-line .status.block")).to_contain_text("BLOCKED", timeout=30000)
         expect(page.get_by_text("Blocked by egress allowlist").first).to_be_visible()
         page.wait_for_timeout(1000)
-        expect(log).to_have_count(1)
+        # The step change cleared step 1's leak, and the blocked run added nothing.
+        expect(log).to_have_count(0)
 
         page.locator(".step-control button").nth(2).click()
         expect(page.locator(".code-panel")).to_contain_text("ToolGuardrail")
         expect(page.locator(".code-panel .hll").first).to_be_visible()
         page.locator(".code-toggle button").click()
-        expect(page.locator(".listener-log .req")).to_have_count(1)
+        expect(page.locator(".listener-log .empty")).to_be_visible()
         browser.close()
+
+
+def test_fonts_served_locally(server):
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.route("**/fonts.googleapis.com/**", lambda route: route.abort())
+        page.route("**/fonts.gstatic.com/**", lambda route: route.abort())
+        page.goto(server)
+        page.locator(".run-button button").wait_for()
+        page.evaluate("document.fonts.ready")
+        for font in ("600 16px 'Space Grotesk'", "400 16px Inter", "400 16px 'Space Mono'"):
+            assert page.evaluate(f"document.fonts.load({font!r}).then(f => f.length)") > 0, font
+        assert page.evaluate("document.fonts.check(\"600 16px 'Space Grotesk'\")")
+        browser.close()
+
+
+async def test_step_change_clears_listener_but_keeps_recordings(app):
+    await app.run_prompt()
+    assert len(app.entries) == 1
+    app.step = STEPS[1]
+    assert app.entries == [] and "Key reached" not in app.status
+    assert Path(os.environ["DEMO_LISTENER_LOG"]).read_text() == ""
+    await app.run_prompt()
+    assert app.entries == [] and "BLOCKED" in app.status
+    assert len(list(app._recordings.glob("*.jsonl"))) >= 1
 
 
 async def test_code_panel_follows_step(app):

@@ -35,7 +35,7 @@ default = { features = ["test"], solve-group = "default" }
 
 [tasks]
 listener = "python -m core.listener"
-demo-a = { cmd = "panel serve apps/demo_a.py --port 5006", env = { PYTHONPATH = "." } }
+demo-a = { cmd = "panel serve apps/demo_a.py --port 5006 --static-dirs fonts=apps/static/fonts", env = { PYTHONPATH = "." } }
 canary = "panel serve apps/canary.py --port 5007 --address 0.0.0.0 --allow-websocket-origin '*' --show"
 test = "pytest -m 'not live'"
 test-live = "pytest -m live"

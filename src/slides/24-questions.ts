@@ -5,8 +5,7 @@ import { entranceScene, inlineMotif } from '../motion/scenes/cover';
 import closerSvg from '../../public/motifs/closer.svg?raw';
 import './cover.css';
 
-// TODO: replace with the demo repository and source list URL before the talk.
-export const QR_URL = 'https://github.com/TODO/who-attacks-the-agent';
+export const QR_URL = 'https://github.com/philippjfr/agent-that-robbed-itself';
 
 const base = import.meta.env.BASE_URL;
 const px = (r: { x: number; y: number; w: number }) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });

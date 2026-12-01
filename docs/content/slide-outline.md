@@ -214,7 +214,7 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 
 ### 24. Questions
 
-- **On the slide:** "Questions?", your contact details and a QR code to the demo repository and source list.
+- **On the slide:** "Questions?", your contact details and a QR code to the demo repository and source list at https://github.com/philippjfr/agent-that-robbed-itself.
 - **Visual:** closing layout from the Anaconda template.
 - **Say:** if nobody asks a question, start with the one you hear most often: whether guardrails are worth it given the bypass results, and why the answer is yes, as one layer among several.
 

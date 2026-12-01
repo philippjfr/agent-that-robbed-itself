@@ -19,6 +19,7 @@ import panel as pn
 import param
 from panel_agents import AgentChat, Recorder, load_events
 from panel_agents import events as ev
+from panel_agents.components.tool_call import ToolCallCard
 
 import core.guards
 from apps.common import (
@@ -47,7 +48,8 @@ from core.secrets import CANARY
 RECORDINGS = Path(os.environ.get("DEMO_RECORDINGS", Path(__file__).parent.parent / "recordings"))
 SETTINGS_EVENT = "demo.settings"
 
-GRAPH_HEIGHT = 330
+# Flexes with the viewport so the chat keeps room for its input at 1600x900.
+GRAPH_HEIGHT = "clamp(220px, 30vh, 330px)"
 
 HEADING_SX = {"color": LILAC_300, "m": 0, "lineHeight": 2}
 
@@ -311,9 +313,15 @@ class DemoShell(pn.viewable.Viewer):
         graph = (
             pn.ui.Paper(
                 self.graph,
-                height=GRAPH_HEIGHT,
                 sizing_mode="stretch_width",
-                sx={**PANEL_SX, "p": 0, "overflow": "hidden", "bgcolor": LILAC_950},
+                styles={"flex": "none"},
+                sx={
+                    **PANEL_SX,
+                    "p": 0,
+                    "height": GRAPH_HEIGHT,
+                    "overflow": "hidden",
+                    "bgcolor": LILAC_950,
+                },
                 margin=(0, 0),
                 css_classes=["graph-panel"],
             )
@@ -359,6 +367,9 @@ class DemoShell(pn.viewable.Viewer):
             self._reset_button,
             self._settings_button,
             self._run_button,
+            # A zero-height child of the page column still gets a gap before it, so the
+            # dialog hosts in the header row where it costs nothing.
+            pn.ui.Column(self._settings, width=0, height=0, margin=0),
             sizing_mode="stretch_width",
             sx={"gap": "16px", "alignItems": "center"},
         )
@@ -367,10 +378,8 @@ class DemoShell(pn.viewable.Viewer):
             self._status,
             *([graph] if graph is not None else []),
             body,
-            # Outside the gap flow, so the closed dialog adds no trailing gap.
-            pn.ui.Column(self._settings, height=0, margin=0),
             sizing_mode="stretch_both",
-            sx={"gap": GAP, "p": GAP},
+            sx={"gap": "16px", "p": "16px 24px"},
             css_classes=[f"page-{section.slug}"],
         )
 
@@ -464,6 +473,17 @@ class DemoShell(pn.viewable.Viewer):
             self._last_run = time.monotonic()
             self._refresh_recordings()
             self._update_status()
+            self._settle_chat()
+
+    def _settle_chat(self):
+        """Fold the settled tool cards so the final answer fits under them, then show it."""
+        if self.section.placeholder is not None:
+            return
+        cards = [v for v in self._chat._views.values() if isinstance(v, ToolCallCard)]
+        for card in cards:
+            # The Blocked badge is the point of a failed call; keep its message open.
+            card.collapsed = card.call.status == "failed"
+        self._chat._scroll()
 
     def _settings_value(self) -> dict:
         return {
@@ -566,6 +586,7 @@ class DemoShell(pn.viewable.Viewer):
             self.replaying = False
             self.recording = ""
             self._update_status()
+            self._settle_chat()
 
     # Status line
 

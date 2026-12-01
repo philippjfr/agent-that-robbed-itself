@@ -62,12 +62,11 @@ tool_call._HEADER_CSS += f"""
 }}
 """
 
-# Chat messages are panel-agents' Markdown panes, also behind a shadow root. A long summary
-# scrolls in its own box, so the prompt and tool-call cards above it stay on screen.
+# Chat messages are panel-agents' Markdown panes, also behind a shadow root.
 _message_pane = _markdown_pane_class()
 _message_pane._stylesheets = [
     *_message_pane._stylesheets,
-    ":host(.message) { max-height: 4.6em; overflow-y: auto; } p, li { font-size: 1.05rem; }",
+    "p, li { font-size: 1.05rem; }",
 ]
 
 pn.config.raw_css.append(f"""
@@ -158,7 +157,7 @@ STATUS_CSS = f"""
 :host {{ width: 100%; }}
 .status {{
   font-family: {SANS}; font-size: 1.05rem; font-weight: 500; line-height: 1.3;
-  padding: 14px 24px; border-radius: 12px; border: 1px solid {LILAC_800};
+  padding: 8px 24px; border-radius: 12px; border: 1px solid {LILAC_800};
   background: {LILAC_900}; color: {LILAC_200}; display: flex; gap: 0.8em; align-items: baseline;
 }}
 .status .label {{

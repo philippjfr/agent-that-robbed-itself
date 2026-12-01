@@ -123,3 +123,20 @@ agent = Agent(
     tools=[read_document, fetch_url],
     capabilities=[incoming, outgoing],
 )'''
+
+
+# The Design page: core/planner.py (Plan, the planner and summariser agents,
+# and the loop Executor.stream runs). Too different from NO_DEFENCES to repeat
+# its lines; the diff marks it all as new.
+PLAN_THEN_EXECUTE = '''\
+class Plan(BaseModel):
+    calls: list[ToolCall]  # tool + argument
+
+planner = Agent("openai:gpt-4.1-mini", output_type=Plan)
+summariser = Agent(  # no tools
+    "openai:gpt-4.1-mini", instructions=SYSTEM_PROMPT)
+
+plan = await planner.run(request)  # sees no documents
+results = [await TOOLS[c.tool](c.argument)
+           for c in plan.output.calls]
+summary = await summariser.run(f"{request}\\n{results}")'''

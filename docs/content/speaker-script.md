@@ -103,17 +103,17 @@ Short cues per slide; full notes are in the presenter view (P).
 - Scanners: Snyk Agent Scan, Cisco MCP Scanner, Enkrypt MCP Hub.
 - Vulnerabilities in 73% of 25,000 servers [VENDOR-REPORTED], Enkrypt's definition.
 
-## 17. Your coding agent has the trifecta, and the model is the only guard
-- Open on their experience: all day, nothing happens. Why?
-- Model refuses untargeted injections; attacks rarely target you; leaks look normal.
-1. Three legs: issues, keys, shell and network.
-2. Issue asks for key; model declines this time.
-3. 1.4% with safeguards [VENDOR-REPORTED].
-4. NIST: 13 of 13 hijacked [MEASURED].
-5. Not targeted yet; leak looks like a push.
-6. Comment and Control, April 2026 [REPORTED]; also CVE-2026-54316, worms with hooks.
+## 17. A local agent gets one blind shot; a public agent faces an attacker in the loop
+- Open on their experience: all day, nothing happens. Why? One blind shot.
+- 1.4% over 100 tries is ~75% at least once: say "by arithmetic".
+1. Local: one issue, model declines, attacker never sees it.
+2. Public PR bot: attacker sees each refusal, adapts.
+3. Attempt 37 gets through; one success is enough.
+4. 100 tries, 1.4% with safeguards [VENDOR-REPORTED].
+5. Most of 12 near-zero defences bypassed >90% [MEASURED].
+6. Comment and Control, April 2026 [REPORTED].
 7. No secrets for untrusted PRs.
-8. "Usually fine means the model refused this time. It is a guard, not a boundary."
+8. "Near zero holds only when the attacker isn't in the loop."
 
 ## 18. Mitigation 1: detect
 - ~10 s. Weakest to strongest; detection first because most teams reach for it.

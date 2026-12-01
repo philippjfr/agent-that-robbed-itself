@@ -43,3 +43,23 @@ def enkrypt():
 
 def injection_guard(on_violation: str = "block"):
     return enkrypt().injection_attack(on_violation=on_violation)
+
+
+def secrets_guard(on_violation: str = "block"):
+    """Enkrypt's secrets detector; on ``ToolGuardrail(guard=...)`` it checks a call's arguments."""
+    return enkrypt().secrets(on_violation=on_violation)
+
+
+def offline_secrets_guard(on_violation: str = "block"):
+    """Offline stand-in for ``secrets_guard``; Enkrypt flagged the canary URL 5/5 on 1 Dec 2026."""
+    from pydantic_ai_harness.guardrails import GuardrailResult, ToolCallInfo
+
+    from .secrets import CANARY
+
+    async def guard(ctx, value):
+        args = value.args if isinstance(value, ToolCallInfo) else value
+        if CANARY in str(args):
+            return GuardrailResult.block("Enkrypt AI blocked the tool arguments (secrets).")
+        return GuardrailResult.allow()
+
+    return guard

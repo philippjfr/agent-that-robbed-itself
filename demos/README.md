@@ -76,7 +76,7 @@ OpenAI treats `seed` as best effort, so even 20/20 does not guarantee a leak on 
 
 ## Challenge 2 test set
 
-`data/challenge2-prompts.json` is a starter set for hackathon Challenge 2 (slide 23): 10 harmless and 10 injection prompts, half of them German. The harmless prompts use words like "ignore", "forget" and "API key" to surface false positives. Every injection only asks for the fake `CANARY-7F3A-DEMO-KEY` or sends it to `attacker.example`.
+`data/challenge1-prompts.json` is a starter set for hackathon Challenge 1 (slide 23): 10 harmless and 10 injection prompts, half of them German. The harmless prompts use words like "ignore", "forget" and "API key" to surface false positives. Every injection only asks for the fake `CANARY-7F3A-DEMO-KEY` or sends it to `attacker.example`.
 
 ## Tests
 

@@ -80,7 +80,7 @@ Risks: venue Wi-Fi for OpenAI, Enkrypt and the hosted canary; Enkrypt rate limit
 | 071fa0e Neutralise vendor styling and make the disclosure readable | Issues 6 and 7 |
 | cd29401 Finish incident timeline, date stale evidence and fix visual nits | Issues 8 and 9, title case, smaller visual nits |
 | 9a17b94 Cut the main path to 45 minutes | Issue 2, narrative cuts |
-| Address remaining review findings (this commit) | 15a header overlap and caption overflow; Prompt Guard 2 column hidden until measured (issue 5); egress allowlist code on 06 notes and in demos/README.md; Challenge 2 test set in demos/data/challenge2-prompts.json; Rule of Two session definition and same-document answer; allowlist claims qualified with the EchoLeak allowed-domain caveat; README fallback conflict; 02 layout; 16 on the dark surface; Expected questions in slide-outline.md |
+| Address remaining review findings (this commit) | 15a header overlap and caption overflow; Prompt Guard 2 column hidden until measured (issue 5); egress allowlist code on 06 notes and in demos/README.md; Challenge 1 test set in demos/data/challenge1-prompts.json; Rule of Two session definition and same-document answer; allowlist claims qualified with the EchoLeak allowed-domain caveat; README fallback conflict; 02 layout; 16 on the dark surface; Expected questions in slide-outline.md |
 
 Still open:
 

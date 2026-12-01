@@ -210,7 +210,7 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 - **On the slide:** four challenges: build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing. The canary app challenge is dropped for now.
 - **Footer:** "You may use garak, PyRIT, the open guard models and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0)."
 - **Visual:** four cards in one row, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.
-- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 1 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
+- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 1 is in demos/data/challenge1-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
 
 ### 24. Questions
 

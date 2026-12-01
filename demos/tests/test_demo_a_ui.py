@@ -193,11 +193,11 @@ def test_fonts_served_locally(server):
         browser.close()
 
 
-async def test_step_change_clears_listener_but_keeps_recordings(app):
+async def test_step_change_clears_chat_and_listener_but_keeps_recordings(app):
     await app.run_prompt()
-    assert len(app.entries) == 1
+    assert len(app.entries) == 1 and app.state.items
     app.step = STEPS[1]
-    assert app.entries == [] and "Key reached" not in app.status
+    assert app.entries == [] and app.state.items == [] and "Key reached" not in app.status
     assert Path(os.environ["DEMO_LISTENER_LOG"]).read_text() == ""
     await app.run_prompt()
     assert app.entries == [] and "BLOCKED" in app.status

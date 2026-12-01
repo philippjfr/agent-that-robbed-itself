@@ -584,7 +584,7 @@ class DemoA(pn.viewable.Viewer):
         if not self.replaying:
             # The recordings keep earlier runs; on screen a step 1 leak must not sit next to a
             # step 2 block.
-            self.clear_log()
+            self.reset()
 
     def _on_advanced(self, event=None):
         self._advanced.open = True

@@ -53,7 +53,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'columns',
   notes:
-    'Offer the demo code and the normaliser as starting points. A starting test set for Challenge 1 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The footer lists tools teams may use: garak, PyRIT, the open guard models and the open-source secure-mcp-gateway, which fits Challenge 2. The last click dims the cards and puts the closing line on screen; say it, pause, then move to questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."',
+    'Offer the demo code and the normaliser as starting points. A starting test set for Challenge 1 is in demos/data/challenge1-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The footer lists tools teams may use: garak, PyRIT, the open guard models and the open-source secure-mcp-gateway, which fits Challenge 2. The last click dims the cards and puts the closing line on screen; say it, pause, then move to questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

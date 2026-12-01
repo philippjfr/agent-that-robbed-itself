@@ -103,14 +103,17 @@ Short cues per slide; full notes are in the presenter view (P).
 - Scanners: Snyk Agent Scan, Cisco MCP Scanner, Enkrypt MCP Hub.
 - Vulnerabilities in 73% of 25,000 servers [VENDOR-REPORTED], Enkrypt's definition.
 
-## 17. Coding agents have the trifecta by default
-- Comment and Control leaks through GitHub; allowlist cannot help, keep secrets out.
-- Anaconda's curated repo: one sentence, one option among several.
-1. PR title asks for key.
-2. Three vendors leaked; no secrets for untrusted PRs.
-3. 19.7% hallucinated packages.
-4. Curated mirror rejects it.
-5. "Review .claude, .cursor, .vscode like code; allowlist runner egress; safetensors not pickle."
+## 17. Your coding agent has the trifecta, and the model is the only guard
+- Open on their experience: all day, nothing happens. Why?
+- Model refuses untargeted injections; attacks rarely target you; leaks look normal.
+1. Three legs: issues, keys, shell and network.
+2. Issue asks for key; model declines this time.
+3. 1.4% with safeguards [VENDOR-REPORTED].
+4. NIST: 13 of 13 hijacked [MEASURED].
+5. Not targeted yet; leak looks like a push.
+6. Comment and Control, April 2026 [REPORTED]; also CVE-2026-54316, worms with hooks.
+7. No secrets for untrusted PRs.
+8. "Usually fine means the model refused this time. It is a guard, not a boundary."
 
 ## 18. Mitigation 1: detect
 - ~10 s. Weakest to strongest; detection first because most teams reach for it.

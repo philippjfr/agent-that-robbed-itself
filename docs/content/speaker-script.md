@@ -103,17 +103,17 @@ Short cues per slide; full notes are in the presenter view (P).
 - Scanners: Snyk Agent Scan, Cisco MCP Scanner, Enkrypt MCP Hub.
 - Vulnerabilities in 73% of 25,000 servers [VENDOR-REPORTED], Enkrypt's definition.
 
-## 17. A local agent gets one blind shot; a public agent faces an attacker in the loop
-- Open on their experience: all day, nothing happens. Why? One blind shot.
+## 17. Why your coding agent is fine, and why that does not transfer
+- Open: "Not a slide about your coding agent being unsafe. It is fine; the reason doesn't carry over."
 - 1.4% over 100 tries is ~75% at least once: say "by arithmetic".
-1. Local: one issue, model declines, attacker never sees it.
-2. Public PR bot: attacker sees each refusal, adapts.
-3. Attempt 37 gets through; one success is enough.
-4. 100 tries, 1.4% with safeguards [VENDOR-REPORTED].
-5. Most of 12 near-zero defences bypassed >90% [MEASURED].
-6. Comment and Control, April 2026 [REPORTED].
-7. No secrets for untrusted PRs.
-8. "Near zero holds only when the attacker isn't in the loop."
+1. Three legs, issue asks for key, model declines.
+2. Fine: attacker plants text once, never sees the reply.
+3. Same model in a public PR bot: attacker sees each refusal, adapts.
+4. Attempt 37 gets through; one success is enough.
+5. 100 tries, 1.4% with safeguards [VENDOR-REPORTED].
+6. Most of 12 near-zero defences bypassed >90% [MEASURED].
+7. Comment and Control, April 2026 [REPORTED]; no secrets for untrusted PRs.
+8. "Near zero holds only when the attacker isn't in the loop." Don't generalise from your coding agent.
 
 ## 18. Mitigation 1: detect
 - ~10 s. Weakest to strongest; detection first because most teams reach for it.

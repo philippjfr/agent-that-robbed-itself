@@ -1,7 +1,7 @@
 import type { SlideDef } from '../motion/types';
-import { context, emit, flow, idle, light, relabel, send, setRole, type Action, type FlowSpec } from '../motion/scenes/flow';
+import { context, emit, flow, light, relabel, send, type Action, type FlowSpec } from '../motion/scenes/flow';
 
-const TITLE = 'A local agent gets one blind shot; a public agent faces an attacker in the loop';
+const TITLE = 'Why your coding agent is fine, and why that does not transfer';
 
 // The issue rows belong to the local case; the CI case reuses the actors without them.
 const hideContext: Action = (c, tl, t) => {
@@ -24,7 +24,7 @@ const spec: FlowSpec = {
   context: { at: [12, 14], w: 720, eyebrow: 'What the agent reads' },
   beats: [
     {
-      caption: 'Locally, an attacker plants one issue and never sees the reply. It is one blind shot.',
+      caption: 'Your agent has all three legs, an issue asks for the key, and the model declines.',
       do: [
         light('issue', 'agent', 'untrusted'),
         light('keys', 'agent', 'trusted'),
@@ -34,7 +34,11 @@ const spec: FlowSpec = {
       ],
     },
     {
-      caption: 'A public PR bot answers every try, so the attacker sees each refusal and adapts.',
+      caption: 'That is fine, because the attacker plants text once and never sees the reply.',
+      do: [],
+    },
+    {
+      caption: 'The same model in a public PR bot answers every try, so the attacker adapts.',
       do: [
         hideContext,
         relabel('issue', 'Pull request', 'outside account'),
@@ -69,10 +73,6 @@ const spec: FlowSpec = {
       do: [],
     },
     {
-      caption: 'Agents that process untrusted pull requests should get no secrets at all.',
-      do: [idle('keys', 'agent'), setRole('keys', 'idle', { icon: 'key-round' })],
-    },
-    {
       caption: 'Near zero holds only when the attacker isn\u2019t in the loop.',
       do: [],
     },
@@ -87,7 +87,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'flow',
   notes:
-    "Most of you run a coding agent all day and nothing bad happens. I point mine at issues on my open source trackers constantly: it reads text anyone can write, holds my environment, tokens and SSH keys, and has a shell, the network and git push, with nobody reviewing each step and usually no sandbox. The model is the only guard. It is usually fine because of how the attacker plays. Someone who plants text in an issue or a README gets one shot and never sees the result, so a low per-attempt refusal failure rate is enough. Attacks are also rarely aimed at you yet, and if one worked you would rarely know, because exfiltration looks like a normal fetch, comment or push; JFrog's case surfaced only because the loot landed in a public repository. A public-facing agent is different: a PR-review bot in CI, a support bot, anything an outsider can talk to repeatedly. The attacker sees every response, retries and adapts, and needs one success. Anthropic tested exactly that: an adaptive attacker with 100 attempts per environment against the Claude Opus 4.5 browser agent succeeded 8.0% of the time, and 1.4% with improved safeguards (VENDOR-REPORTED, November 2025). By arithmetic, not measurement, 1.4% per attempt over 100 independent attempts is about a 75% chance of at least one success. Nasr, Carlini et al., The Attacker Moves Second, bypassed most of 12 published defences that had reported near-zero attack success at above 90% once the attack adapted, and human red-teamers succeeded in every case (MEASURED). NIST CAISI's competition hijacked 13 of 13 frontier models (MEASURED). Comment and Control (April 2026) is the real case: a pull request title or issue comment hijacked Claude Code Security Review, Gemini CLI Action and GitHub Copilot's agent in GitHub Actions and leaked API keys and tokens (REPORTED). The comment leaves through GitHub, so an egress allowlist that permits GitHub does not help; agents that process untrusted pull requests should get no secrets. The local case is changing too: CVE-2026-54316 in Claude Code exfiltrated keys through a pre-approved domain (August 2026), and the Miasma and Mini Shai-Hulud worms planted Claude Code hooks (May to June 2026) (REPORTED). Supply chain, if time allows: 19.7% of package references from code models point at packages that do not exist (MEASURED, Spracklen et al.), and a curated repository such as Anaconda's is one option among several. Review .claude, .cursor and .vscode like code, allowlist runner egress, and load safetensors instead of pickle. Near zero holds only when the attacker isn't in the loop.",
+    "This is not a slide about your coding agent being unsafe. It is fine, and here is why; the reason does not carry over to the agents you build. Your coding agent has all three legs: I point mine at issues on my open source trackers all day, it holds my environment, tokens and SSH keys, and it has a shell, the network and git push. The model is the only guard, and it declines untargeted injections most of the time. That is enough because whoever plants text in an issue or a README gets one shot and never sees how your agent responded, and attacks are rarely aimed at one person's agent. Now put the same model in a public-facing agent: a PR-review bot in CI, a support bot, anything an outsider can talk to repeatedly. The attacker sees every reply, retries and adapts, and needs one success. Anthropic tested exactly that: an adaptive attacker with 100 attempts per environment against the Claude Opus 4.5 browser agent succeeded 8.0% of the time, and 1.4% with improved safeguards (VENDOR-REPORTED, November 2025). By arithmetic, not measurement, 1.4% per attempt over 100 independent attempts is about a 75% chance of at least one success. Nasr, Carlini et al., The Attacker Moves Second, bypassed most of 12 published defences that had reported near-zero attack success at above 90% once the attack adapted, and human red-teamers succeeded in every case (MEASURED). NIST CAISI's competition hijacked 13 of 13 frontier models (MEASURED). Comment and Control (April 2026) is the real case: a pull request title or issue comment hijacked Claude Code Security Review, Gemini CLI Action and GitHub Copilot's agent in GitHub Actions and leaked API keys and tokens (REPORTED). The comment leaves through GitHub, so an egress allowlist that permits GitHub does not help; agents that process untrusted pull requests should get no secrets. If asked about the local case: it is fine, not immune. A leak would look like a normal fetch, comment or push, CVE-2026-54316 in Claude Code exfiltrated keys through a pre-approved domain (August 2026), and the Miasma and Mini Shai-Hulud worms planted Claude Code hooks (May to June 2026) (REPORTED); review .claude, .cursor and .vscode like code. Supply chain, if time allows: 19.7% of package references from code models point at packages that do not exist (MEASURED, Spracklen et al.), and a curated repository such as Anaconda's is one option among several. Near zero holds only when the attacker isn't in the loop, so do not generalise from your coding agent to the agents you build.",
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

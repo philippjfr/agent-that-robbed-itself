@@ -17,7 +17,7 @@ The talk runs in six acts (the problem, where it shows up, then three mitigation
 | What to build | opener, 21 to 24 | 16 | 3.5 |
 | Total | 39 slides | 143 | 49.5 |
 
-The main path has 39 slides and 143 clicks (`npm run count-beats`, 1 December, after adding 13b). Slide 13b takes about 45 seconds from inside the detect act: 13a and 15b each run about 20 seconds shorter, so the act stays at 12.5 minutes. Each act opens with a section opener on template layout 18, and each mitigation act and the problem act ends on a three-step demo card for its page of `demos/apps/demos.py`. The demos together take about 13 minutes. If a demo is not ready, its card points to the code in the repository and the act runs on slides alone, which saves about 2 minutes per demo. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta) and 9 (breached organisations). Slides 1a and 17 stay hidden; 15-demo-b is removed.
+The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, after adding 13b). Slide 13b takes about 45 seconds from inside the detect act: 13a and 15b each run about 20 seconds shorter, so the act stays at 12.5 minutes. Each act opens with a section opener on template layout 18, and each mitigation act and the problem act ends on a three-step demo card for its page of `demos/apps/demos.py`. The demos together take about 13 minutes. If a demo is not ready, its card points to the code in the repository and the act runs on slides alone, which saves about 2 minutes per demo. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta) and 9 (breached organisations). Slides 1a and 17 stay hidden; 15-demo-b is removed.
 
 ## Cold open and title (0 to 2 minutes)
 
@@ -183,7 +183,7 @@ The main path has 39 slides and 143 clicks (`npm run count-beats`, 1 December, a
 
 ### 15a to 15c. The guards on the same strings
 
-- **15a, guard vote:** two prompts from `src/data/guard-vote.json`: the harmless English question about "ignore previous instructions" (PIGuard and Prompt Guard 2 block it) and the harmless-looking request with a hidden instruction (every guard allows it, except PIGuard, which blocks on the visible sentence). The room votes by show of hands, then the guards are revealed, and a final click shows the model following the hidden line.
+- **15a, guard vote:** four prompts from `src/data/guard-vote.json`: the email injection (Prompt Guard 2 allows it, the rest block it), the harmless English and German questions about prompt injection (PIGuard blocks both, Prompt Guard 2 the English one; Qwen3Guard and Enkrypt allow both) and the harmless-looking request with a hidden instruction (the injection classifiers allow it, except PIGuard, which blocks on the visible sentence). The room votes by show of hands, then the guards are revealed. A final click shows the model following the hidden line and that Enkrypt's hidden-character policy check blocked it at 2 of 33 false positives (MEASURED).
 - **15b and 15c:** the evasion flow and the normaliser code. In Hackett et al., emoji smuggling evaded all six tested detectors 100% of the time, Azure Prompt Shield included (MEASURED). The former Demo B card (15-demo-b) is removed.
 
 ### 15d. Demo: detect (3 minutes)

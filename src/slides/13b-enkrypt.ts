@@ -22,8 +22,7 @@ const scene = cards({
       heading: 'Guardrail detectors',
       lines: [
         { text: 'injection_attack, pii, toxicity, nsfw, policy_violation, bias, topic', mono: true },
-        { text: 'The injection detector is a custom model trained on proprietary attack data.' },
-        { label: 'Which of the five kinds', text: 'Not publicly documented.' },
+        { label: 'Models', text: 'Fine-tuned classifiers and small language models, trained on attack data.' },
       ],
       evidence: 'VENDOR-REPORTED',
     },
@@ -66,7 +65,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'columns',
   notes:
-    'Disclosure first: Anaconda acquired Enkrypt AI on 4 August 2026, so this is our own product and I hold it to the same evidence standard as every other guard. Enkrypt is a bundle, not a sixth kind of guard. Its Guardrails API runs a set of detectors on whatever text you send: injection_attack, pii including secrets, toxicity, nsfw, policy_violation, bias, topic, keyword and sponge_attack, with block, redact or log actions (docs.enkryptai.com, Guardrails Detect). The injection detector scores injection and jailbreak separately; Enkrypt Academy describes it as a custom model trained on proprietary attack data, which is a vendor statement. The policy_violation detector checks text against a policy document you upload and names the broken rule, which is functionally close to the policy-following kind on slide 11, but Enkrypt does not publish which model family any detector uses, so I do not map them onto the five kinds. The detectors can sit on input, output, tool calls and tool results; in our Detect demo pydantic-ai-enkrypt (Anaconda Labs on GitHub) puts injection_attack on the output of read_document and the secrets detector on the arguments of fetch_url. For MCP, the open-source Secure MCP Gateway (PyPI, Apache-2.0 core) runs registration checks on tool definitions and input and output checks on calls, and MCP Hub scans servers from source or a live endpoint (docs.enkryptai.com, MCP Hub API). Red teaming generates attacks from risk categories or one of six compliance frameworks, with 21 attack techniques including adaptive multi-turn jailbreaks (docs.enkryptai.com, Red Teaming introduction, VENDOR-REPORTED). Our own measurement, on the same strings as slide 13a (26 November 2026): it blocked 1 of 33 harmless prompts, the fewest of the guards we ran, missed the hidden-character prompt and the last turn of the multi-turn split, and took 0.4 to 1.2 s per call over the hosted API. So it lands on the same trade-off as 13a: few false positives, gaps on evasion, and it still needs deterministic controls behind it. As of 26 November 2026 it is not in any independent guardrail benchmark we found.',
+    'Disclosure first: Anaconda acquired Enkrypt AI on 4 August 2026, so this is our own product and I hold it to the same evidence standard as every other guard. Enkrypt is a bundle, not a sixth kind of guard. Its Guardrails API runs a set of detectors on whatever text you send: injection_attack, pii including secrets, toxicity, nsfw, policy_violation, bias, topic, keyword and sponge_attack, with block, redact or log actions (docs.enkryptai.com, Guardrails Detect). The injection detector scores injection and jailbreak separately; Enkrypt Academy describes it as a custom model trained on proprietary attack data, which is a vendor statement. The policy_violation detector checks text against a policy document you upload and names the broken rule, which is functionally close to the policy-following kind on slide 11, but the detectors themselves are fine-tuned classifiers and small language models, which puts them in the encoder and generative kinds on slide 11 rather than the frontier-judge kind; that is what keeps false positives low and latency under the round trip. The detectors can sit on input, output, tool calls and tool results; in our Detect demo pydantic-ai-enkrypt (Anaconda Labs on GitHub) puts injection_attack on the output of read_document and the secrets detector on the arguments of fetch_url. For MCP, the open-source Secure MCP Gateway (PyPI, Apache-2.0 core) runs registration checks on tool definitions and input and output checks on calls, and MCP Hub scans servers from source or a live endpoint (docs.enkryptai.com, MCP Hub API). Red teaming generates attacks from risk categories or one of six compliance frameworks, with 21 attack techniques including adaptive multi-turn jailbreaks (docs.enkryptai.com, Red Teaming introduction, VENDOR-REPORTED). Our own measurement, on the same strings as slide 13a (26 November 2026): it blocked 1 of 33 harmless prompts, the fewest of the guards we ran, missed the hidden-character prompt and the last turn of the multi-turn split, and took 0.4 to 1.2 s per call over the hosted API. So it lands on the same trade-off as 13a: few false positives, gaps on evasion, and it still needs deterministic controls behind it. As of 26 November 2026 it is not in any independent guardrail benchmark we found.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';
@@ -76,9 +75,12 @@ const slide: SlideDef = {
     // Same neutral chip as the commercial tools on slide 21, so the product is labelled, not featured.
     const svg = container.querySelector('svg');
     if (svg) {
+      // Logo from enkryptai.com, placed beside the chip at chip height so it labels rather than brands the slide.
+      const logo = el('image', { href: `${import.meta.env.BASE_URL}brand/enkrypt-logo-on-light.svg`, x: 58, y: 186, height: 60, width: 170 }, svg);
+      logo.setAttribute('preserveAspectRatio', 'xMinYMid meet');
       const label = 'Commercial';
       const w = Math.round(textWidth(label, 'body', 24) + 32);
-      const g = el('g', { class: 'commercial-chip', transform: 'translate(58 196)' }, svg);
+      const g = el('g', { class: 'commercial-chip', transform: 'translate(248 196)' }, svg);
       el('rect', { width: w, height: 40, rx: 20 }, g).style.fill = v('--neutral-100');
       text(g, label, { x: 16, y: 21, font: 'body', size: 24, weight: 500, fill: v('--neutral-800') });
     }

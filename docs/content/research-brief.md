@@ -368,7 +368,7 @@ The voluntary frameworks that map onto these obligations are the OWASP Top 10 li
 
 ## 9. Where Enkrypt fits
 
-Enkrypt AI covers three layers of the stack in section 4: runtime guardrails, agent and tool-call guarding through an MCP gateway, and automated red teaming. It is an Anaconda product since the acquisition on 4 August 2026 ([Anaconda](https://www.anaconda.com/press/anaconda-acquires-enkrypt-ai)); Anaconda also acquired Kilo in July 2026. Disclose both once, on slide 2, and hold the product to the same evidence standard as everything else. Enkrypt is one option among several in the deck and never the subject of a slide.
+Enkrypt AI covers three layers of the stack in section 4: runtime guardrails, agent and tool-call guarding through an MCP gateway, and automated red teaming. It is an Anaconda product since the acquisition on 4 August 2026 ([Anaconda](https://www.anaconda.com/press/anaconda-acquires-enkrypt-ai)); Anaconda also acquired Kilo in July 2026. Disclose both once, on slide 2, and hold the product to the same evidence standard as everything else. Enkrypt is one option among several in the deck; its one dedicated slide (13b) describes what it does, tags product claims VENDOR-REPORTED and shows our own measurement beside them.
 
 | Component | Layer in section 4 | What it does | Evidence |
 | --- | --- | --- | --- |

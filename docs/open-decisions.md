@@ -2,7 +2,7 @@
 
 Decisions recorded while building the deck. Moved here from the original README.
 
-1. **Footer.** The template footer says "Confidential & Proprietary © 2026 Anaconda". Decide whether that clause belongs on slides shared with the host after the talk, or whether the footer should read "© 2026 Anaconda" with the slide number.
+1. **Footer (resolved).** The footer reads "© 2026 Anaconda" with the slide number, without the Confidential clause (confirmed by Philipp on 1 December).
 2. **Timeline patterns (resolved).** Clinejection and the November JFrog agent-run malware are assigned to the untrusted-text pattern and the Deadbugz campaign to the infrastructure pattern, following the brief's descriptions of each incident; `src/data/incidents-2026.json` records the reasoning.
 3. **Slides 16 and 18.** Each now has an animated flow as well as text content. Either split each into two slides (flow on dark, then table or list on white) or let the flow occupy the first beats and the text the last.
 4. **Section openers.** The outline has five sections but no opener slides. Template section openers would add about five seconds each and give the dark and white rhythm a clear reset.

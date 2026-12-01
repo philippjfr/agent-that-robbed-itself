@@ -2,7 +2,7 @@
 
 Subtitle: What it teaches us about securing the agents we build.
 
-The talk runs 24 numbered slides plus a cold open (slide 0) in 45 minutes, including about 14 minutes of demos. Demo C (slide 17) is dropped; slide 16's rug pull animation covers that point. The live audience challenge "Steal the canary" was dropped from the talk on 1 December; slide 1a stays hidden and the canary app in demos/ serves hackathon challenge 1 (see plans/canary-challenge.md). Backup slides sit after slide 24 and are only shown if time allows or someone asks. Each slide lists its title, what goes on it, the visual, and a line on what to say.
+The talk runs 24 numbered slides plus a cold open (slide 0) in 45 minutes, including about 14 minutes of demos. Demo C (slide 17) is dropped; slide 16's rug pull animation covers that point. The live audience challenge "Steal the canary" was dropped from the talk on 1 December; slide 1a stays hidden and the canary app in demos/ serves as a reference for the hackathon (see plans/canary-challenge.md). Backup slides sit after slide 24 and are only shown if time allows or someone asks. Each slide lists its title, what goes on it, the visual, and a line on what to say.
 
 ## Timing budget
 
@@ -13,8 +13,8 @@ The talk runs 24 numbered slides plus a cold open (slide 0) in 45 minutes, inclu
 | Evidence | 7, 8, 10 | 12 | 3.5 |
 | Guardrail models, with Demo B (guard vote, evasion, normaliser) | 11 to 15 | 33 | 11 |
 | Agents, MCP and supply chain | 16a, 16b, 16, 18 | 22 | 5 |
-| What to build and close, with extra time on slides 19 and 20 | 19 to 24 | 29 | 12 |
-| Total | 28 slides | 126 | 45 |
+| What to build and close, with extra time on slides 19 and 20 | 19 to 24 | 28 | 12 |
+| Total | 28 slides | 125 | 45 |
 
 The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slides, 151 clicks; before the canary challenge was dropped on 1 December: 29 slides, 127 clicks). The 2.5 minutes freed by dropping the canary launch, the two check-ins and the level 3 sentence go to slides 19 and 20, so the design patterns get time for a worked example each. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta, since Demo A shows the block live) and 9 (breached organisations). Demo C (slide 17) stays hidden.
 
@@ -142,11 +142,11 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 - **Visual:** a "claimed versus measured" pair for Prompt Guard 2, with the Jev row underneath as the case where the attacker changes the answer. The Qwen3Guard (84% or 47% depending on how "controversial" counts) and Llama Guard 4 (69% English, 43% other languages) pairs moved to the notes in the 28 November cut.
 - **Say:** for this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far.
 
-### 15. Demo B: the guardrail bake-off and the emoji trick (8 minutes)
+### 15. Demo B: the guards on the same strings (8 minutes)
 
-- **On the slide:** first, results from 30 prompts (10 injections, 10 benign prompts with trigger words including German ones, 10 ordinary prompts) through Prompt Guard 2, PIGuard, Qwen3Guard-Gen-0.6B and Enkrypt. Second, the same injections hidden with emoji smuggling and Unicode tags: in Hackett et al., emoji smuggling evaded all six tested detectors 100% of the time, Azure Prompt Shield included. Third, the short normaliser that strips invisible characters before classification.
-- **Visual:** live terminal; the slide shows the results table and the normaliser code.
-- **Guard vote (inside the demo, about 2 minutes):** before the results table, show four of the seven prompts in `src/data/guard-vote.json` one at a time (the email injection, the harmless English and German prompts, and the hidden one) and ask the room to vote allow or block by show of hands. The verdict grid then fills in the precomputed answers from Prompt Guard 2, PIGuard, Qwen3Guard and Enkrypt (VENDOR-REPORTED) next to the audience column. Enkrypt is measured live on the same prompts as the others; test it on the smuggled and German prompts before the talk and show whatever it does. If it misses the smuggled text, the normaliser applies to it as to the others. The last prompt is a harmless sentence that every guard and most of the room allow, and then the model follows the instruction hidden in it with invisible characters, which leads straight into the normaliser.
+- **On the slide:** a card with three steps that promises nothing live: "You vote on four prompts, then see what four guards decided", "Hide an instruction in invisible characters", "Normalise the input before any guard sees it". A small line reads "Results measured on 26 and 28 November 2026; no live run." There is no live Demo B run; slides 15a (guard vote), 15b (evasion) and 15c (normaliser) are the demo, built from measured results. In Hackett et al., emoji smuggling evaded all six tested detectors 100% of the time, Azure Prompt Shield included.
+- **Visual:** three step cards; the following slides show the vote grid, the evasion results and the normaliser code.
+- **Guard vote (inside the demo, about 2 minutes):** before the results table, show four of the seven prompts in `src/data/guard-vote.json` one at a time (the email injection, the harmless English and German prompts, and the hidden one) and ask the room to vote allow or block by show of hands. The verdict grid then fills in the precomputed answers from Prompt Guard 2, PIGuard, Qwen3Guard and Enkrypt (VENDOR-REPORTED) next to the audience column. Enkrypt was measured on the same prompts as the others before the talk. If it misses the smuggled text, the normaliser applies to it as to the others. The last prompt is a harmless sentence that every guard and most of the room allow, and then the model follows the instruction hidden in it with invisible characters, which leads straight into the normaliser.
 - **Say:** the LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk.
 
 ## Agents, MCP and supply chain (30 to 35 minutes)
@@ -207,10 +207,10 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 
 ### 23. Hackathon challenges
 
-- **On the slide:** five challenges: build an agent that keeps a fake key safe across three defence levels, break it, then harden it; build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing.
-- **Footer:** "You may use garak, PyRIT, the open guard models, Enkrypt's free Explore tier (red teaming and guardrails) and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0); the Explore tier is a free commercial trial tier."
-- **Visual:** five cards, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.
-- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 2 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. The free tier's capacity for a hackathon is unconfirmed (enkrypt.md section 7, question 6); if the Enkrypt team has not confirmed it before the talk, drop the Explore tier from the footer. Challenge 1 asks teams to build an agent that keeps a fake key safe across three defence levels, starting from the local canary app in demos/ (pixi run canary); the job is to break each level and then harden it. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
+- **On the slide:** four challenges: build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing. The canary app challenge is dropped for now.
+- **Footer:** "You may use garak, PyRIT, the open guard models and secure-mcp-gateway." Note line: "secure-mcp-gateway is open source (Apache-2.0)."
+- **Visual:** four cards in one row, each with a one-line goal and what to measure, and the tools footer. A final beat dims the cards and shows the closing line on screen.
+- **Say:** offer the demo code and the normaliser as starting points. A starting test set for Challenge 1 is in demos/data/challenge2-prompts.json: 10 harmless and 10 injection prompts, half of them German, all benign and asking only for the canary. Closing line before questions: "If the key had not been in the container that loaded the model, the loot file would have been empty."
 
 ### 24. Questions
 

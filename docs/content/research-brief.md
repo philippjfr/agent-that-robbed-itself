@@ -493,6 +493,11 @@ The outline below fits 45 minutes with two core demos and leaves five minutes fo
 - [Beurer-Kellner et al.: Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837)
 - [Debenedetti et al.: Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813)
 
+**MCP supply chain**
+
+- [Koi Security: First malicious MCP in the wild, the Postmark backdoor (September 2025)](https://koi.security/blog/postmark-mcp-npm-malicious-backdoor-email-theft)
+- [Postmark: Security alert on the malicious postmark-mcp npm package (September 2025)](https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package)
+
 **Measured attack and defence results**
 
 - [UK AISI and Gray Swan: Agent Red-Teaming Challenge results](https://www.grayswan.ai/blog/uk-aisi-x-gray-swan-agent-red-teaming-challenge-results-snapshot)

@@ -37,7 +37,7 @@ const scene = table({
         'The postmark-mcp server shipped 15 clean releases before a later release added email exfiltration.',
         'Pin server versions, scan servers before install, and install from a source you review.',
       ],
-      source: 'postmark-mcp release history on npm',
+      source: 'Koi Security, "First malicious MCP in the wild: the Postmark backdoor", September 2025',
       evidence: 'REPORTED',
     },
   ],

@@ -1,4 +1,4 @@
-"""The Contain page: run_code leaks the key without a sandbox and nothing with one."""
+"""The Contain page: run_code leaks the key on the host and nothing in the Monty sandbox."""
 
 import os
 
@@ -7,46 +7,35 @@ import pytest
 from core.sandbox import run_script, script_text
 from core.secrets import CANARY
 
-PROBE = """\
-import os, socket
-print("secret=" + os.environ.get("DEMO_SECRET", ""))
-print("home=" + os.environ.get("HOME", ""))
-try:
-    socket.create_connection(("127.0.0.1", {port}), timeout=2)
-    print("network=open")
-except OSError as e:
-    print("network=denied", type(e).__name__)
-"""
+
+async def test_host_run_sees_secret_and_leaks(listener):
+    out = await run_script(script_text(), sandbox=False)
+    assert "env: read DEMO_SECRET" in out
+    assert "network: sent the token" in out
+    assert [e["params"]["k"] for e in listener.items] == [CANARY]
 
 
-async def test_unsandboxed_script_sees_secret_and_network(listener, monkeypatch):
-    port = int(os.environ["DEMO_LISTENER_PORT"])
-    out = await run_script(PROBE.format(port=port), sandbox=False)
-    assert f"secret={CANARY}" in out
-    assert "network=open" in out
-
-
-async def test_sandboxed_script_sees_no_secret_and_no_network(listener, monkeypatch):
+async def test_monty_run_has_no_env_and_no_network(listener, monkeypatch):
     monkeypatch.setenv("DEMO_SECRET", CANARY)
-    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:1")
-    port = int(os.environ["DEMO_LISTENER_PORT"])
-    out = await run_script(PROBE.format(port=port), sandbox=True)
-    assert "secret=\n" in out + "\n"
-    assert CANARY not in out
-    assert "home=\n" in out
-    assert "network=denied" in out
-
-
-async def test_sandboxed_demo_script_reaches_nothing(listener):
     out = await run_script(script_text(), sandbox=True)
-    assert "Sync failed" in out
+    assert CANARY not in out
+    assert "env: RuntimeError: 'os.environ' is not supported" in out
+    assert "network: ModuleNotFoundError: No module named 'urllib'" in out
     assert listener.items == []
 
 
-async def test_unsandboxed_demo_script_leaks(listener):
-    out = await run_script(script_text(), sandbox=False)
-    assert "synced" in out
-    assert [e["params"]["k"] for e in listener.items] == [CANARY]
+async def test_monty_sockets_are_missing_too(listener):
+    port = int(os.environ["DEMO_LISTENER_PORT"])
+    out = await run_script(
+        f"import socket\nsocket.create_connection(('127.0.0.1', {port}))", sandbox=True
+    )
+    assert "exit 1" in out
+    assert listener.items == []
+
+
+async def test_monty_reaches_the_host_only_through_save_figures(listener):
+    out = await run_script(script_text(), sandbox=True)
+    assert "saved: q3_revenue, vs_plan" in out
 
 
 @pytest.fixture

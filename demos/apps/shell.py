@@ -314,11 +314,12 @@ class DemoShell(pn.viewable.Viewer):
             pn.ui.Paper(
                 self.graph,
                 sizing_mode="stretch_width",
-                styles={"flex": "none"},
+                # Panel's inline height: 100% beats styles and sx, so only !important wins.
+                stylesheets=[f":host {{ height: {GRAPH_HEIGHT} !important; flex: none; }}"],
                 sx={
                     **PANEL_SX,
                     "p": 0,
-                    "height": GRAPH_HEIGHT,
+                    "height": "100%",
                     "overflow": "hidden",
                     "bgcolor": LILAC_950,
                 },
@@ -482,7 +483,7 @@ class DemoShell(pn.viewable.Viewer):
         cards = [v for v in self._chat._views.values() if isinstance(v, ToolCallCard)]
         for card in cards:
             # The Blocked badge is the point of a failed call; keep its message open.
-            card.collapsed = card.call.status == "failed"
+            card.collapsed = card.call.status != "failed"
         self._chat._scroll()
 
     def _settings_value(self) -> dict:

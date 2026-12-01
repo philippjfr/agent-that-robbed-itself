@@ -18,6 +18,7 @@ fastapi = "*"
 uvicorn = "*"
 panel-reactflow = ">=0.6.1"
 panel-agents = { path = "/Users/philippjfr/development/panel-agents", editable = true, extras = ["pydantic-ai"] }
+pydantic-monty = ">=1.7"
 
 [pypi-options]
 prerelease-mode = "if-necessary-or-explicit"

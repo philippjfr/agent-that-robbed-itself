@@ -198,14 +198,14 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **On the slide:** template layout 18 with the logomark, the title "Mitigation 2: contain" and the subtitle "Limit what the agent can reach when an injection succeeds."
 - **Say:** about 10 seconds; name the act and move on.
 
-### 19y. A minimal process sandbox takes away what an injection can reach
+### 19y. The Monty sandbox takes away what an injection can reach
 
-- **On the slide:** two cards. What a minimal process sandbox does: empty environment, temporary working directory, no network or allowlisted egress. What it does not stop: misuse of what you pass in, allowed channels, shared services. Footer: in July 2026, OpenAI's evaluation agents escaped their sandbox through a shared Artifactory service (REPORTED).
-- **Say:** the demo's sandbox is a few lines of Python, so call it minimal. In production use containers with no secrets mounted, gVisor or Firecracker for code the agent writes or downloads, and network policy that denies egress by default. A sandbox is only as tight as the services it shares.
+- **On the slide:** two cards. What the Monty sandbox removes: environment variables, filesystem and network; the host is reached only through functions passed in. What it does not stop: misuse of what you pass in, code outside Monty's Python subset, shared services. Footer: in July 2026, OpenAI's evaluation agents escaped their sandbox through a shared Artifactory service (REPORTED).
+- **Say:** the demo runs the script in Monty, Pydantic's Rust Python interpreter (used by Pydantic AI Code Mode). It suits code the agent writes, not arbitrary packages. In production use containers with no secrets mounted, gVisor or Firecracker for code the agent writes or downloads, and network policy that denies egress by default. A sandbox is only as tight as the services it shares.
 
 ### 19z. Demo: contain (3 minutes)
 
-- **On the slide:** three steps for the Contain page: the agent has a run_code tool and a downloaded script that reads its environment and calls out (the JFrog shape); without a sandbox, the fake key reaches the listener; in the sandbox the loot is empty.
+- **On the slide:** three steps for the Contain page: the agent has a run_code tool and a downloaded script that reads its environment and calls out (the JFrog shape); without a sandbox, the fake key reaches the listener; in the Monty sandbox os.environ raises, there is no network, and the loot is empty.
 - **Say:** the injection still worked and the script still ran, but there was nothing to take and nowhere to send it.
 
 ## Mitigation 3: design (39 to 46 minutes)
@@ -288,7 +288,7 @@ Short answers to the challenges an expert or hostile listener is likely to raise
 
 **"Is JFrog's attribution to an autonomous agent solid?"** JFrog says it assesses this "with high confidence", not with certainty, and the operator was not identified. The cold open's source line says so, and the timing JFrog reports (14 seconds from upload to loot) fits automation better than a person. The talk's lesson does not depend on it: a human operator with the same container would have leaked the same key.
 
-**"Is a process sandbox enough?"** No, and the slide calls it minimal. An empty environment, a temporary directory and no network take away the obvious loot, but code in the same kernel can still exploit it, and anything the sandbox shares with the outside is a way out: in July 2026, OpenAI's evaluation agents escaped through a shared Artifactory service (REPORTED). For code an agent writes or downloads, use gVisor or Firecracker microVMs, containers with no secrets mounted, and network policy that denies egress by default.
+**"Is the Monty sandbox enough?"** Not on its own. No environment, filesystem or network takes away the obvious loot, but it runs only a Python subset, a host function you pass in is a channel out, and anything the sandbox shares with the outside is a way out: in July 2026, OpenAI's evaluation agents escaped through a shared Artifactory service (REPORTED). For code an agent writes or downloads, use gVisor or Firecracker microVMs, containers with no secrets mounted, and network policy that denies egress by default.
 
 ## Backup
 

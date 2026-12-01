@@ -46,7 +46,11 @@ const scene = scatter({
     text: '--green-800',
   },
   points,
-  notes: [{ x: 300, y: 740, text: 'Generalist LLMs', beat: 1, fill: '--neutral-700' }],
+  notes: [
+    { x: 300, y: 740, text: 'Generalist LLMs', beat: 1, fill: '--neutral-700' },
+    // Hands over to 13a, which carries the takeaway.
+    { x: 1810, y: 790, text: 'Each guard pays in speed, false positives or detection.', beat: 2, fill: '--neutral-950', anchor: 'end' },
+  ],
   legend: [
     { label: 'Dedicated detector', fill: '--lilac-500', shape: 'circle' },
     { label: 'Generalist LLM', fill: '--neutral-400', shape: 'circle' },
@@ -64,7 +68,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'chart',
   notes:
-    'At 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests. Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives. Keep this slide short: slide 11 took 20 seconds from it.',
+    'At 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests. Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives. Keep this slide short and move on: slide 13a makes the trade-off point.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

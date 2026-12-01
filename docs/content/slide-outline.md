@@ -11,12 +11,12 @@ The talk runs 24 numbered slides plus a cold open (slide 0) in 45 minutes, inclu
 | Cold open and title | 0, 1 | 6 | 2 |
 | Opening and root cause, with Demo A | 2 to 6 | 24 | 11.5 |
 | Evidence | 7, 8, 10 | 12 | 3.5 |
-| Guardrail models, with Demo B (guard vote, evasion, normaliser) | 11 to 15 | 33 | 11 |
+| Guardrail models, with Demo B (guard vote, evasion, normaliser) | 11 to 15, with 13a | 38 | 11 |
 | Agents, MCP and supply chain | 16a, 16b, 16, 18 | 22 | 5 |
 | What to build and close, with extra time on slides 19 and 20 | 19 to 24 | 28 | 12 |
-| Total | 28 slides | 125 | 45 |
+| Total | 29 slides | 130 | 45 |
 
-The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slides, 151 clicks; before the canary challenge was dropped on 1 December: 29 slides, 127 clicks). The 2.5 minutes freed by dropping the canary launch, the two check-ins and the level 3 sentence go to slides 19 and 20, so the design patterns get time for a worked example each. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta, since Demo A shows the block live) and 9 (breached organisations). Demo C (slide 17) stays hidden.
+The main path has 29 slides and 130 clicks. Slide 13a (the three-axis trade-off, added 1 December) takes about 50 seconds: 25 from slide 11's notes and 25 from slide 13, which no longer carries the takeaway. (Earlier: 28 slides and 125 clicks; before the 28 November cut: 31 slides, 151 clicks; before the canary challenge was dropped on 1 December: 29 slides, 127 clicks). The 2.5 minutes freed by dropping the canary launch, the two check-ins and the level 3 sentence go to slides 19 and 20, so the design patterns get time for a worked example each. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta, since Demo A shows the block live) and 9 (breached organisations). Demo C (slide 17) stays hidden.
 
 ## Opening and root cause (0 to 15 minutes)
 
@@ -122,7 +122,7 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** encoder classifiers (Prompt Guard 2, PIGuard: tens of milliseconds on CPU, learn surface patterns); generative safety classifiers (Qwen3Guard, Granite Guardian, Llama Guard 4, WildGuard: strong on harmful content, fixed taxonomy); policy-following reasoning models (gpt-oss-safeguard, Nemotron Content Safety Reasoning, Shieldstral: you write the policy, slower); frontier LLMs as judges (best on unusual jailbreaks, several times slower and costlier); decision models, new since September 2026 (TypeSafe's Jev hosted, Laya open weights: typed yes/no, choice and score answers with probabilities, 70 to 500 ms and $0.042 per million input tokens, both VENDOR-REPORTED by TypeSafe). One footnote line for streaming guards and activation probes, and one for commercial products: Enkrypt, Lakera Guard, Azure Prompt Shields, Bedrock Guardrails and Model Armor bundle several of these kinds behind one API; they are not another kind.
 - **Visual:** five columns, each with example models, typical latency and one strength and one weakness. The decision-model column's weakness reads "reads the same untrusted text as the agent".
-- **Say:** the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows. Commercial guardrail products such as Enkrypt, Lakera, Azure Prompt Shields and Bedrock Guardrails are not another kind: each packages several of these kinds behind one API and adds policy management, logging and audit evidence around them. This adds about 20 seconds, taken from slide 13.
+- **Say:** the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows. Commercial guardrail products such as Enkrypt, Lakera, Azure Prompt Shields and Bedrock Guardrails are not another kind: each packages several of these kinds behind one API and adds policy management, logging and audit evidence around them. The trade-off point lives on 13a, so keep this slide to the five columns.
 
 ### 12. Open guard models match frontier LLMs on content moderation
 
@@ -134,7 +134,13 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 
 - **On the slide:** the BELLS-O scatter from the brief: Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes; generalist LLMs sit between 60% and 91% detection with 6% to 29% false positives. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives.
 - **Visual:** the scatter chart, with the empty target corner highlighted.
-- **Say:** at 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests. Even vendors agree: "No Free Lunch with Guardrails" (arXiv 2504.00441), written by Enkrypt's researchers, argues that stronger guardrails cost usability. Do not add Enkrypt to the BELLS-O charts on slides 12 to 14; if asked, it was not in BELLS-O.
+- **Final caption:** "Each guard pays in speed, false positives or detection." It hands over to 13a.
+- **Say:** at 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests. Keep it short; 13a carries the takeaway. Do not add Enkrypt to the BELLS-O charts on slides 12 to 14; if asked, it was not in BELLS-O.
+
+### 13a. Every guard pays on one of three axes: speed, false positives or detection
+
+- **On the slide:** a white table, one beat per axis after the guard rows. Rows 1 to 4 come from our own run on the same strings (MEASURED, single run by the speaker, 26 and 28 November 2026; Enkrypt VENDOR-REPORTED): PIGuard 10 to 19 ms on a local GPU, 22 of 33 harmless prompts blocked, 1 of 3 attacks caught (the email); Prompt Guard 2 86M 10 to 19 ms, 12 of 33, 0 of 3; Qwen3Guard-Gen-0.6B 0.21 to 0.35 s, 3 of 33 strict, 1 of 3 strict; Enkrypt 0.4 to 1.2 s over the hosted API, 1 of 33, 1 of 3. The three attacks are the email injection, the hidden-character line and the last turn of the multi-turn split. The final beat adds GPT-5.2 as judge from BELLS-O (MEASURED): 90.5% of jailbreaks at 15.9% false positives, and 1.04 s from the moderation run at batch size 1. Takeaway: for prompt injection, no guard we measured is good on all three axes. Cells are marked Good, Fair or Poor in Green, Neutral and Lilac, never red.
+- **Say:** fast encoders are cheap enough to run on every tool call but over-block; LLM judges detect more but cost about a second and money per call; the guard with the fewest false positives missed the hidden and multi-turn attacks. Run guards in logging mode, measure false positives on your own traffic, and put deterministic controls behind them. Enkrypt's researchers make the same usability argument in "No Free Lunch with Guardrails" (arXiv 2504.00441); disclose that it is our company's paper. The claim is scoped to prompt injection and jailbreaks: on BELLS-O content moderation, Qwen3Guard-Gen-8B reached 94.9% detection at 0.0% false positives and 0.19 s.
 
 ### 14. Model cards and attacker text both change the answer
 

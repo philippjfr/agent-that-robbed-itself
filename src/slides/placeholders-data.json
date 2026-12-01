@@ -125,7 +125,7 @@
   "title": "Five kinds of guard model",
   "surface": "dark",
   "archetype": "columns",
-  "notes": "the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows. This adds about 20 seconds, taken from slide 13.",
+  "notes": "the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows.",
   "body": "encoder classifiers (Prompt Guard 2, PIGuard: tens of milliseconds on CPU, learn surface patterns); generative safety classifiers (Qwen3Guard, Granite Guardian, Llama Guard 4, WildGuard: strong on harmful content, fixed taxonomy); policy-following reasoning models (gpt-oss-safeguard, Nemotron Content Safety Reasoning, Shieldstral: you write the policy, slower); frontier LLMs as judges (best on unusual jailbreaks, several times slower and costlier); decision models, new since September 2026 (TypeSafe's Jev hosted, Laya open weights: typed yes/no, choice and score answers with probabilities, 70 to 500 ms and $0.042 per million input tokens, both VENDOR-REPORTED by TypeSafe). One footnote line for streaming guards and activation probes."
  },
  {
@@ -145,6 +145,15 @@
   "archetype": "chart",
   "notes": "at 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests.",
   "body": "the BELLS-O scatter from the brief: Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes; generalist LLMs sit between 60% and 91% detection with 6% to 29% false positives. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives."
+ },
+ {
+  "n": 13.5,
+  "id": "13a-no-free-lunch",
+  "title": "Every guard pays on one of three axes: speed, false positives or detection",
+  "surface": "light",
+  "archetype": "table",
+  "notes": "fast encoders over-block, LLM judges cost about a second per call, and the guard with the fewest false positives missed the hidden and multi-turn attacks. Scope: prompt injection and jailbreaks; Qwen3Guard-Gen-8B is the exception for content moderation.",
+  "body": "rows PIGuard, Prompt Guard 2 86M, Qwen3Guard-Gen-0.6B and Enkrypt from our own run on the same strings (26 and 28 November 2026), plus GPT-5.2 as judge from BELLS-O; columns latency per call, false positives on 33 harmless prompts, detection of three attacks. Takeaway: for prompt injection, no guard we measured is good on all three axes."
  },
  {
   "n": 14,

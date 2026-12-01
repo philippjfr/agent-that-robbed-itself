@@ -1,5 +1,6 @@
 import type { SlideDef } from '../motion/types';
 import { CHANNEL, TALK_MINUTES } from './config';
+import cueSheet from '../../docs/content/speaker-script.md?raw';
 
 export type DeckCommand = 'next' | 'prev' | 'nextSlide' | 'prevSlide' | 'first' | 'last';
 export type DeckMessage =
@@ -23,6 +24,13 @@ function frame(label: string): { wrap: HTMLElement; iframe: HTMLIFrameElement } 
     iframe.style.transform = `scale(${box.clientWidth / 1920})`;
   }).observe(box);
   return { wrap, iframe };
+}
+
+// Short cues keyed by deck slide number; the full notes stay one click away for rehearsal.
+const cues = new Map<number, string[]>();
+for (const block of cueSheet.split(/^## /m).slice(1)) {
+  const n = Number(block.match(/^(\d+)\./)?.[1]);
+  if (n) cues.set(n, block.split('\n').slice(1).filter((l) => l.trim()));
 }
 
 const fmt = (ms: number) => {
@@ -89,9 +97,29 @@ export function startPresenter(slides: SlideDef[]): void {
     notes.innerHTML = '';
     const h = document.createElement('h2');
     h.textContent = def.title;
-    const p = document.createElement('p');
-    p.textContent = `Say: ${def.notes}`;
-    notes.append(h, p);
+    const lines = cues.get(m.slide + 1);
+    if (lines) {
+      const ul = document.createElement('ul');
+      ul.className = 'pv-cues';
+      for (const l of lines) {
+        const li = document.createElement('li');
+        li.textContent = l.replace(/^(- |\d+\. )/, '');
+        if (/^\d+\. /.test(l)) li.dataset.click = l.match(/^\d+/)![0];
+        if (li.dataset.click && Number(li.dataset.click) === m.beat + 1) li.className = 'now';
+        ul.append(li);
+      }
+      const full = document.createElement('details');
+      const sum = document.createElement('summary');
+      sum.textContent = 'Full notes';
+      const p = document.createElement('p');
+      p.textContent = def.notes;
+      full.append(sum, p);
+      notes.append(h, ul, full);
+    } else {
+      const p = document.createElement('p');
+      p.textContent = def.notes;
+      notes.append(h, p);
+    }
   }
 
   channel.onmessage = (e: MessageEvent<DeckMessage>) => {

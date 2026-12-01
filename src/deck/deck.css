@@ -63,6 +63,12 @@ body.presenter { background: var(--lilac-950); color: var(--text-on-dark); font-
 .pv-stats .over { color: var(--error-red); }
 .pv-notes { grid-column: 1 / -1; font-size: 28px; line-height: 1.35; overflow: auto; }
 .pv-notes h2 { font-family: var(--font-heading); font-weight: 500; font-size: 24px; margin: 0 0 8px; color: var(--text-muted-on-dark); }
+.pv-cues { margin: 0; padding-left: 1.1em; }
+.pv-cues li { margin: 0 0 6px; }
+.pv-cues li[data-click] { list-style: none; margin-left: -1.1em; opacity: 0.6; }
+.pv-cues li[data-click]::before { content: attr(data-click) '  '; color: var(--green-400); font-weight: 600; }
+.pv-cues li.now { opacity: 1; }
+.pv-notes details { margin-top: 16px; font-size: 20px; color: var(--text-muted-on-dark); }
 
 /* Live demo slides (liveDemo.ts): the iframe renders at the stage's 1920x1080 and scales with it. */
 .live-demo { position: absolute; inset: 0; z-index: 1; visibility: hidden; background: var(--lilac-950); }

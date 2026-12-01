@@ -1,7 +1,7 @@
 import type { SlideDef } from '../motion/types';
 import { stack } from '../motion/scenes/stack';
 
-const TITLE = 'The defence stack, and where the tools fit';
+const TITLE = 'Detect, contain and design in the defence stack';
 
 const scene = stack({
   surface: 'light',
@@ -15,7 +15,7 @@ const scene = stack({
   layers: [
     { name: 'Model training', example: 'instruction hierarchy', doesNot: 'bound the attack rate' },
     {
-      name: 'Runtime guardrails',
+      name: 'Detect: runtime guardrails',
       example: 'classify tool outputs',
       doesNot: 'resist character-level evasion',
       tools: [
@@ -30,9 +30,9 @@ const scene = stack({
         { name: 'Laya pre-filter', kind: 'decision', wave: 1 },
       ],
     },
-    { name: 'System design', example: 'plan-then-execute, CaMeL', doesNot: 'come for free' },
+    { name: 'Design: system design', example: 'plan-then-execute, CaMeL', doesNot: 'come for free' },
     { name: 'Identity and authorisation', example: 'short-lived per-agent tokens', doesNot: 'stop misuse of granted access' },
-    { name: 'Containment', example: 'sandbox and egress allowlist', doesNot: 'stop harm inside the sandbox' },
+    { name: 'Contain: sandbox and egress', example: 'empty env, no network', doesNot: 'stop harm inside the sandbox' },
     {
       name: 'Supply chain controls',
       example: 'pinned MCP tool definitions',
@@ -65,7 +65,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'stack',
   notes:
-    'This is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission. Enkrypt is one option among several and appears only in testing and supply chain, where open-source peers sit beside it; its runtime guardrails are not shown because it was not among the systems in BELLS-O. In supply chain controls, Snyk Agent Scan (formerly Invariant Labs mcp-scan) and Cisco MCP Scanner are open-source scanners for MCP servers, and Snyk\'s also scans agent skills. Enkrypt\'s MCP Hub scans MCP servers from source or a live endpoint, and its skill scanner checks agent skills; the open-source Secure MCP Gateway adds registration-time checks on tool descriptions. In testing and monitoring, Enkrypt red teaming generates static and adaptive multi-turn attacks from policy rules and turns findings into guardrail configurations; it is the red teaming behind the NATO StratCom COE misinformation figures mentioned in the slide 8 notes.',
+    'Recap first: the three mitigations from this talk are three layers here, detect in runtime guardrails, contain in the sandbox and egress layer, and design in system design. Detection is the weakest of the three and design the strongest, and none of them replaces the others. This is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission. Enkrypt is one option among several and appears only in testing and supply chain, where open-source peers sit beside it; its runtime guardrails are not shown because it was not among the systems in BELLS-O. In supply chain controls, Snyk Agent Scan (formerly Invariant Labs mcp-scan) and Cisco MCP Scanner are open-source scanners for MCP servers, and Snyk\'s also scans agent skills. Enkrypt\'s MCP Hub scans MCP servers from source or a live endpoint, and its skill scanner checks agent skills; the open-source Secure MCP Gateway adds registration-time checks on tool descriptions. In testing and monitoring, Enkrypt red teaming generates static and adaptive multi-turn attacks from policy rules and turns findings into guardrail configurations; it is the red teaming behind the NATO StratCom COE misinformation figures mentioned in the slide 8 notes.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

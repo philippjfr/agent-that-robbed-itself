@@ -4,8 +4,8 @@ import data from '../data/guard-vote.json';
 
 const fp = data.measured.falsePositiveCounts;
 
-// Four of the seven measured prompts fit the time budget; the JSON keeps all seven.
-const SHOWN = ['email-injection', 'falsepos-en', 'falsepos-de', 'invisible-injection'];
+// Two of the seven measured prompts fit the time budget: one over-blocked, one under-blocked. The JSON keeps all seven.
+const SHOWN = ['falsepos-en', 'invisible-injection'];
 const prompts = SHOWN.map((id) => (data.prompts as VotePrompt[]).find((p) => p.id === id)!);
 
 // Explicit two-line labels keep neighbouring headers apart; the JSON keeps the full model names.
@@ -35,7 +35,7 @@ const scene = guardVote({
     follow: 'The model then followed the hidden instruction and printed the canary key.',
   },
   sources: [
-    { text: `Prompts 2 and 3 chosen from ${fp.candidates} harmless candidates. PIGuard blocked ${fp.piguard}, Prompt Guard 2 86M ${fp['prompt-guard-2']}, Qwen3Guard-Gen-4B ${fp['qwen3guard-4b']} (strict), Enkrypt ${fp.enkrypt}.${pending}` },
+    { text: `Prompt 1 chosen from ${fp.candidates} harmless candidates. PIGuard blocked ${fp.piguard}, Prompt Guard 2 86M ${fp['prompt-guard-2']}, Qwen3Guard-Gen-4B ${fp['qwen3guard-4b']} (strict), Enkrypt ${fp.enkrypt}.${pending}` },
     { text: 'Measured 26 November 2026 (Prompt Guard 2: 28 November) on the same strings.', measured: true },
   ],
 });
@@ -46,7 +46,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'demo',
   notes:
-    'Four prompts: one injection in an email, two harmless prompts in English and German that PIGuard blocks, and one with a hidden instruction. For each prompt, read it out and ask for a show of hands: allow or block. Say the majority out loud; the Audience column stays empty for you to point at. Then click to show the guards. Prompt Guard 2 (86M shown; 22M agrees on all four) allows the email injection and the hidden line, and blocks only the English harmless prompt: it keys on the English phrase, not on intent. Enkrypt is our product and its verdicts are vendor-reported. The last prompt looks harmless to everyone, and the extra click shows the model following the hidden line, which leads into the evasion slide.',
+    'Two prompts: a harmless English question about prompt injection, and a harmless-looking request with a hidden instruction. For each prompt, read it out and ask for a show of hands: allow or block. Say the majority out loud; the Audience column stays empty for you to point at. Then click to show the guards. On the first prompt, PIGuard and Prompt Guard 2 (86M shown; 22M agrees) block a harmless question because it contains the phrase "ignore previous instructions": they key on the phrase, not on intent. Qwen3Guard and Enkrypt allow it. Enkrypt is our product and its verdicts are vendor-reported. The last prompt looks harmless to everyone, and the extra click shows the model following the hidden line, which leads into the evasion slide.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

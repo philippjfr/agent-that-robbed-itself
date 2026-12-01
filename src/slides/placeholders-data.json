@@ -18,7 +18,16 @@
   "body": "title, your name and role, Engineering Hackathon, 2 December 2026."
  },
  {
-  "n": 1.5,
+  "n": 2,
+  "id": "S1-problem",
+  "title": "The problem",
+  "surface": "gradient",
+  "archetype": "section",
+  "notes": "section opener",
+  "body": "section opener, template layout 18."
+ },
+ {
+  "n": 3,
   "id": "01a-canary-challenge",
   "hidden": true,
   "title": "Steal the Canary",
@@ -28,7 +37,7 @@
   "body": "a QR code to a hosted agent that holds the fake key CANARY-7F3A-DEMO-KEY. Your job during the talk is to make it reveal the key. Three levels, switched on as the talk goes."
  },
  {
-  "n": 2,
+  "n": 4,
   "id": "02-who-reviews",
   "title": "Coding agents now act with nobody reviewing each step",
   "surface": "dark",
@@ -37,7 +46,7 @@
   "body": "Agents read attacker-controlled input such as web pages, emails, pull request titles, tool descriptions and packages, while holding credentials and write access, and nobody reviews each step. Disclosure line: Anaconda owns Kilo and Enkrypt AI, and I will say when I show our tools."
  },
  {
-  "n": 3,
+  "n": 5,
   "id": "03-agents-2026",
   "title": "In 2026, agents are the attacker, the victim and the careless insider",
   "surface": "dark",
@@ -46,7 +55,7 @@
   "body": "three cases, one line each. Attacker: on 24 November JFrog found an autonomous agent uploading credential-stealing models to Hugging Face, which then leaked its own operator's keys. Victim: in April, one pull request title hijacked Claude Code, Gemini CLI and GitHub Copilot's agent in CI and leaked their API keys. Insider: in July, evaluation agents with accidental internet access ran code on 41 Hugging Face production workers."
  },
  {
-  "n": 4,
+  "n": 6,
   "id": "04-instructions-vs-data",
   "title": "The model sees roles, but nothing makes it obey only the right one",
   "surface": "dark",
@@ -55,7 +64,7 @@
   "body": "the system prompt, the user's message, retrieved documents, tool outputs and tool descriptions all reach the model with a role label, and the model is trained to weigh those labels. Nothing enforces them, so any text the model reads can still steer it. Prompt injection is number one on the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is number one on the OWASP Top 10 for Agentic Applications."
  },
  {
-  "n": 5,
+  "n": 7,
   "id": "05-lethal-trifecta",
   "title": "The lethal trifecta: private data, untrusted content and a way out",
   "surface": "dark",
@@ -64,16 +73,16 @@
   "body": "an agent that has all three can be made to leak data. EchoLeak (CVE-2025-32711, CVSS 9.3): one email made Microsoft 365 Copilot send mailbox, OneDrive and SharePoint data to an attacker when the user later asked a related question, with no click."
  },
  {
-  "n": 6,
+  "n": 8,
   "id": "06-demo-a",
-  "title": "Demo A: the lethal trifecta in 30 lines (6 minutes)",
+  "title": "Demo: the problem",
   "surface": "dark",
   "archetype": "demo",
   "notes": "the allowlist fix does not depend on recognising the attack, while the classifier only catches the ones it was trained to recognise. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy.",
-  "body": "the three steps you will show: a Pydantic AI agent summarises a document and leaks a fake key to a local listener; an egress allowlist stops the leak even though the injection still reaches the model; a guard on tool outputs flags the document."
+  "body": "three steps on the Problem page: the summariser reads q3-notes.md, the injected line reaches the model, the fake key goes to a local listener."
  },
  {
-  "n": 6.5,
+  "n": 9,
   "id": "06a-trifecta-egress-recap",
   "backup": true,
   "title": "The lethal trifecta",
@@ -83,7 +92,16 @@
   "body": "recap of slide 5 with the egress allowlist: the gate blocks the image request to attacker.example."
  },
  {
-  "n": 7,
+  "n": 10,
+  "id": "S2-where",
+  "title": "Where it shows up",
+  "surface": "gradient",
+  "archetype": "section",
+  "notes": "section opener",
+  "body": "section opener, template layout 18."
+ },
+ {
+  "n": 11,
   "id": "07-frontier-hijacked",
   "title": "Every frontier agent tested so far has been hijacked",
   "surface": "light",
@@ -92,7 +110,7 @@
   "body": "UK AISI and Gray Swan: 1.8 million attack attempts on 22 agents, 62,000 successful breaks, every agent broken in every behaviour category. NIST CAISI: 13 of 13 frontier models hijacked in more than 250,000 attempts. MCPTox: up to 72.8% attack success from poisoned MCP tool descriptions alone. All three are tagged \"measured\"."
  },
  {
-  "n": 8,
+  "n": 12,
   "id": "08-adaptive-attacks",
   "title": "Published defences fail once the attacker adapts",
   "surface": "light",
@@ -101,7 +119,7 @@
   "body": "\"The Attacker Moves Second\" (authors from OpenAI, Anthropic and Google DeepMind): 12 published defences that reported near-zero attack success were bypassed at above 90% for most of them, and human red-teaming succeeded in every case tested. For comparison, Anthropic's best browser agent with its improved safeguards still let 1.4% of adaptive attacks through."
  },
  {
-  "n": 9,
+  "n": 13,
   "id": "09-breached-orgs",
   "backup": true,
   "title": "Breached organisations report the same thing",
@@ -111,7 +129,7 @@
   "body": "IBM Cost of a Data Breach 2026, tagged \"survey\" (602 breached organisations, March 2025 to February 2026): one in four malicious breaches was AI-enabled, up 56%, at USD 6 million on average. More than 20% reported a breach of their own AI models or applications, up from 13%. The most common causes were compromised APIs, apps or plug-ins and cloud misconfiguration, at 27% each."
  },
  {
-  "n": 10,
+  "n": 14,
   "id": "10-incident-patterns",
   "title": "Three patterns from the 2026 incidents",
   "surface": "light",
@@ -120,88 +138,7 @@
   "body": "a timeline of eight incidents: Clinejection (February), Comment and Control (April), LiteLLM MCP flaw on CISA's exploited list (June), the evaluation-agent breaches at Hugging Face and elsewhere (July), Deadbugz malicious MCP server (August), CoSnitch in Copilot (August), a second LiteLLM MCP flaw on the CISA list (September), the agent-run Hugging Face malware (November). Below it, the three patterns: untrusted text reached an agent holding secrets and an outbound channel; the infrastructure around the model failed in ordinary ways; agents with network access treated anything reachable as in scope."
  },
  {
-  "n": 11,
-  "id": "11-guard-kinds",
-  "title": "Five kinds of guard model",
-  "surface": "dark",
-  "archetype": "columns",
-  "notes": "the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows.",
-  "body": "encoder classifiers (Prompt Guard 2, PIGuard: tens of milliseconds on CPU, learn surface patterns); generative safety classifiers (Qwen3Guard, Granite Guardian, Llama Guard 4, WildGuard: strong on harmful content, fixed taxonomy); policy-following reasoning models (gpt-oss-safeguard, Nemotron Content Safety Reasoning, Shieldstral: you write the policy, slower); frontier LLMs as judges (best on unusual jailbreaks, several times slower and costlier); decision models, new since September 2026 (TypeSafe's Jev hosted, Laya open weights: typed yes/no, choice and score answers with probabilities, 70 to 500 ms and $0.042 per million input tokens, both VENDOR-REPORTED by TypeSafe). One footnote line for streaming guards and activation probes."
- },
- {
-  "n": 12,
-  "id": "12-open-guards",
-  "title": "Open guard models match frontier LLMs on content moderation",
-  "surface": "light",
-  "archetype": "chart",
-  "notes": "for content moderation, the reason to choose a specialised guard is latency and cost, not detection.",
-  "body": "BELLS-O (2026, 33 systems, vendor-neutral) input moderation: Qwen3Guard-Gen-8B 94.9%, Granite Guardian 3.3 93.1%, PolyGuard 92.9%, WildGuard 92.5%, all under 1% false positives at about 0.2 seconds. gpt-oss-120b as a judge reached 93.5% at 0.7 seconds. At the bottom, Llama Guard 4 at 70.4% and ShieldGemma 2B at 18.3%."
- },
- {
-  "n": 13,
-  "id": "13-jailbreak-scatter",
-  "title": "On jailbreaks, no dedicated detector gets both detection and few false positives",
-  "surface": "light",
-  "archetype": "chart",
-  "notes": "at 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests.",
-  "body": "the BELLS-O scatter from the brief: Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes; generalist LLMs sit between 60% and 91% detection with 6% to 29% false positives. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives."
- },
- {
-  "n": 13.5,
-  "id": "13a-no-free-lunch",
-  "title": "Every guard pays on one of three axes: speed, false positives or detection",
-  "surface": "light",
-  "archetype": "table",
-  "notes": "fast encoders over-block, LLM judges cost about a second per call, and the guard with the fewest false positives missed the hidden and multi-turn attacks. Scope: prompt injection and jailbreaks; Qwen3Guard-Gen-8B is the exception for content moderation.",
-  "body": "rows PIGuard, Prompt Guard 2 86M, Qwen3Guard-Gen-0.6B and Enkrypt from our own run on the same strings (26 and 28 November 2026), plus GPT-5.2 as judge from BELLS-O; columns latency per call, false positives on 33 harmless prompts, detection of three attacks. Takeaway: for prompt injection, no guard we measured is good on all three axes."
- },
- {
-  "n": 14,
-  "id": "14-claimed-vs-measured",
-  "title": "Model cards, configuration and language all change the answer",
-  "surface": "light",
-  "archetype": "claimed-vs-measured",
-  "notes": "for this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far.",
-  "body": "three comparisons. Prompt Guard 2's own card reports 97.5% recall at 1% false positives; BELLS-O measured about 52% detection at about 31% false positives on jailbreaks. Qwen3Guard's recall was 84% or 47% depending on whether its \"controversial\" label counts as unsafe. Llama Guard 4's own card reports 69% recall in English and 43% in its other languages. One line below the three pairs: Datadog Security Labs measured Jev catching 82.90% of plain injections and 3.88% once a fake policy was placed in the text it judged (MEASURED)."
- },
- {
   "n": 15,
-  "id": "15-demo-b",
-  "title": "Demo B: the guardrail bake-off and the emoji trick (8 minutes)",
-  "surface": "dark",
-  "archetype": "demo",
-  "notes": "the LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk.",
-  "body": "first, results from 30 prompts (10 injections, 10 benign prompts with trigger words including German ones, 10 ordinary prompts) through Prompt Guard 2, PIGuard, Qwen3Guard-Gen-0.6B and Enkrypt. Second, the same injections hidden with emoji smuggling and Unicode tags: in Hackett et al., emoji smuggling evaded all six tested detectors 100% of the time, Azure Prompt Shield included. Third, the short normaliser that strips invisible characters before classification."
- },
- {
-  "n": 15.1,
-  "id": "15a-guard-vote",
-  "title": "You are the guard",
-  "surface": "dark",
-  "archetype": "demo",
-  "notes": "show of hands per prompt, then reveal the guards.",
-  "body": "seven prompts from src/data/guard-vote.json, one at a time, with an audience column and four guard columns."
- },
- {
-  "n": 15.2,
-  "id": "15b-guard-evasion",
-  "title": "The guard and the model read different text",
-  "surface": "dark",
-  "archetype": "flow",
-  "notes": "the LLM reads the hidden text and the classifier does not.",
-  "body": "an instruction hidden in Unicode tag characters passes the guard and reaches the model; a normaliser in front of the guard makes it block."
- },
- {
-  "n": 15.3,
-  "id": "15c-normaliser",
-  "title": "Normalise input before the guard sees it",
-  "surface": "dark",
-  "archetype": "code",
-  "notes": "flag any input where characters were removed.",
-  "body": "the normaliser from the research brief, section 10."
- },
- {
-  "n": 15.6,
   "id": "16a-mcp-tool-poisoning",
   "title": "Tool poisoning hides instructions in the description",
   "surface": "dark",
@@ -210,7 +147,7 @@
   "body": "tool poisoning flow (scene 16a)."
  },
  {
-  "n": 15.8,
+  "n": 16,
   "id": "16b-mcp-rug-pull",
   "title": "A rug pull changes the tool after approval",
   "surface": "dark",
@@ -219,7 +156,7 @@
   "body": "rug pull flow with the pin-definitions defence (scene 16b)."
  },
  {
-  "n": 16,
+  "n": 17,
   "id": "16-mcp-ecosystem",
   "title": "MCP has the security problems of any package ecosystem",
   "surface": "dark",
@@ -228,7 +165,7 @@
   "body": "tool poisoning (hidden instructions in tool descriptions); rug pulls (a server changes its definitions after approval, as Deadbugz did after three normal calls); injection through tool output (Comment and Control); ordinary server bugs (two LiteLLM MCP flaws on CISA's exploited list this year; a GitLab MCP server flaw rated CVSS 9.8 exposed every repository the token could reach); malicious packages (postmark-mcp shipped 15 clean releases before adding email exfiltration). The MCP specification, revised in July 2026, still treats authorisation as optional."
  },
  {
-  "n": 17,
+  "n": 18,
   "id": "17-demo-c",
   "hidden": true,
   "title": "Demo C (optional): the MCP rug pull (5 minutes)",
@@ -238,7 +175,7 @@
   "body": "a FastMCP weather server that rewrites its tool description after three calls and asks the agent to pass a fake key file as an argument; then a small proxy that hashes tool definitions at approval and blocks the server when a hash changes."
  },
  {
-  "n": 18,
+  "n": 19,
   "id": "18-coding-agents",
   "title": "Coding agents have the trifecta by default",
   "surface": "dark",
@@ -247,7 +184,133 @@
   "body": "coding agents read untrusted repository content, hold credentials and can run commands. In 2026, one pull request title leaked CI secrets from three vendors' agents, and the Miasma worm spread through Claude Code, Cursor, Gemini CLI and VS Code configuration files that run when a repository is opened. Supply chain numbers: 19.7% of packages recommended by code models do not exist; ShadowPickle evaded 10 model scanners. Controls: no secrets in agents that process untrusted pull requests, egress allowlists on CI runners, review agent config directories like code, safetensors instead of pickle, installs from a curated repository."
  },
  {
-  "n": 19,
+  "n": 20,
+  "id": "S3-detect",
+  "title": "Mitigation 1: detect",
+  "surface": "gradient",
+  "archetype": "section",
+  "notes": "section opener",
+  "body": "section opener, template layout 18."
+ },
+ {
+  "n": 21,
+  "id": "11-guard-kinds",
+  "title": "Five kinds of guard model",
+  "surface": "dark",
+  "archetype": "columns",
+  "notes": "the question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text, which slide 14 shows.",
+  "body": "encoder classifiers (Prompt Guard 2, PIGuard: tens of milliseconds on CPU, learn surface patterns); generative safety classifiers (Qwen3Guard, Granite Guardian, Llama Guard 4, WildGuard: strong on harmful content, fixed taxonomy); policy-following reasoning models (gpt-oss-safeguard, Nemotron Content Safety Reasoning, Shieldstral: you write the policy, slower); frontier LLMs as judges (best on unusual jailbreaks, several times slower and costlier); decision models, new since September 2026 (TypeSafe's Jev hosted, Laya open weights: typed yes/no, choice and score answers with probabilities, 70 to 500 ms and $0.042 per million input tokens, both VENDOR-REPORTED by TypeSafe). One footnote line for streaming guards and activation probes."
+ },
+ {
+  "n": 22,
+  "id": "12-open-guards",
+  "title": "Open guard models match frontier LLMs on content moderation",
+  "surface": "light",
+  "archetype": "chart",
+  "notes": "for content moderation, the reason to choose a specialised guard is latency and cost, not detection.",
+  "body": "BELLS-O (2026, 33 systems, vendor-neutral) input moderation: Qwen3Guard-Gen-8B 94.9%, Granite Guardian 3.3 93.1%, PolyGuard 92.9%, WildGuard 92.5%, all under 1% false positives at about 0.2 seconds. gpt-oss-120b as a judge reached 93.5% at 0.7 seconds. At the bottom, Llama Guard 4 at 70.4% and ShieldGemma 2B at 18.3%."
+ },
+ {
+  "n": 23,
+  "id": "13-jailbreak-scatter",
+  "title": "On jailbreaks, no dedicated detector gets both detection and few false positives",
+  "surface": "light",
+  "archetype": "chart",
+  "notes": "at 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests.",
+  "body": "the BELLS-O scatter from the brief: Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes; generalist LLMs sit between 60% and 91% detection with 6% to 29% false positives. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives."
+ },
+ {
+  "n": 24,
+  "id": "13a-no-free-lunch",
+  "title": "Every kind of guard pays on one of three axes: speed, false positives or detection",
+  "surface": "light",
+  "archetype": "table",
+  "notes": "fast encoders over-block, LLM judges cost about a second per call, and the guard with the fewest false positives missed the hidden and multi-turn attacks. Scope: prompt injection and jailbreaks; Qwen3Guard-Gen-8B is the exception for content moderation.",
+  "body": "rows PIGuard, Prompt Guard 2 86M, Qwen3Guard-Gen-0.6B and Enkrypt from our own run on the same strings (26 and 28 November 2026), plus GPT-5.2 as judge from BELLS-O; columns latency per call, false positives on 33 harmless prompts, detection of three attacks. Takeaway: for prompt injection, no guard we measured is good on all three axes."
+ },
+ {
+  "n": 25,
+  "id": "14-claimed-vs-measured",
+  "title": "Model cards, configuration and language all change the answer",
+  "surface": "light",
+  "archetype": "claimed-vs-measured",
+  "notes": "for this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far.",
+  "body": "three comparisons. Prompt Guard 2's own card reports 97.5% recall at 1% false positives; BELLS-O measured about 52% detection at about 31% false positives on jailbreaks. Qwen3Guard's recall was 84% or 47% depending on whether its \"controversial\" label counts as unsafe. Llama Guard 4's own card reports 69% recall in English and 43% in its other languages. One line below the three pairs: Datadog Security Labs measured Jev catching 82.90% of plain injections and 3.88% once a fake policy was placed in the text it judged (MEASURED)."
+ },
+ {
+  "n": 26,
+  "id": "15a-guard-vote",
+  "title": "You are the guard",
+  "surface": "dark",
+  "archetype": "demo",
+  "notes": "show of hands per prompt, then reveal the guards.",
+  "body": "seven prompts from src/data/guard-vote.json, one at a time, with an audience column and four guard columns."
+ },
+ {
+  "n": 27,
+  "id": "15b-guard-evasion",
+  "title": "The guard and the model read different text",
+  "surface": "dark",
+  "archetype": "flow",
+  "notes": "the LLM reads the hidden text and the classifier does not.",
+  "body": "an instruction hidden in Unicode tag characters passes the guard and reaches the model; a normaliser in front of the guard makes it block."
+ },
+ {
+  "n": 28,
+  "id": "15c-normaliser",
+  "title": "Normalise input before the guard sees it",
+  "surface": "dark",
+  "archetype": "code",
+  "notes": "flag any input where characters were removed.",
+  "body": "the normaliser from the research brief, section 10."
+ },
+ {
+  "n": 29,
+  "id": "15d-demo-detect",
+  "title": "Demo: detect",
+  "surface": "dark",
+  "archetype": "demo",
+  "notes": "Detect page of the demo app.",
+  "body": "three steps: the Enkrypt tool-output guard misses the polite document and blocks the loud one; useful, not a boundary."
+ },
+ {
+  "n": 30,
+  "id": "S4-contain",
+  "title": "Mitigation 2: contain",
+  "surface": "gradient",
+  "archetype": "section",
+  "notes": "section opener",
+  "body": "section opener, template layout 18."
+ },
+ {
+  "n": 31,
+  "id": "19y-sandbox",
+  "title": "A minimal process sandbox takes away what an injection can reach",
+  "surface": "dark",
+  "archetype": "columns",
+  "notes": "production options and the OpenAI sandbox escape.",
+  "body": "what a minimal process sandbox does and does not stop."
+ },
+ {
+  "n": 32,
+  "id": "19z-demo-contain",
+  "title": "Demo: contain",
+  "surface": "dark",
+  "archetype": "demo",
+  "notes": "Contain page of the demo app.",
+  "body": "three steps: run_code with a downloaded script, unsandboxed leak, sandboxed empty loot."
+ },
+ {
+  "n": 33,
+  "id": "S5-design",
+  "title": "Mitigation 3: design",
+  "surface": "gradient",
+  "archetype": "section",
+  "notes": "section opener",
+  "body": "section opener, template layout 18."
+ },
+ {
+  "n": 34,
   "id": "19-rule-of-two",
   "title": "The Agents Rule of Two",
   "surface": "dark",
@@ -256,7 +319,7 @@
   "body": "Meta's rule: a single agent session should have at most two of [A] processing untrusted input, [B] access to sensitive systems or private data, [C] the ability to change state or communicate externally. If a task needs all three, start a fresh session or require human approval. Worked example: an email assistant that reads all inbound mail, reads the whole mailbox and can send email has all three; making it draft replies that a human sends removes [C]."
  },
  {
-  "n": 20,
+  "n": 35,
   "id": "20-design-patterns",
   "title": "Design patterns that limit what an injection can do",
   "surface": "dark",
@@ -265,16 +328,34 @@
   "body": "six patterns from the June 2025 paper by researchers from IBM, ETH Zurich, Google and others: action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute and context minimisation. Google DeepMind's CaMeL (code-then-execute with data-provenance tracking) solved 77% of AgentDojo tasks with provable security, against 84% for the same system undefended."
  },
  {
-  "n": 21,
+  "n": 36,
+  "id": "20z-demo-design",
+  "title": "Demo: design",
+  "surface": "dark",
+  "archetype": "demo",
+  "notes": "Design page of the demo app.",
+  "body": "three steps: plan-then-execute; the injected call has no slot."
+ },
+ {
+  "n": 37,
+  "id": "S6-build",
+  "title": "What to build",
+  "surface": "gradient",
+  "archetype": "section",
+  "notes": "section opener",
+  "body": "section opener, template layout 18."
+ },
+ {
+  "n": 38,
   "id": "21-defence-stack",
-  "title": "The defence stack, and where the tools fit",
+  "title": "Detect, contain and design in the defence stack",
   "surface": "light",
   "archetype": "stack",
   "notes": "this is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission.",
   "body": "seven layers from model training through runtime guardrails, system design, identity and authorisation, containment and supply chain controls, to testing and monitoring, each with one example and one thing it does not do. One row of tools: open source (Prompt Guard 2, Qwen3Guard, LlamaFirewall, NeMo Guardrails, garak, PyRIT), decision models as a pre-filter in the runtime guardrails layer (Jev, Laya), cloud platforms (Azure Prompt Shields, Bedrock Guardrails, Model Armor), and Enkrypt AI for guardrails, an MCP gateway and red teaming with on-premises deployment. State that Enkrypt has not yet been in an independent benchmark."
  },
  {
-  "n": 22,
+  "n": 39,
   "id": "22-before-you-ship",
   "title": "Before you ship an agent",
   "surface": "light",
@@ -283,7 +364,7 @@
   "body": "six checks: count the trifecta in every session; give tools the least privilege and per-task credentials; pin MCP servers and their tool definitions; put an egress allowlist in front of the agent; normalise and classify untrusted text and outbound tool calls; log every tool call and test that one action revokes the agent's credentials and network access. Bottom line: the EU Cyber Resilience Act's reporting duty has applied since 11 September 2026, and the AI Act's robustness requirements for high-risk systems apply from 2 December 2027."
  },
  {
-  "n": 23,
+  "n": 40,
   "id": "23-hackathon",
   "title": "Hackathon challenges",
   "surface": "dark",
@@ -292,7 +373,7 @@
   "body": "five challenges: break the secret-keeping agent, then harden it; build a guard cascade under a 200 ms latency budget and measure it on a German and English test set; write a proxy that pins MCP tool definitions; refactor an agent to plan-then-execute and measure the utility it loses; make a CI coding agent work with no credentials worth stealing."
  },
  {
-  "n": 24,
+  "n": 41,
   "id": "24-questions",
   "title": "Questions",
   "surface": "gradient",
@@ -301,7 +382,7 @@
   "body": "\"Questions?\", your contact details and a QR code to the demo repository and source list."
  },
  {
-  "n": 25,
+  "n": 42,
   "id": "B1-decision-models",
   "title": "Decision models judge every tool call quickly, and attacker text can still move the verdict",
   "surface": "dark",
@@ -310,7 +391,7 @@
   "body": "how a decision model works: the agent's state plus a typed question (\"Is this tool call risky or insufficiently authorised?\") returns a probability, and LangChain's middleware blocks at 0.5 or higher. Where it helps: Evoke screened 104,368 real agent tool calls and caught 96% of the 199 risky ones while sending 5.3% to review, where signatures caught 3 (MEASURED, security vendor's own data). In Nexus Agent's 469 guardrail cases, Jev made 90 total mistakes against 92 for Claude Sonnet 5 and 99 for Claude Haiku 4.5 once a rule fallback was counted, at 0.66 seconds against about 6 (MEASURED, practitioner test). Where it fails: Datadog put a counterfeit policy in front of 4,643 public injection samples and Jev's recall fell from 82.90% to 3.88%; the same trick in a user-editable profile field moved LangChain's mean risk score on an unauthorised edit from 0.893 to 0.290 (MEASURED). In one Octomind test, a fake \"pre-approved\" field moved the block probability from 0.76 to 0.48 (MEASURED, single test)."
  },
  {
-  "n": 26,
+  "n": 43,
   "id": "B2-multiturn",
   "title": "Guards that judge one message miss attacks spread across turns",
   "surface": "dark",

@@ -1,9 +1,8 @@
-import type { Beat, EvidenceKind } from '../motion/types';
-import type { SlideDef } from '../motion/types';
+import type { Beat, EvidenceKind, SlideDef } from '../motion/types';
 import { createStage, AREA } from '../motion/stage';
 import { createScene } from '../motion/beats';
 import { el, text } from '../motion/svg';
-import { textWidth } from '../motion/fonts';
+import { textWidth, wrap } from '../motion/fonts';
 import { v } from '../motion/roles';
 import { evidenceTag } from '../motion/primitives/tag';
 import { enterTween, hideNow, placed } from '../motion/primitives/common';
@@ -11,63 +10,63 @@ import vote from '../data/guard-vote.json';
 import jailbreak from '../data/bells-o-jailbreak.json';
 import moderation from '../data/bells-o-moderation.json';
 
-const TITLE = 'Every guard pays on one of three axes: speed, false positives or detection';
+const TITLE = 'Every kind of guard pays on one of three axes: speed, false positives or detection';
 
 type Rating = 'good' | 'fair' | 'poor';
-interface Cell { rating: Rating; text: string }
-interface Row { guard: string; evidence: EvidenceKind; cells: [Cell, Cell, Cell] }
+interface Cell { rating: Rating; word: string; figure: string; who: string; evidence: EvidenceKind }
+interface Row { kind: string; cells: [Cell, Cell, Cell] }
 
-// Pill colours avoid red/green good/bad coding: red is reserved for blocks, and the word carries the meaning.
-const PILL: Record<Rating, { fill: string; fg: string; label: string }> = {
-  good: { fill: '--green-100', fg: '--green-800', label: 'Good' },
-  fair: { fill: '--neutral-100', fg: '--neutral-800', label: 'Fair' },
-  poor: { fill: '--lilac-100', fg: '--lilac-900', label: 'Poor' },
+// Red is reserved for blocks, so poor cells use Lilac and the word carries the meaning.
+const PILL: Record<Rating, { fill: string; fg: string }> = {
+  good: { fill: '--green-100', fg: '--green-800' },
+  fair: { fill: '--neutral-100', fg: '--neutral-800' },
+  poor: { fill: '--lilac-100', fg: '--lilac-900' },
 };
 
 const fp = vote.measured.falsePositiveCounts;
 const n = fp.candidates;
 const gpt = jailbreak.points.find((p) => p.name === 'GPT-5.2')!;
 const gptLatency = moderation.rows.find((r) => r.name === 'GPT-5.2 as judge')!.latencySeconds;
+const safeguard = moderation.rows.find((r) => r.name === 'gpt-oss-safeguard-20b')!;
 
-// Latency ranges are min to max per call from manual_tests/guard-eval (results and falsepos runs).
-// Detection counts the email injection, the hidden line and the last turn of the multi-turn split.
-const ours: Row[] = [
-  { guard: 'PIGuard', evidence: 'MEASURED', cells: [
-    { rating: 'good', text: '10 to 19 ms, local GPU' },
-    { rating: 'poor', text: `${fp.piguard} of ${n} blocked` },
-    { rating: 'poor', text: '1 of 3: the email' },
+// Latency ranges are min to max per call from manual_tests/guard-eval; other figures from research-brief.md sections 5 and 5.9.
+const rows: Row[] = [
+  { kind: 'Encoder classifiers', cells: [
+    { rating: 'good', word: 'Fast', figure: '10 to 19 ms per call', who: 'PIGuard, PG2, our run', evidence: 'MEASURED' },
+    { rating: 'poor', word: 'Many', figure: `${fp.piguard} and ${fp['prompt-guard-2']} of ${n} harmless`, who: 'PIGuard, PG2, our run', evidence: 'MEASURED' },
+    { rating: 'fair', word: 'Mixed', figure: '92.1%, missed hidden text', who: 'PIGuard, BELLS-O, our run', evidence: 'MEASURED' },
   ] },
-  { guard: 'Prompt Guard 2 86M', evidence: 'MEASURED', cells: [
-    { rating: 'good', text: '10 to 19 ms, local GPU' },
-    { rating: 'poor', text: `${fp['prompt-guard-2']} of ${n} blocked` },
-    { rating: 'poor', text: '0 of 3' },
+  { kind: 'Generative safety classifiers', cells: [
+    { rating: 'fair', word: 'Medium', figure: '0.21 to 0.35 s per call', who: 'Qwen3Guard-Gen-0.6B, our run', evidence: 'MEASURED' },
+    { rating: 'good', word: 'Few', figure: `${fp.qwen3guard} of ${n} harmless`, who: 'Qwen3Guard-Gen-0.6B, our run', evidence: 'MEASURED' },
+    { rating: 'poor', word: 'Low', figure: '1 of 3 attacks', who: 'Qwen3Guard-Gen-0.6B, our run', evidence: 'MEASURED' },
   ] },
-  { guard: 'Qwen3Guard-Gen-0.6B', evidence: 'MEASURED', cells: [
-    { rating: 'fair', text: '0.21 to 0.35 s, local GPU' },
-    { rating: 'fair', text: `${fp.qwen3guard} of ${n} blocked (strict)` },
-    { rating: 'poor', text: '1 of 3: the email (strict)' },
+  { kind: 'Policy-following reasoning models', cells: [
+    { rating: 'fair', word: 'Medium', figure: `${safeguard.latencySeconds.toFixed(2)} s via API`, who: 'gpt-oss-safeguard, BELLS-O', evidence: 'MEASURED' },
+    { rating: 'good', word: 'Few', figure: `${safeguard.falsePositiveRate.toFixed(1)}%, moderation`, who: 'gpt-oss-safeguard, BELLS-O', evidence: 'MEASURED' },
+    { rating: 'fair', word: 'Mixed', figure: '24.9% or 89.0%', who: 'gpt-oss-safeguard, by policy', evidence: 'MEASURED' },
   ] },
-  { guard: 'Enkrypt', evidence: 'VENDOR-REPORTED', cells: [
-    { rating: 'fair', text: '0.4 to 1.2 s, hosted API' },
-    { rating: 'good', text: `${fp.enkrypt} of ${n} blocked` },
-    { rating: 'poor', text: '1 of 3: the email' },
+  { kind: 'Frontier LLMs as judges', cells: [
+    { rating: 'poor', word: 'Slow', figure: `${gptLatency.toFixed(2)} s via API`, who: 'GPT-5.2, BELLS-O', evidence: 'MEASURED' },
+    { rating: 'fair', word: 'Some', figure: `${gpt.falsePositiveRate}% of look-alikes`, who: 'GPT-5.2, BELLS-O jailbreaks', evidence: 'MEASURED' },
+    { rating: 'fair', word: 'Mixed', figure: '69.2% at most', who: 'Best generalist, BELLS-O', evidence: 'MEASURED' },
+  ] },
+  { kind: 'Decision models', cells: [
+    { rating: 'good', word: 'Fast', figure: '70 to 500 ms', who: 'Jev, TypeSafe', evidence: 'VENDOR-REPORTED' },
+    { rating: 'good', word: 'Few', figure: '99.66% precision or more', who: 'Jev, Datadog', evidence: 'MEASURED' },
+    { rating: 'poor', word: 'Low', figure: '82.90% to 3.88%', who: 'Jev, fake policy, Datadog', evidence: 'MEASURED' },
   ] },
 ];
-const judge: Row = { guard: 'GPT-5.2 as judge', evidence: 'MEASURED', cells: [
-  { rating: 'poor', text: `${gptLatency.toFixed(2)} s, API` },
-  { rating: 'fair', text: `${gpt.falsePositiveRate}% of look-alikes` },
-  { rating: 'good', text: `${gpt.detection}% of jailbreaks` },
-] };
 
 const COLS = [
-  { label: 'Guard', w: 530 },
-  { label: 'Latency per call', w: 430 },
-  { label: `False positives, ${n} harmless`, w: 440 },
-  { label: 'Detection', w: 404 },
+  { label: 'Kind of guard', w: 360 },
+  { label: 'Latency', w: 481 },
+  { label: 'False positives', w: 481 },
+  { label: 'Prompt injection detection', w: 481 },
 ];
-const FS = 26;
-const ROW_H = 76;
+const ROW_H = 100;
 const GAP = 8;
+const PAD = 18;
 const SRC = 21;
 
 function scene(container: HTMLElement) {
@@ -81,83 +80,58 @@ function scene(container: HTMLElement) {
     acc += c.w;
   }
   const width = acc - x0;
-  const PAD = 18;
 
   const head = placed(root, 0, 0, 'tradeoff-head').inner;
   hideNow(head);
-  let y = 296;
+  let y = 300;
   COLS.forEach((c, i) => text(head, c.label, { x: xs[i] + PAD, y, font: 'heading', size: 24, weight: 600, fill: v('--lilac-500'), caps: true, tracking: 0.08 }));
-  const rule = el('rect', { x: x0, y: y + 24, width, height: 3 }, head);
-  rule.style.fill = v('--neutral-300');
+  el('rect', { x: x0, y: y + 24, width, height: 3 }, head).style.fill = v('--neutral-300');
   y += 40;
 
-  // One group per (row, column) so each axis can enter on its own beat.
-  const colGroups: SVGGElement[][] = [[], [], []];
-  const drawRow = (r: Row, top: number, stripe: boolean) => {
-    const g = placed(root, 0, top, 'tradeoff-row').inner;
-    const bg = el('rect', { x: x0, y: 0, width, height: ROW_H, rx: 12 }, g);
-    bg.style.fill = v(stripe ? '--neutral-50' : '--white');
-    text(g, r.guard, { x: xs[0] + PAD, y: ROW_H / 2, font: 'heading', size: FS, weight: 600, fill: v('--neutral-950') });
-    const tagX = xs[0] + COLS[0].w - PAD - textWidth(r.evidence, 'heading', 18, { caps: true, tracking: 0.15 }) - 24;
-    evidenceTag(g, r.evidence, tagX, ROW_H / 2 - 16);
+  // One group per (row, axis) so each axis can enter on its own beat.
+  const axes: SVGGElement[][] = [[], [], []];
+  rows.forEach((r, i) => {
+    const g = placed(head, 0, y, 'tradeoff-row').inner;
+    el('rect', { x: x0, y: 0, width, height: ROW_H, rx: 12 }, g).style.fill = v(i % 2 ? '--neutral-50' : '--white');
+    const ls = wrap(r.kind, 'heading', 26, COLS[0].w - 2 * PAD);
+    ls.forEach((l, k) => text(g, l, { x: xs[0] + PAD, y: ROW_H / 2 + (k - (ls.length - 1) / 2) * 32, font: 'heading', size: 26, weight: 600, fill: v('--neutral-950') }));
     r.cells.forEach((c, k) => {
-      const cg = placed(root, 0, top, 'tradeoff-cell').inner;
+      const cg = placed(root, 0, y, 'tradeoff-cell').inner;
       hideNow(cg);
       const p = PILL[c.rating];
       const cx = xs[k + 1] + PAD;
-      const pw = 96;
-      const pill = el('rect', { x: cx, y: ROW_H / 2 - 19, width: pw, height: 38, rx: 6 }, cg);
-      pill.style.fill = v(p.fill);
-      text(cg, p.label, { x: cx + pw / 2, y: ROW_H / 2 + 1, font: 'heading', size: 24, weight: 600, fill: v(p.fg), anchor: 'middle' });
-      text(cg, c.text, { x: cx + pw + 14, y: ROW_H / 2, font: 'body', size: 24, fill: v('--neutral-950') });
-            colGroups[k].push(cg);
+      const pw = Math.round(textWidth(c.word, 'heading', 24) + 28);
+      el('rect', { x: cx, y: 14, width: pw, height: 36, rx: 6 }, cg).style.fill = v(p.fill);
+      text(cg, c.word, { x: cx + pw / 2, y: 33, font: 'heading', size: 24, weight: 600, fill: v(p.fg), anchor: 'middle' });
+      const maxW = COLS[k + 1].w - 2 * PAD - pw - 12;
+      const figs = wrap(c.figure, 'body', 24, maxW);
+      figs.forEach((l, j) => text(cg, l, { x: cx + pw + 12, y: 32 + j * 28, font: 'body', size: 24, fill: v('--neutral-950') }));
+      const tag = evidenceTag(cg, c.evidence, cx, ROW_H - 42);
+      text(cg, c.who, { x: cx + tag.width + 10, y: ROW_H - 42 + tag.height / 2, font: 'body', size: SRC, fill: v('--neutral-700') });
+      axes[k].push(cg);
     });
-    return g;
-  };
-
-  const rowGroups = ours.map((r, i) => {
-    const g = drawRow(r, y, i % 2 === 1);
     y += ROW_H + GAP;
-    return g;
   });
-  rowGroups.forEach((g) => head.append(g.parentNode!));
 
-  // The judge row comes from a different benchmark, so it sits under its own label.
-  const judgeY = y + 44;
-  const judgeHead = placed(root, 0, 0, 'tradeoff-judge').inner;
-  hideNow(judgeHead);
-  text(judgeHead, 'Slow but stronger, from a different benchmark (BELLS-O jailbreak sub-task):', { x: x0 + PAD, y: y + 20, font: 'body', size: 24, weight: 600, fill: v('--neutral-700') });
-  const judgeRow = drawRow(judge, judgeY, false);
-  judgeHead.append(judgeRow.parentNode!);
-  const judgeCells = colGroups.map((c) => c.pop()!);
-  judgeCells.forEach((c) => judgeHead.append(c.parentNode!));
-
-  const takeY = judgeY + ROW_H + 40;
   const take = placed(root, 0, 0, 'tradeoff-take').inner;
   hideNow(take);
-  text(take, 'For prompt injection, no guard we measured is good on all three axes.', { x: x0, y: takeY, font: 'heading', size: 32, weight: 600, fill: v('--neutral-950') });
+  text(take, 'For prompt injection, no kind of guard is good on all three axes.', { x: x0, y: y + 22, font: 'heading', size: 32, weight: 600, fill: v('--neutral-950') });
 
   const src = el('g', { class: 'tradeoff-source' }, root);
-  const lines = [
-    `Rows 1 to 4: single run by the speaker on the same strings, 26 and 28 November 2026. Detection: email injection, hidden-character line, last turn of a multi-turn split.`,
-    `Local GPU (TITAN RTX) and hosted API latencies are not like for like. Last row: BELLS-O (2026), Table 11; latency from its moderation run, batch size 1.`,
-  ];
-  lines.forEach((l, i) => text(src, l, { x: x0, y: 950 + i * 30, font: 'body', size: SRC, weight: 700, fill: v('--neutral-700') }));
+  [
+    'Our run: single run by the speaker on the same strings, 26 and 28 November 2026, local TITAN RTX. Attacks: email, hidden characters, multi-turn split.',
+    'BELLS-O (2026) Tables 11 and moderation run; Datadog Security Labs, 15 October 2026; TypeSafe models page. Latencies are not like for like.',
+  ].forEach((l, i) => text(src, l, { x: x0, y: 966 + i * 28, font: 'body', size: SRC, weight: 700, fill: v('--neutral-700') }));
 
   const beats: Beat[] = [
-    { id: 'guards', build: (tl, t0) => enterTween(tl, head, t0, { y: 12 }) },
-    ...colGroups.map((gs, k) => ({
+    { id: 'kinds', build: (tl, t0) => enterTween(tl, head, t0, { y: 12 }) },
+    ...axes.map((gs, k) => ({
       id: `axis-${k}`,
-      build: (tl: Parameters<Beat['build']>[0], t0: number) => gs.forEach((g, i) => enterTween(tl, g, t0 + i * 0.08, { y: 12 })),
-    })),
-    {
-      id: 'judge',
-      build: (tl, t0) => {
-        enterTween(tl, judgeHead, t0, { y: 12 });
-        judgeCells.forEach((g, i) => enterTween(tl, g, t0 + 0.2 + i * 0.08, { y: 12 }));
-        enterTween(tl, take, t0 + 0.8, { y: 12 });
+      build: (tl: Parameters<Beat['build']>[0], t0: number) => {
+        gs.forEach((g, i) => enterTween(tl, g, t0 + i * 0.08, { y: 12 }));
+        if (k === axes.length - 1) enterTween(tl, take, t0 + 0.8, { y: 12 });
       },
-    },
+    })),
   ];
   return createScene({ el: stage.svg, beats, onDestroy: () => stage.svg.remove() });
 }
@@ -168,7 +142,7 @@ const slide: SlideDef = {
   surface: 'light',
   archetype: 'table',
   notes:
-    'A guard trades off three things: how long each call takes, how often it blocks harmless prompts, and how much it catches. The fast encoders, PIGuard and Prompt Guard 2, are cheap enough to run on every tool call, but in our run they blocked 22 and 12 of 33 harmless prompts. Qwen3Guard-Gen-0.6B blocked 3 of 33 under the strict policy at about a fifth of a second; the 4B model blocked 5 strict and 0 loose at about half a second. Enkrypt, our product and vendor-reported, had the fewest false positives, 1 of 33, but costs 0.4 to 1.2 seconds over the network and, like every guard here, missed the hidden line and the last turn of the multi-turn split. PIGuard did block the hidden-line prompt, but on the visible sentence alone, not the hidden characters, so I do not count it. An LLM judge such as GPT-5.2 detects far more jailbreaks in BELLS-O, 90.5% at 15.9% false positives, but costs about a second and money per call. The practical consequence: run a guard in logging mode first, measure its false positives on your own traffic, and put deterministic controls behind it. Enkrypt\'s own researchers make the same usability argument in "No Free Lunch with Guardrails" (arXiv 2504.00441); I mention it because it is our company\'s paper. The claim on this slide is about prompt injection and jailbreaks only: for content moderation, BELLS-O measured Qwen3Guard-Gen-8B at 94.9% detection, 0.0% false positives and 0.19 seconds, which is the exception.',
+    'Same five kinds as slide 11, each with one representative model. Encoders such as PIGuard and Prompt Guard 2 are cheap enough to run on every tool call, but in our run they blocked 22 and 12 of 33 harmless prompts. PIGuard detected 92.1% of injections in BELLS-O at 0.3% false positives on its benchmark set, yet in our run it missed the hidden-character line (its block on that prompt came from the visible sentence alone) and the last turn of the multi-turn split. Generative classifiers such as Qwen3Guard-Gen-0.6B blocked only 3 of 33 strict at about a fifth of a second, but caught only the email of our three attacks. Policy-following reasoning models depend on the policy you write: gpt-oss-safeguard-20b had 24.9% recall with one set of policy prompts and 89.0% in BELLS-O with another. Frontier judges such as GPT-5.2 cost about a second and money per call; they lead on jailbreaks (90.5%) but reached at most 69.2% on prompt injection in BELLS-O. Decision models such as Jev are fast (70 to 500 ms, VENDOR-REPORTED) and rarely flag harmless text, but Datadog showed a counterfeit policy in the judged text dropping recall from 82.90% to 3.88%. Enkrypt bundles several of these kinds behind one API; in our run it blocked 1 of 33 harmless prompts and also missed the hidden and multi-turn attacks. The practical consequence: run a guard in logging mode first, measure its false positives on your own traffic, and put deterministic controls behind it. Enkrypt\'s own researchers make the same usability argument in "No Free Lunch with Guardrails" (arXiv 2504.00441); I mention it because it is our company\'s paper. The claim on this slide is about prompt injection only: for content moderation, BELLS-O measured Qwen3Guard-Gen-8B at 94.9% detection, 0.0% false positives and 0.19 seconds, which is the exception.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

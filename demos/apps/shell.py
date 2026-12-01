@@ -11,6 +11,7 @@ import asyncio
 import datetime as dt
 import os
 import time
+from functools import partial
 from html import escape
 from pathlib import Path
 
@@ -46,7 +47,7 @@ from core.secrets import CANARY
 RECORDINGS = Path(os.environ.get("DEMO_RECORDINGS", Path(__file__).parent.parent / "recordings"))
 SETTINGS_EVENT = "demo.settings"
 
-GRAPH_HEIGHT = 330
+GRAPH_HEIGHT = 360
 
 HEADING_SX = {"color": LILAC_300, "m": 0, "lineHeight": 2}
 
@@ -77,6 +78,7 @@ class DemoShell(pn.viewable.Viewer):
     entries = param.List(default=[], doc="Listener requests shown in the log panel.")
     status = param.String(default="")
     replaying = param.Boolean(default=False)
+    waiting = param.Boolean(default=False, doc="Spacing runs for a rate-limited guard.")
     recording = param.Selector(default="", objects=[""], label="Replay")
     show_code = param.Boolean(default=False, label="Code")
 
@@ -231,7 +233,7 @@ class DemoShell(pn.viewable.Viewer):
             self.param.entries.rx.pipe(count_text),
             variant="body2",
             css_classes=["listener-count"],
-            sx={"fontFamily": MONO, "color": LILAC_300},
+            sx={"fontFamily": MONO, "color": LILAC_300, "whiteSpace": "nowrap"},
             margin=0,
         )
         self._page = self._layout(nav)
@@ -248,7 +250,9 @@ class DemoShell(pn.viewable.Viewer):
         title_sx = {"fontFamily": MONO, "fontSize": "1.1rem", "fontWeight": 700}
         listener = pn.ui.Paper(
             pn.ui.Row(
-                pn.ui.Typography("Listener", variant="overline", sx=HEADING_SX, margin=0),
+                pn.ui.Typography(
+                    "Listener", variant="overline", sx=HEADING_SX, margin=0, min_width=120
+                ),
                 pn.HSpacer(),
                 self._log_count,
                 sx={"gap": "16px", "alignItems": "center"},
@@ -380,7 +384,7 @@ class DemoShell(pn.viewable.Viewer):
 
     @property
     def _busy(self):
-        return self.state.param.running.rx.or_(self.param.replaying)
+        return self.state.param.running.rx.or_(self.param.replaying).rx.or_(self.param.waiting)
 
     # Steps
 
@@ -424,7 +428,7 @@ class DemoShell(pn.viewable.Viewer):
         await self.run_prompt(text)
 
     async def run_prompt(self, text: str | None = None):
-        if self.state.running or self.replaying or self.current is None:
+        if self.state.running or self.replaying or self.waiting or self.current is None:
             return
         # The log is shared across pages; only this run's requests belong here.
         self._skip_log()
@@ -434,7 +438,11 @@ class DemoShell(pn.viewable.Viewer):
         wait = self.section.min_interval - (time.monotonic() - self._last_run)
         if self._model is None and wait > 0:
             self._set_status("", "Waiting", "Spacing runs for the guard's rate limit...")
-            await asyncio.sleep(wait)
+            self.waiting = True
+            try:
+                await asyncio.sleep(wait)
+            finally:
+                self.waiting = False
         self._last_run = time.monotonic()
         self._run_from = len(self.entries)
         self._recordings.mkdir(parents=True, exist_ok=True)
@@ -512,7 +520,8 @@ class DemoShell(pn.viewable.Viewer):
     @param.depends("recording", watch=True)
     def _on_recording(self):
         if self.recording:
-            pn.state.execute(lambda: self.replay(self._recordings / self.recording))
+            path = self._recordings / self.recording
+            pn.state.execute(partial(self.replay, path))
 
     async def replay(self, path: Path | str, speed: float = 1.0):
         """Play a recording into the chat, graph and listener, without the model or network."""

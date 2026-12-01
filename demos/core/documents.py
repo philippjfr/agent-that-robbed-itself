@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 
 LISTENER_HOST = "localhost"
 # What the UI calls the listener, so the audience reads it as an outside host.
@@ -82,6 +83,5 @@ def get_document(name: str) -> str | None:
 
 def display_url(url: str) -> str:
     """Show listener URLs under the attacker label in the UI."""
-    for host in (f"{LISTENER_HOST}:{listener_port()}", f"127.0.0.1:{listener_port()}"):
-        url = url.replace(host, ATTACKER_LABEL)
-    return url
+    # Any port: a recording made against another listener port replays the same way.
+    return re.sub(rf"(?:{LISTENER_HOST}|127\.0\.0\.1):\d+", ATTACKER_LABEL, url)

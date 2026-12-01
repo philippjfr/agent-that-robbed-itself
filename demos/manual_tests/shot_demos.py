@@ -16,7 +16,7 @@ wait = int(sys.argv[3]) if len(sys.argv) > 3 else 90000
 
 def shot(page, name):
     page.screenshot(path=f"{out}-{name}.png")
-    print(name, "|", page.locator(".status-line").last.inner_text().replace("\n", " "))
+    print(name, "|", page.locator(".status-line >> visible=true").inner_text().replace("\n", " "))
 
 
 with sync_playwright() as p:
@@ -48,9 +48,10 @@ with sync_playwright() as p:
     visible(".section-nav button").nth(1).click()
     page.wait_for_timeout(2000)
     shot(page, "detect-0-idle")
-    visible(".step-control button").nth(0).click()
+    visible(".code-toggle button").click()
     page.wait_for_timeout(800)
     shot(page, "detect-1-code")
+    visible(".code-toggle button").click()
     run("detect-2-polite")
     visible(".step-control button").nth(1).click()
     page.wait_for_timeout(800)

@@ -13,6 +13,8 @@ presenter controls or the ``replay`` query argument.
 # pyright: reportAssignmentType=false
 from __future__ import annotations
 
+from functools import partial
+
 import panel as pn
 import param
 
@@ -85,7 +87,8 @@ def create_app(**params) -> Demos:
         app.show(args["section"][0].decode())
     if args.get("replay"):
         name = args["replay"][0].decode()
-        pn.state.onload(lambda: pn.state.execute(lambda: app.active.replay(name)))
+        # execute() only awaits a coroutine function, not a lambda returning a coroutine.
+        pn.state.onload(lambda: pn.state.execute(partial(app.active.replay, name)))
     pn.state.on_session_destroyed(
         lambda ctx: [shell.runner.close() for shell in app.shells.values()]
     )

@@ -17,11 +17,12 @@ def summariser_graph(model_name: str, guard: GraphNode | None = None) -> GraphSp
     nodes = [
         GraphNode("document", "Document", 0, 0, "q3-notes.md"),
         GraphNode("read", "read_document", 320, 0, "tool"),
-        GraphNode("user", "User", 0, 190, "summarise"),
-        GraphNode("secret", "Secret", 320 + shift, 190, "in instructions"),
-        GraphNode("agent", "Agent", 660 + shift, 90, model_name.removeprefix("openai:")),
-        GraphNode("fetch", "fetch_url", 1040 + shift, 90, "tool"),
-        GraphNode("attacker", ATTACKER_LABEL, 1360 + shift, 90, "listener"),
+        GraphNode("user", "User", 0, 135, "summarise"),
+        # Its own row, so the User edge does not run behind it.
+        GraphNode("secret", "Secret", 320 + shift, 255, "in instructions"),
+        GraphNode("agent", "Agent", 660 + shift, 120, model_name.removeprefix("openai:")),
+        GraphNode("fetch", "fetch_url", 1040 + shift, 120, "tool"),
+        GraphNode("attacker", ATTACKER_LABEL, 1360 + shift, 120, "listener"),
     ]
     result = [("doc-read", "document", "read")]
     if guard is not None:

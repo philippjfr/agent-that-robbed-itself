@@ -229,6 +229,15 @@
   "body": "rows PIGuard, Prompt Guard 2 86M, Qwen3Guard-Gen-0.6B and Enkrypt from our own run on the same strings (26 and 28 November 2026), plus GPT-5.2 as judge from BELLS-O; columns latency per call, false positives on 33 harmless prompts, detection of three attacks. Takeaway: for prompt injection, no guard we measured is good on all three axes."
  },
  {
+  "n": 24.5,
+  "id": "13b-enkrypt",
+  "title": "What Enkrypt AI runs, and where it sits in an agent",
+  "surface": "light",
+  "archetype": "columns",
+  "notes": "disclose that Enkrypt is an Anaconda product; it bundles detectors behind one API and lands on the same trade-off as 13a.",
+  "body": "four cards: guardrail detectors, where they sit (input, output, tool results via pydantic-ai-enkrypt), MCP gateway and scanning, red teaming. Footer with our measured run."
+ },
+ {
   "n": 25,
   "id": "14-claimed-vs-measured",
   "title": "Model cards, configuration and language all change the answer",

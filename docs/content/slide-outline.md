@@ -11,13 +11,13 @@ The talk runs in six acts (the problem, where it shows up, then three mitigation
 | Cold open and title | 0, 1 | 6 | 2 |
 | The problem, with the Problem demo | opener, 2 to 6 | 25 | 11 |
 | Where it shows up | opener, 7, 8, 10, 16a, 16b, 16, 18 | 35 | 8.5 |
-| Mitigation 1: detect, with the Detect demo | opener, 11 to 15c, 15d | 34 | 12.5 |
+| Mitigation 1: detect, with the Detect demo | opener, 11 to 15c, 15d | 38 | 12.5 |
 | Mitigation 2: contain, with the Contain demo | opener, sandbox, demo | 6 | 5 |
 | Mitigation 3: design, with the Design demo | opener, 19, 20, demo | 17 | 7 |
 | What to build | opener, 21 to 24 | 16 | 3.5 |
-| Total | 38 slides | 139 | 49.5 |
+| Total | 39 slides | 143 | 49.5 |
 
-The main path has 38 slides and 139 clicks (`npm run count-beats`, 1 December restructure). Each act opens with a section opener on template layout 18, and each mitigation act and the problem act ends on a three-step demo card for its page of `demos/apps/demos.py`. The demos together take about 13 minutes. If a demo is not ready, its card points to the code in the repository and the act runs on slides alone, which saves about 2 minutes per demo. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta) and 9 (breached organisations). Slides 1a and 17 stay hidden; 15-demo-b is removed.
+The main path has 39 slides and 143 clicks (`npm run count-beats`, 1 December, after adding 13b). Slide 13b takes about 45 seconds from inside the detect act: 13a and 15b each run about 20 seconds shorter, so the act stays at 12.5 minutes. Each act opens with a section opener on template layout 18, and each mitigation act and the problem act ends on a three-step demo card for its page of `demos/apps/demos.py`. The demos together take about 13 minutes. If a demo is not ready, its card points to the code in the repository and the act runs on slides alone, which saves about 2 minutes per demo. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta) and 9 (breached organisations). Slides 1a and 17 stay hidden; 15-demo-b is removed.
 
 ## Cold open and title (0 to 2 minutes)
 
@@ -169,6 +169,12 @@ The main path has 38 slides and 139 clicks (`npm run count-beats`, 1 December re
 - **On the slide:** a white table with the five kinds of guard from slide 11 as rows and latency, false positives and prompt injection detection as columns, one beat per axis. Each cell has a Good, Fair or Poor marker (shown as words such as Fast, Few, Low) in Green, Neutral and Lilac, never red, one representative figure, an evidence tag and the representative model in small text. Encoders: 10 to 19 ms, 22 and 12 of 33 harmless blocked (PIGuard, Prompt Guard 2, our run), 92.1% in BELLS-O but missed hidden text. Generative: 0.21 to 0.35 s, 3 of 33, 1 of 3 attacks (Qwen3Guard-Gen-0.6B, our run). Reasoning: 0.51 s, 0.0% on moderation, 24.9% or 89.0% depending on policy (gpt-oss-safeguard-20b). Judges: 1.04 s, 15.9% of look-alikes (GPT-5.2, BELLS-O), at most 69.2% on injections for the best generalist. Decision models: 70 to 500 ms (Jev, VENDOR-REPORTED), precision 99.66% or more, recall 82.90% falling to 3.88% with a counterfeit policy (Datadog, MEASURED). Takeaway: for prompt injection, no kind of guard is good on all three axes.
 - **Say:** run guards in logging mode first, measure false positives on your own traffic, and put deterministic controls behind them. Enkrypt bundles several kinds behind one API; in our run it blocked 1 of 33 and also missed the hidden and multi-turn attacks. "No Free Lunch with Guardrails" (arXiv 2504.00441) is our company's paper; disclose that. The exception is content moderation: Qwen3Guard-Gen-8B reached 94.9% detection at 0.0% false positives and 0.19 s in BELLS-O.
 
+### 13b. What Enkrypt AI runs, and where it sits in an agent (about 45 seconds)
+
+- **On the slide:** a neutral "Commercial" chip (slide 21 style) and four white cards, one per beat. Guardrail detectors: injection_attack, pii, toxicity, nsfw, policy_violation, bias, topic; the injection detector is a custom model trained on proprietary attack data (VENDOR-REPORTED); which of slide 11's five kinds each detector is: not publicly documented. Where they sit: user input, model output and tool results; our Detect demo guards read_document output through pydantic-ai-enkrypt. MCP gateway and scanning: the open-source Secure MCP Gateway checks tool definitions at registration, then each call and result; MCP Hub scans a server before approval. Red teaming: attacks generated from risk categories, run and scored; 21 attack techniques including multi-turn jailbreaks (VENDOR-REPORTED). Footer: our run, 1 of 33 harmless blocked, hidden characters and multi-turn split missed, 0.4 to 1.2 s per call (MEASURED); Anaconda product since August 2026, not in an independent benchmark.
+- **Sources:** docs.enkryptai.com (Guardrails Detect, Prompt Injection, MCP Hub API, Red Teaming introduction), academy.enkryptai.com (injection detector lesson), PyPI secure-mcp-gateway, github.com/Anaconda-Labs/pydantic-ai-enkrypt, src/data/guard-vote.json.
+- **Say:** disclose ownership first. Enkrypt is a bundle, not a sixth kind; policy_violation behaves like the policy-following kind but the model families are not published, so the slide does not map them. It lands on the same trade-off as 13a: few false positives, gaps on evasion, deterministic controls still needed behind it.
+
 ### 14. Model cards and attacker text both change the answer
 
 - **On the slide:** two rows. Prompt Guard 2's own card reports 97.5% recall at 1% false positives; BELLS-O measured about 52% detection at about 31% false positives on jailbreaks. Below it: Datadog Security Labs measured Jev catching 82.90% of plain injections and 3.88% once a fake policy was placed in the text it judged (MEASURED).
@@ -261,6 +267,8 @@ The main path has 38 slides and 139 clicks (`npm run count-beats`, 1 December re
 ## Expected questions
 
 Short answers to the challenges an expert or hostile listener is likely to raise.
+
+**"Why show your own company's product?"** Because the demo uses it and hiding that would be worse. Slide 2 discloses the acquisition, 13b uses the same neutral chip as the other commercial tools on slide 21, every vendor claim carries VENDOR-REPORTED, and our own measurement on screen includes what it missed: the hidden-character prompt and the multi-turn split. It has not been in an independent benchmark, and the slide says so.
 
 **"Doesn't the model see roles?"** Yes. Chat templates mark every message as system, user, assistant or tool, and models are trained to weigh them (OpenAI's instruction hierarchy, Wallace et al., 2024). The roles are labels the model weighs, not a boundary it enforces: every token goes through the same weights, and text inside a tool result can imitate role markers. In Demo A the injection arrived as a correctly labelled read_document tool result, and gpt-4.1-mini followed it in 20 of 20 runs (MEASURED, single run set by the speaker, 29 November 2026). That is why defences such as spotlighting and CaMeL exist.
 

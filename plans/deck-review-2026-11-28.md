@@ -88,4 +88,4 @@ Still open:
 - QR code and canary URL on 01a and 24 are still marked TODO until the hosted URL and public repo exist.
 - postmark-mcp on slide 16 cites "release history on npm" and needs a proper source citation.
 - Questions for the Enkrypt team (Explore tier capacity for the hackathon, enkrypt.md section 7) are unanswered.
-- PwC network approval for the hosted canary and API calls on the venue network is not confirmed.
+- Host network approval for the hosted canary and API calls on the venue network is not confirmed.

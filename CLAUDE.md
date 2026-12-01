@@ -1,6 +1,6 @@
 # The Agent That Robbed Itself (talk deck)
 
-Browser-based slide deck for "The Agent That Robbed Itself: what it teaches us about securing the agents we build", a 45-minute talk at the PwC engineering hackathon on Wednesday 2 December 2026, 11:00. The speaker is Philipp Rudiger (Anaconda). The deck is built with Vite, TypeScript, GSAP and D3, and must run offline from a local build.
+Browser-based slide deck for "The Agent That Robbed Itself: what it teaches us about securing the agents we build", a 45-minute talk at an engineering hackathon on Wednesday 2 December 2026, 11:00. The speaker is Philipp Rudiger (Anaconda). The deck is built with Vite, TypeScript, GSAP and D3, and must run offline from a local build.
 
 ## Where things are
 

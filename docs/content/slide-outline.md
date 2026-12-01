@@ -29,7 +29,7 @@ The main path has 29 slides and 127 clicks (before the 28 November cut: 31 slide
 
 ### 1. The Agent That Robbed Itself: What it teaches us about securing the agents we build
 
-- **On the slide:** the title "The Agent That Robbed Itself", the subtitle "What it teaches us about securing the agents we build", your name and role, PwC engineering hackathon, 2 December 2026.
+- **On the slide:** the title "The Agent That Robbed Itself", the subtitle "What it teaches us about securing the agents we build", your name and role, Engineering Hackathon, 2 December 2026.
 - **Visual:** title layout from the Anaconda template.
 - **Say:** your name, then: "That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about." Then go to slide 1a.
 

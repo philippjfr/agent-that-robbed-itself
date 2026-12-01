@@ -28,7 +28,7 @@ const slide: SlideDef = {
     Object.assign(h1.style, { left: `${title.x}px`, top: `${title.y}px`, width: `${title.w}px`, height: `${title.h}px` });
     const sub = document.createElement('div');
     sub.className = 'cover-subtitle';
-    sub.innerHTML = '<p class="cover-name">Philipp Rudiger</p><p>Principal Software Engineer, Anaconda</p><p class="cover-event">PwC Engineering Hackathon · 2 December 2026</p>';
+    sub.innerHTML = '<p class="cover-name">Philipp Rudiger</p><p>Principal Software Engineer, Anaconda</p><p class="cover-event">Engineering Hackathon · 2 December 2026</p>';
     Object.assign(sub.style, { left: `${subtitle.x}px`, top: `${subtitle.y}px`, width: `${subtitle.w}px` });
     container.append(logoEl, h1, sub);
     return entranceScene(container, pieces, [h1, sub]);

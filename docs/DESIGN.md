@@ -20,7 +20,7 @@ This is the visual system for the talk deck and every animation in it. It applie
 | Footer | left 35, top 1029 | Inter Medium 16 px (6 pt); Neutral 800 on white, Neutral 400 on dark |
 | Slide number | right 35, top 1022 | Inter 16 px, Neutral 500 |
 
-The template footer reads "Confidential & Proprietary © 2026 Anaconda". Whether that clause belongs on slides shared with PwC after the talk is an open decision (see README).
+The template footer reads "Confidential & Proprietary © 2026 Anaconda". Whether that clause belongs on slides shared with the host after the talk is an open decision (see README).
 
 ## 2. Colour
 

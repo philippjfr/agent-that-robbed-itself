@@ -4,9 +4,9 @@ Nov 26, 2026 · @Philipp Rudiger
 
 ## About this brief
 
-This brief is background for a 40 to 50 minute talk on AI security at the PwC engineering hackathon on Wednesday 2 December 2026. It goes deeper than the talk can, then ends with a demo plan, a talk outline and hackathon challenge ideas.
+This brief is background for a 40 to 50 minute talk on AI security at an engineering hackathon on Wednesday 2 December 2026. It goes deeper than the talk can, then ends with a demo plan, a talk outline and hackathon challenge ideas.
 
-Assumptions: the audience is engineers from across PwC's engineering organisation who will build with LLMs during the hackathon, delivery is in English, and Enkrypt AI comes up as one option among several rather than as a pitch.
+Assumptions: the audience is engineers from across the host organisation who will build with LLMs during the hackathon, delivery is in English, and Enkrypt AI comes up as one option among several rather than as a pitch.
 
 Every statistic carries a tag. **Measured** means a controlled measurement or benchmark, such as a red-team exercise, a benchmark run or telemetry. **Survey** means respondents reported it, or a vendor published it about its own customers. **Vendor-reported** means a vendor's claim about its own product. **Reported** means an incident report or investigation, such as a vendor's research write-up, a news investigation, an OWASP example or a CVE record. Survey numbers describe what organisations believe and do; only measured numbers support claims about how often attacks succeed.
 

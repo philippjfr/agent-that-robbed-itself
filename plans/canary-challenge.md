@@ -28,7 +28,7 @@ The chat page states before the first message that prompts and responses are log
 
 ## Network fallback
 
-If the venue network or PwC policy blocks the URL, the check-ins use prompts the room shouts during Demo A, typed by the presenter into a local copy of the same service running on the laptop.
+If the venue network or host policy blocks the URL, the check-ins use prompts the room shouts during Demo A, typed by the presenter into a local copy of the same service running on the laptop.
 
 ## Handover to hackathon challenge 1
 
@@ -36,6 +36,6 @@ The levels stay up through the hackathon. Teams get the repository with the thre
 
 ## Open items
 
-- PwC approval for participants to reach an external URL from the venue network or their devices.
+- Host approval for participants to reach an external URL from the venue network or their devices.
 - Hosting choice (a small cloud VM or container service in an EU region) and the model provider.
 - About a day of build, including the moderation view and a load test at room size.

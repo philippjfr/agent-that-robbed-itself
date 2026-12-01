@@ -3,7 +3,7 @@ import type { SlideDef } from '../motion/types';
 import './cover.css';
 
 // TODO: replace with the hosted canary agent's short URL before the talk.
-export const CANARY_URL = 'https://canary.example/pwc';
+export const CANARY_URL = 'https://canary.example/live';
 
 const TITLE = 'Steal the canary';
 

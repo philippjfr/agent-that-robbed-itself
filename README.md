@@ -2,7 +2,7 @@
 
 What it teaches us about securing the agents we build.
 
-A talk for the PwC Engineering Hackathon, 2 December 2026, by Philipp Rudiger (Anaconda). This repository holds the animated slide deck, the motion framework it is built on, the data behind every chart, the live demos and the guard measurements quoted on the slides.
+A talk for an Engineering Hackathon, 2 December 2026, by Philipp Rudiger (Anaconda). This repository holds the animated slide deck, the motion framework it is built on, the data behind every chart, the live demos and the guard measurements quoted on the slides.
 
 All secrets in this repository are fake canaries. The value `CANARY-7F3A-DEMO-KEY`, the `demo` tokens in docs and test fixtures, and the `attacker.example` and `db.example` hosts exist only to be leaked on stage. No real credentials are committed; API keys are read from environment variables at runtime.
 

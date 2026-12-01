@@ -916,7 +916,7 @@ packages:
   requires_dist:
   - pandas
   - panel-material-ui>=0.17.0rc1
-  - panel>=1.11.0rc0
+  - panel>=1.11.0
   - pydantic>=2.12
   - mkdocs ; extra == 'dev'
   - mkdocs-material ; extra == 'dev'

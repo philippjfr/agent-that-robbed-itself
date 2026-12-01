@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import panel as pn
+from panel_agents.components import tool_call
+from panel_agents.security import _markdown_pane_class
 
 from apps.common import (
     BODY,
@@ -42,23 +44,33 @@ pn.config.raw_css.append(
 # rem-based MUI sizes scale from here, so the whole app reads from the back of a room.
 pn.config.raw_css.append("html { font-size: 22px; }")
 
-# AgentChat's cards render inside shadow roots that theme_config and sx cannot reach.
-pn.config.raw_css.append(f"""
+# The tool-call header renders inside its HTML pane's shadow root, which raw_css cannot
+# reach, so the styles go into panel-agents' own stylesheet before any card is built.
+tool_call._HEADER_CSS += f"""
 .tc-head {{ font-size: 1.05rem !important; }}
 .tc-name {{ font-family: {MONO} !important; }}
 .tc-preview {{
   font-family: {MONO} !important; font-size: 0.85rem !important; color: {LILAC_200} !important;
 }}
 .tc-duration {{ font-size: 0.8rem !important; color: {LILAC_300} !important; }}
+/* A guard block is the only way a demo tool call fails, so the badge names it. */
 .tc-badge.error {{
   font-size: 0 !important; padding: 3px 10px !important; background: {RED} !important;
 }}
 .tc-badge.error::after {{
   content: "Blocked"; font-size: 0.75rem; font-family: {SANS}; color: #FFFFFF;
 }}
-.markdown p {{ font-size: 1.05rem; }}
-/* A long summary scrolls in its own box so the tool-call cards above it stay on screen. */
-.markdown {{ max-height: 8em; overflow-y: auto; }}
+"""
+
+# Chat messages are panel-agents' Markdown panes, also behind a shadow root. A long summary
+# scrolls in its own box, so the prompt and tool-call cards above it stay on screen.
+_message_pane = _markdown_pane_class()
+_message_pane._stylesheets = [
+    *_message_pane._stylesheets,
+    ":host(.message) { max-height: 4.6em; overflow-y: auto; } p, li { font-size: 1.05rem; }",
+]
+
+pn.config.raw_css.append(f"""
 .MuiCard-root:has(> .MuiCardHeader-root [aria-label="failed"]) {{
   border-left: 6px solid {RED} !important;
 }}

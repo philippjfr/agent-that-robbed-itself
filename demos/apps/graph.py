@@ -62,6 +62,14 @@ GRAPH_CSS = f"""
 /* The name reads as a label, the caption under it as machine text. */
 .rf-node-label::first-line {{ font-family: {SANS}; font-size: 24px; font-weight: 600; }}
 .react-flow__edge-path {{ stroke-width: 3; }}
+.react-flow__node-panel.graph-box {{
+  border: 3px dashed {GREEN}; background: rgba(95,228,25,0.05); pointer-events: none;
+}}
+.react-flow__node-panel.graph-box .rf-node-content {{ padding: 6px 12px; }}
+.react-flow__node-panel.graph-box .rf-node-label {{
+  text-align: left; color: {GREEN}; font-size: 16px; letter-spacing: 0.15em;
+}}
+.react-flow__node-panel.graph-box .rf-node-label::first-line {{ font-size: 16px; }}
 """
 
 IDLE_NODE = {"borderColor": LILAC_700, "color": LILAC_200}
@@ -94,6 +102,18 @@ class GraphNode:
 
 
 @dataclass
+class GraphBox:
+    """A labelled frame drawn behind the nodes it encloses, shown only when switched on."""
+
+    id: str
+    label: str
+    x: float
+    y: float
+    width: float
+    height: float
+
+
+@dataclass
 class GraphSpec:
     """
     What a page draws and which events light what.
@@ -112,6 +132,7 @@ class GraphSpec:
     guards: dict[str, str] = field(default_factory=dict)
     tainted: list[str] = field(default_factory=list)
     sink: str = ""
+    boxes: list[GraphBox] = field(default_factory=list)
 
 
 class FlowGraph(pn.viewable.Viewer):
@@ -124,8 +145,27 @@ class FlowGraph(pn.viewable.Viewer):
         self._blocked: set[str] = set()
         self.node_states: dict[str, str] = {}
         self.edge_states: dict[str, str] = {}
+        self.box_states: dict[str, bool] = {}
+        boxes = [
+            {
+                "id": b.id,
+                "type": "panel",
+                "label": b.label,
+                "position": {"x": b.x, "y": b.y},
+                "data": {},
+                "className": "graph-box",
+                "style": {"width": b.width, "height": b.height},
+                "hidden": True,
+                "zIndex": -1,
+                "draggable": False,
+                "connectable": False,
+                "deletable": False,
+            }
+            for b in spec.boxes
+        ]
         self.flow = ReactFlow(
-            nodes=[
+            nodes=boxes
+            + [
                 {
                     "id": n.id,
                     "type": "panel",
@@ -205,14 +245,23 @@ class FlowGraph(pn.viewable.Viewer):
                 if self.node_states.get(nid, "idle") == "idle":
                     self.set_node(nid, "active")
 
-    def reset(self, captions: dict[str, str] | None = None):
+    def reset(
+        self,
+        captions: dict[str, str] | None = None,
+        cut: list[str] | tuple = (),
+        boxes: list[str] | tuple = (),
+    ):
+        """Back to idle, with ``cut`` edges drawn as severed and only ``boxes`` shown."""
         self._tools.clear()
         self._blocked.clear()
         captions = captions or {}
         for nid, node in self._nodes.items():
             self.set_node(nid, "idle", captions.get(nid, node.caption))
         for eid in self._edges:
-            self.set_edge(eid, "idle")
+            self.set_edge(eid, "cut" if eid in cut else "idle")
+        for box in self.spec.boxes:
+            self.box_states[box.id] = box.id in boxes
+            self.flow.patch_node_props(box.id, {"hidden": box.id not in boxes})
 
     # Events
 

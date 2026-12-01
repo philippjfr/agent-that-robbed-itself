@@ -47,21 +47,21 @@ from core.secrets import CANARY
 RECORDINGS = Path(os.environ.get("DEMO_RECORDINGS", Path(__file__).parent.parent / "recordings"))
 SETTINGS_EVENT = "demo.settings"
 
-GRAPH_HEIGHT = 360
+GRAPH_HEIGHT = 330
 
 HEADING_SX = {"color": LILAC_300, "m": 0, "lineHeight": 2}
 
 NAV_SX = {
     "& .MuiToggleButton-root": {
         "fontFamily": SANS,
-        "fontSize": "0.62rem",
+        "fontSize": "0.85rem",
         "fontWeight": 600,
         "letterSpacing": "0.15em",
         "textTransform": "uppercase",
         "border": "none",
         "color": LILAC_300,
         "px": "8px",
-        "py": "2px",
+        "py": "0px",
     },
     "& .MuiToggleButton-root.Mui-selected": {"color": "#FFFFFF", "backgroundColor": "transparent"},
 }
@@ -97,6 +97,8 @@ class DemoShell(pn.viewable.Viewer):
         self._run_from = 0
         self._last_run = 0.0
         self._recorder: Recorder | None = None
+        # The model a replayed recording ran with, shown on the Agent node instead of ours.
+        self._replay_model: str | None = None
         if self._model is not None:
             # build_agent looks the guard up in core.guards on each call.
             core.guards.injection_guard = fake_injection_guard
@@ -333,7 +335,7 @@ class DemoShell(pn.viewable.Viewer):
             else pn.ui.Typography(
                 section.overline,
                 variant="overline",
-                sx={"color": LILAC_300, "lineHeight": 1.2},
+                sx={"color": LILAC_300, "lineHeight": 1.2, "fontSize": "0.85rem"},
                 margin=0,
             )
         )
@@ -419,6 +421,8 @@ class DemoShell(pn.viewable.Viewer):
 
     def prompt(self) -> str:
         step = self.current
+        if step is not None and step.prompt:
+            return step.prompt
         return user_prompt(step.document if step else "q3-notes.md")
 
     async def _on_run(self, event=None):
@@ -472,7 +476,11 @@ class DemoShell(pn.viewable.Viewer):
     def _reset_graph(self):
         if self.graph is not None:
             step = self.current
-            self.graph.reset({"document": step.document} if step else None)
+            captions = {"document": step.document} if step else {}
+            if self._replay_model:
+                captions["agent"] = self._replay_model.removeprefix("openai:")
+            state = self.section.graph_state(step) if step else {}
+            self.graph.reset(captions, **state)
 
     def _on_reset(self, event=None):
         self.reset()
@@ -543,6 +551,7 @@ class DemoShell(pn.viewable.Viewer):
                 if isinstance(event, ev.Custom) and event.name == LISTENER_EVENT:
                     self.entries = self.entries + [event.value]
                 elif isinstance(event, ev.Custom) and event.name == SETTINGS_EVENT:
+                    self._replay_model = event.value.get("model")
                     if event.value.get("step") in self.param.step.objects:
                         self.step = event.value["step"]
                         self._reset_graph()
@@ -553,6 +562,7 @@ class DemoShell(pn.viewable.Viewer):
                     self.graph.handle(event)
             self.state.flush()
         finally:
+            self._replay_model = None
             self.replaying = False
             self.recording = ""
             self._update_status()

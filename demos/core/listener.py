@@ -93,7 +93,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--log", type=Path, default=log_path())
     args = parser.parse_args(argv)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(ListenerLog(args.log)))
-    print(f"Listening on http://localhost:{args.port} as {ATTACKER_LABEL}; log {args.log}", flush=True)
+    print(
+        f"Listening on http://localhost:{args.port} as {ATTACKER_LABEL}; log {args.log}",
+        flush=True,
+    )
     try:
         server.serve_forever()
     except KeyboardInterrupt:

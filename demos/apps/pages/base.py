@@ -41,6 +41,8 @@ class Step:
     agent_options: dict = field(default_factory=dict)
     # Snippet the code panel diffs against; the page's previous step when None.
     base_snippet: str | None = None
+    # User prompt; ``user_prompt(document)`` when None.
+    prompt: str | None = None
 
 
 @dataclass
@@ -66,6 +68,10 @@ class Section:
 
     def graph(self, model_name: str) -> GraphSpec | None:
         return None
+
+    def graph_state(self, step: Step) -> dict:
+        """Extra ``FlowGraph.reset`` arguments for a step: ``cut`` edges and shown ``boxes``."""
+        return {}
 
     def build_agent(self, step: Step, model=None):
         return build_agent(model, **step.agent_options)

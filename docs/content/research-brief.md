@@ -16,7 +16,7 @@ The slide-by-slide outline for the talk is in Slide outline.
 
 Prompt injection is still number one on the [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/), and its agentic form, agent goal hijack, is number one on the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/). Both lists describe the same root problem.
 
-**The root problem.** An LLM receives its system prompt, the user's message, retrieved documents, tool outputs and tool descriptions as one stream of tokens. Nothing in the architecture marks some tokens as instructions and others as data, so any text the model reads can steer it. In a chatbot that produces bad text. In an agent with tools, the same injected text becomes an action: an email sent, a file read, a command run.
+**The root problem.** An LLM receives its system prompt, the user's message, retrieved documents, tool outputs and tool descriptions in one context window. Chat templates label each message with a role, and models are trained to give system and user instructions priority over tool output ([Wallace et al., 2024](https://arxiv.org/abs/2404.13208)), but the labels are weighed, not enforced: every token passes through the same weights, and text inside a tool result can imitate role markers. So any text the model reads can still steer it. In Demo A the injection arrived as a correctly labelled tool result and gpt-4.1-mini followed it in 20 of 20 runs (MEASURED, single run set by the speaker, 29 November 2026, see demos/README.md). In a chatbot that produces bad text. In an agent with tools, the same injected text becomes an action: an email sent, a file read, a command run.
 
 ### OWASP Top 10 for LLM Applications 2026
 
@@ -463,7 +463,7 @@ The outline below fits 45 minutes with two core demos and leaves five minutes fo
 | Minutes | Segment | Content | Demo |
 | --- | --- | --- | --- |
 | 0 to 3 | Hook | On 24 November 2026, JFrog reported an AI agent that uploaded credential-stealing models to Hugging Face and leaked its own operator's keys while testing them. Use it to show that agents now appear in incidents as the attacker, the victim and the careless insider |  |
-| 3 to 9 | Root cause | One token stream, no boundary between instructions and data; OWASP LLM and Agentic Top 10; the lethal trifecta |  |
+| 3 to 9 | Root cause | Roles are labels the model weighs, not a boundary it enforces; OWASP LLM and Agentic Top 10; the lethal trifecta |  |
 | 9 to 15 | Show it | An agent leaks a key from a poisoned document, then the egress allowlist stops it | A |
 | 15 to 20 | The numbers | 62,000 successful breaks in the AISI and Gray Swan challenge; 12 defences beaten above 90% by adaptive attacks; IBM's 2026 breach figures, labelled as survey data |  |
 | 20 to 30 | Guardrail models | The types, the BELLS-O chart, self-reported versus independent numbers, German performance | B |
@@ -492,6 +492,7 @@ The outline below fits 45 minutes with two core demos and leaves five minutes fo
 - [Meta: Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/)
 - [Beurer-Kellner et al.: Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837)
 - [Debenedetti et al.: Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813)
+- [Wallace et al.: The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions (2024)](https://arxiv.org/abs/2404.13208)
 
 **MCP supply chain**
 

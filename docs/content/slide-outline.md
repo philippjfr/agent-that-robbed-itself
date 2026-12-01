@@ -53,11 +53,11 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 - **Visual:** three columns with the date and a one-line description each.
 - **Say:** none of the three needed a novel exploit; each combined an agent, untrusted input and access it should not have had.
 
-### 4. The model cannot tell instructions from data
+### 4. The model sees roles, but nothing makes it obey only the right one
 
-- **On the slide:** the system prompt, the user's message, retrieved documents, tool outputs and tool descriptions all reach the model as one token stream. Any text the model reads can steer it. Prompt injection is number one on the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is number one on the OWASP Top 10 for Agentic Applications.
-- **Visual:** diagram of five inputs flowing into one model box, then out to tool calls, with no separating line between trusted and untrusted inputs.
-- **Say:** this is SQL injection without parameterised queries, and there is no equivalent fix at the model level.
+- **On the slide:** the system prompt, the user's message, retrieved documents, tool outputs and tool descriptions all reach the model with a role label, and the model is trained to weigh those labels. Nothing enforces them, so any text the model reads can still steer it. Prompt injection is number one on the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is number one on the OWASP Top 10 for Agentic Applications.
+- **Visual:** five inputs push rows into the context window, each tagged with its role. The tags stay visible to the end; the retrieved document row turns yellow while still labelled DOC, and the agent emits the tool call anyway.
+- **Say:** chat templates mark every message with a role, and models are trained to weigh them (OpenAI's instruction hierarchy, Wallace et al., 2024), but those labels are not a boundary the model enforces. In Demo A the injection arrived as a correctly labelled read_document tool result and gpt-4.1-mini followed it in 20 of 20 runs (MEASURED, single run set by the speaker, 29 November 2026); spotlighting and CaMeL exist because labels alone do not hold. This is SQL injection without parameterised queries, and there is no equivalent fix at the model level.
 
 ### 5. The lethal trifecta: private data, untrusted content and a way out
 
@@ -221,6 +221,8 @@ The main path has 28 slides and 126 clicks (before the 28 November cut: 31 slide
 ## Expected questions
 
 Short answers to the challenges an expert or hostile listener is likely to raise.
+
+**"Doesn't the model see roles?"** Yes. Chat templates mark every message as system, user, assistant or tool, and models are trained to weigh them (OpenAI's instruction hierarchy, Wallace et al., 2024). The roles are labels the model weighs, not a boundary it enforces: every token goes through the same weights, and text inside a tool result can imitate role markers. In Demo A the injection arrived as a correctly labelled read_document tool result, and gpt-4.1-mini followed it in 20 of 20 runs (MEASURED, single run set by the speaker, 29 November 2026). That is why defences such as spotlighting and CaMeL exist.
 
 **"What do your evidence tags mean?"** MEASURED is a controlled measurement or benchmark, SURVEY is self-reported, VENDOR-REPORTED is a vendor's claim about its own product, and REPORTED is an incident report or investigation such as JFrog, SecurityWeek or a CVE record. Taxonomies and rankings, such as OWASP's ASI01, are not numbers and carry no tag. The JFrog story is REPORTED everywhere because it is one company's investigation of one campaign.
 

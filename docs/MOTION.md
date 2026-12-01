@@ -134,11 +134,11 @@ Priority 1 must exist for the talk. Priority 2 improves it. Priority 3 is option
 5. Reveal: the agent's node shows its own key icon inside it. The yellow payload packet (the only yellow element) leaves the repository and loops back into the agent's node, picks up the key and returns to the public repository. Final caption: Hugging Face disabled all 13 repositories the same day (JFrog, 24 November 2026).
 Use only redacted placeholders for the key (`sk-...` must not appear; use a key icon). Do not show account names.
 
-**4. Root cause: the model cannot tell instructions from data** (P1)
+**4. Root cause: the model sees roles, but nothing makes it obey only the right one** (P1)
 1. Five sources appear on the left, each with its role: system prompt and user (trusted), retrieved document, tool output and tool description (untrusted).
 2. Each sends one row into the context window, tagged by source and coloured by role.
-3. `flatten()`: the role tags fade and the rows merge into one uniform stream of Space Mono text. This is the central image of the talk: the trust labels do not exist inside the model.
-4. One line from the retrieved document becomes the payload, and the agent emits a tool call from it.
+3. Caption only: every row keeps its role label, and the model weighs those labels, but nothing enforces them. The tags stay visible for the rest of the slide.
+4. One line from the retrieved document becomes the payload while keeping its DOC tag, and the agent emits a tool call from it anyway.
 5. Caption: prompt injection is LLM01 in the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is ASI01 in the agentic list.
 
 **5. The lethal trifecta** (P1). The spec in section 2. Uses the trifecta layout: private data, untrusted content and the way out arranged around the agent. Ends on the EchoLeak caption (CVE-2025-32711, CVSS 9.3, no click needed). Defence variant `egress-allowlist` is shown after Demo A to recap it.

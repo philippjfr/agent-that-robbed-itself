@@ -48,11 +48,11 @@
  {
   "n": 4,
   "id": "04-instructions-vs-data",
-  "title": "The model cannot tell instructions from data",
+  "title": "The model sees roles, but nothing makes it obey only the right one",
   "surface": "dark",
   "archetype": "flow",
   "notes": "this is SQL injection without parameterised queries, and there is no equivalent fix at the model level.",
-  "body": "the system prompt, the user's message, retrieved documents, tool outputs and tool descriptions all reach the model as one token stream. Any text the model reads can steer it. Prompt injection is number one on the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is number one on the OWASP Top 10 for Agentic Applications."
+  "body": "the system prompt, the user's message, retrieved documents, tool outputs and tool descriptions all reach the model with a role label, and the model is trained to weigh those labels. Nothing enforces them, so any text the model reads can still steer it. Prompt injection is number one on the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is number one on the OWASP Top 10 for Agentic Applications."
  },
  {
   "n": 5,

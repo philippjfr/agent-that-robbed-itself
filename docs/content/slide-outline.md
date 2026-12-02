@@ -187,7 +187,7 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **Sources:** docs.enkryptai.com (Guardrails Detect, Prompt Injection, MCP Hub API, Red Teaming introduction), academy.enkryptai.com (injection detector lesson), PyPI secure-mcp-gateway, github.com/Anaconda-Labs/pydantic-ai-enkrypt, src/data/guard-vote.json.
 - **Say:** disclose ownership first. Enkrypt is a bundle, not a sixth kind; policy_violation behaves like the policy-following kind but the model families are not published, so the slide does not map them. It lands on the same trade-off as 13a: few false positives, gaps on evasion, deterministic controls still needed behind it.
 
-### 14. Model cards and attacker text both change the answer
+### 14. A guard's published score is not what you will get
 
 - **On the slide:** two rows. Prompt Guard 2's own card reports 97.5% recall at 1% false positives; BELLS-O measured about 52% detection at about 31% false positives on jailbreaks. Below it: Datadog Security Labs measured Jev catching 82.90% of plain injections and 3.88% once a fake policy was placed in the text it judged (MEASURED).
 - **Visual:** a "claimed versus measured" pair for Prompt Guard 2, with the Jev row underneath as the case where the attacker changes the answer. The Qwen3Guard (84% or 47% depending on how "controversial" counts) and Llama Guard 4 (69% English, 43% other languages) pairs moved to the notes in the 28 November cut.

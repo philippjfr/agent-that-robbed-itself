@@ -1,7 +1,7 @@
 import type { SlideDef } from '../motion/types';
 import { claimVsMeasured } from '../motion/scenes/claimVsMeasured';
 
-const TITLE = 'Model cards and attacker text both change the answer';
+const TITLE = "A guard's published score is not what you will get";
 
 const scene = claimVsMeasured({
   pairs: [

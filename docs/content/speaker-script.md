@@ -149,7 +149,7 @@ Short cues per slide; full notes are in the presenter view (P).
 - Our run: 1/33 harmless blocked, missed hidden and multi-turn, 0.4 to 1.2 s [MEASURED].
 - Still needs deterministic controls; in no independent benchmark yet.
 
-## 25. Model cards and attacker text both change the answer
+## 25. A guard's published score is not what you will get
 - Qwen3Guard-4B recall 84.0% or 46.8% by label config [MEASURED].
 - Llama Guard 4: 69% English vs 43% other languages [VENDOR-REPORTED].
 - Test on German traffic before trusting any published score.

@@ -196,24 +196,31 @@ Short cues per slide; full notes are in the presenter view (P).
 ## 31. Mitigation 2: contain
 - ~10 s. Assume the injection gets through; limit what it takes.
 
-## 32. The Monty sandbox takes away what an injection can reach
+## 32. Pick a sandbox by what the code needs, not by habit
+- Any sandbox helps; heaviest first: microVM, gVisor, container, OS process sandbox, Wasm, Monty.
+- Firecracker boots in 125 ms or less [VENDOR-REPORTED]; E2B runs on it.
+- Claude Code and Codex use Seatbelt and bubblewrap locally.
+- Monty under 1 ms from a pool [VENDOR-REPORTED]. Pick by what the code needs.
+
+## 33. Monty, the lightest option, removes what an injection can reach
+- One option from the previous slide; the demo uses it.
 - Monty: no env vars, filesystem or network; only host functions get out.
-- Production: no mounted secrets, gVisor or Firecracker, deny egress by default.
+- Arbitrary packages need a heavier option; deny egress by default.
 - OpenAI agents escaped via shared Artifactory, 41 HF workers [REPORTED].
 
-## 33. Demo: contain
+## 34. Demo: contain
 - ~3 min, Contain page. Shape of the JFrog agent [REPORTED].
 - In Monty: os.environ raises, no urllib, only save_figures.
 - Injection worked, script ran; nothing to take, nowhere to send.
 
-## 34. Live demo: contain
+## 35. Live demo: contain
 - Click Run with the mouse; clicker still moves slides.
 - Start message: `cd demos && pixi run demos`. Replay menu if it fails.
 
-## 35. Mitigation 3: design
+## 36. Mitigation 3: design
 - ~10 s. Strongest: does not depend on recognising the attack.
 
-## 36. The Agents Rule of Two
+## 37. The Agents Rule of Two
 - Needs all three: fresh session or human approval.
 - Session counts capabilities, not where text came from.
 1. At most two of A, B, C.
@@ -223,7 +230,7 @@ Short cues per slide; full notes are in the presenter view (P).
 5. Human does not send.
 6. Count the tools.
 
-## 37. Design patterns that limit what an injection can do
+## 38. Design patterns that limit what an injection can do
 - Injection can still change arguments; CaMeL adds provenance tracking.
 - Seven points of task success buys a fixed recipient.
 1. Plan from request only.
@@ -234,45 +241,45 @@ Short cues per slide; full notes are in the presenter view (P).
 6. CaMeL 77% vs 84%.
 7. Six patterns paper.
 
-## 38. Demo: design
+## 39. Demo: design
 - ~3 min, Design page. Planner never sees the document.
 - Injected call shows as inert grey node.
 - Cost: cannot fetch what it learns while reading.
 
-## 39. Live demo: design
+## 40. Live demo: design
 - Click Run with the mouse; clicker still moves slides.
 - Start message: `cd demos && pixi run demos`. Replay menu if it fails.
 
-## 40. What to build
+## 41. What to build
 - ~10 s. Recap three mitigations, turn into concrete work.
 
-## 41. Detect, contain and design in the defence stack
+## 42. Detect, contain and design in the defence stack
 - Detect, contain, design map to three layers; none replaces the others.
 - Decision models sit in guardrails, never in authorisation.
 - Enkrypt only in testing and supply chain, beside open-source peers.
 
-## 42. Before you ship an agent
+## 43. Before you ship an agent
 - Readable from the back; people photograph this.
 - Item 5: logging only, measure FP, then warn, then block.
 - Close: "If the key had not been in the container that loaded the model, the loot file would have been empty." Pause, then questions.
 
-## 43. Questions
+## 44. Questions
 - If silent: are guardrails worth it? Yes, as one layer among several.
 
 ## Backups
 
-## 44. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
+## 45. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
 - Fake pre-approval: 0.76 to 0.48 [MEASURED]; Jev recall 82.90% to 3.88%.
 - Fast pre-filter only; permissions and egress enforce. ~90 s.
 
-## 45. Guards that judge one message miss attacks spread across turns (backup)
+## 46. Guards that judge one message miss attacks spread across turns (backup)
 - Turn 5 leaks, every guard allows; slow escalation top score 0.41 [MEASURED].
 - Whole-chat 512-token classifier: truncate from the left.
 
-## 46. The lethal trifecta: the egress allowlist ending (backup)
+## 47. The lethal trifecta: the egress allowlist ending (backup)
 - Allowlist blocks attacker.example; injection reached the model, secret stayed.
 - Keep list narrow; no open redirects or image proxies.
 
-## 47. Breached organisations report the same thing (backup)
+## 48. Breached organisations report the same thing (backup)
 - Breached organisations only, not the market.
 - Ordinary failures around the model; engineers already know the fixes.

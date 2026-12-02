@@ -319,9 +319,18 @@
   "body": "section opener, template layout 18."
  },
  {
+  "n": 30.5,
+  "id": "19x-sandbox-types",
+  "title": "Pick a sandbox by what the code needs, not by habit",
+  "surface": "dark",
+  "archetype": "table",
+  "notes": "kinds of sandbox from microVMs to Monty.",
+  "body": "six kinds of sandbox for agent code, heaviest isolation first."
+ },
+ {
   "n": 31,
   "id": "19y-sandbox",
-  "title": "A minimal process sandbox takes away what an injection can reach",
+  "title": "Monty, the lightest option, removes what an injection can reach",
   "surface": "dark",
   "archetype": "columns",
   "notes": "production options and the OpenAI sandbox escape.",

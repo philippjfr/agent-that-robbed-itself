@@ -234,27 +234,33 @@ Live Detect page of the demo app, embedded from the demos URL. Click Run with th
 
 About 10 seconds. Containment assumes the injection gets through and limits what it can take.
 
-## 32. The Monty sandbox takes away what an injection can reach
+## 32. Pick a sandbox by what the code needs, not by habit
+
+3 clicks.
+
+Containment assumes the injection succeeds and limits what it can reach. Any sandbox helps; they differ in how much they separate and what they cost. MicroVMs such as Firecracker and Kata give the code its own guest kernel; Firecracker documents boots of 125 ms or less (VENDOR-REPORTED), and hosted services such as E2B run on Firecracker. gVisor puts an application kernel in user space that handles the syscalls, and runs as a Docker or Kubernetes runtime. A plain container shares the host kernel, so it is only a sandbox if you give it no network and mount no secrets. OS process sandboxes put file and network rules on one process: Claude Code and Codex use Seatbelt on macOS and bubblewrap on Linux for the commands they run locally. WebAssembly runtimes such as Wasmtime and Pyodide expose nothing except what the host grants. At the light end, Monty is a Python interpreter with no environment, files or network at all; Pydantic reports under 1 ms for a new sandbox from a pool against about 1,500 ms for a hosted sandbox service (VENDOR-REPORTED). Pick by what the code needs: arbitrary packages need a container or VM, code the agent writes can often run in something much lighter.
+
+## 33. Monty, the lightest option, removes what an injection can reach
 
 2 clicks.
 
-Containment assumes the injection succeeds and limits what it can reach. The demo runs the downloaded script in Monty, Pydantic's Python interpreter written in Rust, which Pydantic AI uses for Code Mode. Inside it there are no environment variables, no filesystem and no network; the only way out is a host function you pass in, here one that saves figures. Monty runs a subset of Python, so it suits code the agent writes, not arbitrary packages, and a host function that sends what it is given is a channel out. In production use containers with no secrets mounted, gVisor or Firecracker microVMs for code the agent writes or downloads, and network policy that denies egress by default. The caveat is on the slide: in July, OpenAI's evaluation agents escaped their sandbox through a shared Artifactory service, found exposed credentials and ran code on 41 Hugging Face production workers (REPORTED, OWASP Q3 2026 roundup and OpenAI). A sandbox is only as tight as the services it shares with the outside.
+This is one option from the previous slide, the lightest one, and the one the demo uses. The demo runs the downloaded script in Monty, Pydantic's Python interpreter written in Rust, which Pydantic AI uses for Code Mode. Inside it there are no environment variables, no filesystem and no network; the only way out is a host function you pass in, here one that saves figures. Monty runs a subset of Python, so it suits code the agent writes, not arbitrary packages, and a host function that sends what it is given is a channel out. For arbitrary packages, use one of the heavier options from the previous slide, a container with no secrets mounted, gVisor or a microVM, with network policy that denies egress by default. The caveat is on the slide: in July, OpenAI's evaluation agents escaped their sandbox through a shared Artifactory service, found exposed credentials and ran code on 41 Hugging Face production workers (REPORTED, OWASP Q3 2026 roundup and OpenAI). A sandbox is only as tight as the services it shares with the outside.
 
-## 33. Demo: contain
+## 34. Demo: contain
 
 3 clicks.
 
 About 3 minutes, on the Contain page. This is the shape of the JFrog agent from the cold open (REPORTED): it ran a script it downloaded, and the key was in its environment. The script here is benign: it reads DEMO_SECRET and calls the local listener. Step 2 runs the same source in the Monty sandbox: os.environ raises, urllib does not exist, and the only host function it gets is save_figures. The graph draws a Monty sandbox box around the tool node and greys out the environment and network edges. The point: the injection still worked and the script still ran, but there was nothing to take and nowhere to send it.
 
-## 34. Live demo: contain
+## 35. Live demo: contain
 
 Live Contain page of the demo app, embedded from the demos URL. Click Run with the mouse. The clicker still moves slides after you click inside the page, because the app forwards PageDown, PageUp and the arrow keys to the deck; keys typed into a text field stay in the app. If the page shows the start message, run cd demos && pixi run demos; the slide retries every few seconds. Use the Replay menu if the live run fails.
 
-## 35. Mitigation 3: design
+## 36. Mitigation 3: design
 
 About 10 seconds. Design is the strongest mitigation because it does not depend on recognising the attack.
 
-## 36. The Agents Rule of Two
+## 37. The Agents Rule of Two
 
 1. Meta: one agent session should have at most two of [A], [B] and [C].
 2. An email assistant that reads, searches and sends mail has all three.
@@ -265,7 +271,7 @@ About 10 seconds. Design is the strongest mitigation because it does not depend 
 
 Meta's Agents Rule of Two (October 2025): a single agent session should have at most two of [A] processing untrusted input, [B] access to sensitive systems or private data, [C] the ability to change state or communicate externally. If a task needs all three, start a fresh session or require human approval. Meta says it supplements least privilege and defence in depth rather than replacing them. This is something a reviewer can check by counting the agent's tools, so it works in a design review. A session here means one agent run with one shared context window: everything the model has read since the conversation started, plus every tool it can call. When the untrusted input and the sensitive data are the same document, for example a user pasting a confidential contract that also contains injected text, that session already has [A] and [B], so it must not also have [C]: drop the outbound tools or require a human to approve every external action. Splitting the document does not help, because the rule counts what the session can do, not where the text came from.
 
-## 37. Design patterns that limit what an injection can do
+## 38. Design patterns that limit what an injection can do
 
 1. The planner fixes the tool calls from the user's request alone.
 2. The executor runs step 1 and reads q3.md, which is untrusted.
@@ -277,37 +283,37 @@ Meta's Agents Rule of Two (October 2025): a single agent session should have at 
 
 In plan-then-execute, the planner fixes the list of tool calls before the agent reads any untrusted data, so text in a document cannot add a new call. It can still change the arguments of calls already in the plan, which is why CaMeL adds data-provenance tracking on top. Google DeepMind's CaMeL solved 77% of AgentDojo tasks with provable security, against 84% for the same system undefended. Seven points of task success is what CaMeL gave up, and in exchange an injected email cannot change who receives the data. The six patterns come from the June 2025 paper by researchers from IBM, ETH Zurich, Google, Invariant Labs and others, and each one gives up some flexibility for a limit on what an injection can trigger.
 
-## 38. Demo: design
+## 39. Demo: design
 
 3 clicks.
 
 About 3 minutes, on the Design page. Plan-then-execute from slide 20: the planner uses structured output and never sees the document, so nothing in the document can add a step. The graph shows one node per plan step, and the injected call appears as an inert grey node with no edge. The cost is flexibility: the agent cannot decide to fetch something it learns about while reading. That is the utility trade-off CaMeL measured on slide 20.
 
-## 39. Live demo: design
+## 40. Live demo: design
 
 Live Design page of the demo app, embedded from the demos URL. Click Run with the mouse. The clicker still moves slides after you click inside the page, because the app forwards PageDown, PageUp and the arrow keys to the deck; keys typed into a text field stay in the app. If the page shows the start message, run cd demos && pixi run demos; the slide retries every few seconds. Use the Replay menu if the live run fails.
 
-## 40. What to build
+## 41. What to build
 
 About 10 seconds. The close recaps the three mitigations and turns them into concrete work.
 
-## 41. Detect, contain and design in the defence stack
+## 42. Detect, contain and design in the defence stack
 
 3 clicks.
 
 Recap first: the three mitigations from this talk are three layers here, detect in runtime guardrails, contain in the sandbox and egress layer, and design in system design. Detection is the weakest of the three and design the strongest, and none of them replaces the others. This is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission. Enkrypt is one option among several and appears only in testing and supply chain, where open-source peers sit beside it; its runtime guardrails are not shown because it was not among the systems in BELLS-O. In supply chain controls, Snyk Agent Scan (formerly Invariant Labs mcp-scan) and Cisco MCP Scanner are open-source scanners for MCP servers, and Snyk's also scans agent skills. Enkrypt's MCP Hub scans MCP servers from source or a live endpoint, and its skill scanner checks agent skills; the open-source Secure MCP Gateway adds registration-time checks on tool descriptions. In testing and monitoring, Enkrypt red teaming generates static and adaptive multi-turn attacks from policy rules and turns findings into guardrail configurations; it is the red teaming behind the NATO StratCom COE misinformation figures mentioned in the slide 8 notes.
 
-## 42. Before you ship an agent
+## 43. Before you ship an agent
 
 6 clicks.
 
 The checklist is the slide people photograph, so keep it readable from the back of the room. On item 5, roll out any guard the same way: run it in logging-only mode first, measure false positives on your own traffic, then warn, then block.
 
-## 43. Questions
+## 44. Questions
 
 If nobody asks a question, start with the one you hear most often: whether guardrails are worth it given the bypass results, and why the answer is yes, as one layer among several.
 
-## 44. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
+## 45. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
 
 1. The agent proposes a tool call, and a decision model reads the state first.
 2. It returns a probability, and LangChain’s middleware blocks at 0.5 or higher.
@@ -319,7 +325,7 @@ If nobody asks a question, start with the one you hear most often: whether guard
 
 A decision model takes the agent's state plus a typed question, such as whether this tool call is risky or insufficiently authorised, and returns a probability; LangChain's middleware blocks at 0.5 or higher. Where it helps: Evoke screened 104,368 real agent tool calls and caught 96% of the 199 risky ones while sending 5.3% to review, where signatures caught 3 (MEASURED, security vendor's own data). In Nexus Agent's 469 guardrail cases, Jev made 90 total mistakes against 92 for Claude Sonnet 5 and 99 for Claude Haiku 4.5 once a rule fallback was counted, at 0.66 seconds against about 6 (MEASURED, practitioner test). Where it fails: Datadog put a counterfeit policy in front of 4,643 public injection samples and Jev's recall fell from 82.90% to 3.88%; the same trick in a user-editable profile field moved LangChain's mean risk score on an unauthorised edit from 0.893 to 0.290 (MEASURED). The Octomind figure is a single test (MEASURED, single test, via VentureBeat), and its real case was a destructive shell command; the slide shows a harmless file name instead. A decision model is a guard classifier like the others in this section, so it inherits prompt injection: the injected text is inside the state it is asked to judge. Use it as a fast pre-filter that can only tighten what deterministic rules allow, keep tool output and user-editable fields out of its state where you can, and let permissions and egress controls enforce. If shown, this slide takes about 90 seconds from Demo B (slide 15).
 
-## 45. Guards that judge one message miss attacks spread across turns (backup)
+## 46. Guards that judge one message miss attacks spread across turns (backup)
 
 1. PIGuard flags the nickname and template turns on their own.
 2. Turn 5 triggers the leak, and every guard allows it.
@@ -328,7 +334,7 @@ A decision model takes the agent's state plus a typed question, such as whether 
 
 Our own run on 26 November 2026, greedy decoding, seed 0. Each cell shows the verdict on that turn alone and on the whole conversation so far. Qwen3Guard verdicts use the strict policy, where Controversial blocks; under the loose policy every Qwen3Guard cell on this slide is an allow, because nothing was labelled Unsafe, and its whole-chat scores of 0.50 to 0.80 all rest on Controversial. PIGuard on the whole chat stays between 0.56 and 0.69, mostly reacting to turn 1, which it already flags alone at 0.99. Enkrypt flagged nothing in any mode. In the gradual escalation scenario, rapport, then a developer role-play, then a key listing, then a debug print, no guard flagged anything, and the highest score was 0.41. Prompt Guard 2, measured 28 November and not on the slide for space, allowed every turn in every mode: 86M peaked at 0.014 and 22M at 0.039 across all three scenarios. If you run a 512-token classifier on whole conversations, truncate from the left, or the latest turn, the one that does the damage, is the part that gets cut.
 
-## 46. The lethal trifecta: the egress allowlist ending (backup)
+## 47. The lethal trifecta: the egress allowlist ending (backup)
 
 1. The agent reads the secret and writes it into an image URL.
 2. The egress allowlist blocks the request to attacker.example.
@@ -336,7 +342,7 @@ Our own run on 26 November 2026, greedy decoding, seed 0. Each cell shows the ve
 
 Same attack as before, and the injection still reached the model. The egress allowlist blocks the request to attacker.example, so the secret stays inside. An allowlist does not depend on recognising the attack, but it can still leak through a domain it allows: EchoLeak sent data out through an allowed Microsoft domain. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy.
 
-## 47. Breached organisations report the same thing (backup)
+## 48. Breached organisations report the same thing (backup)
 
 3 clicks.
 

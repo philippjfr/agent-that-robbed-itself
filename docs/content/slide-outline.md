@@ -12,12 +12,12 @@ The talk runs in six acts (the problem, where it shows up, then three mitigation
 | The problem, with the Problem demo | opener, 2 to 6 | 25 | 11 |
 | Where it shows up | opener, 7, 8, 10, 16a, 16b, 16, 18 | 35 | 8.5 |
 | Mitigation 1: detect, with the Detect demo | opener, 11 to 15c, 15d | 38 | 12.5 |
-| Mitigation 2: contain, with the Contain demo | opener, sandbox, demo | 6 | 5 |
-| Mitigation 3: design, with the Design demo | opener, 19, 20, demo | 17 | 7 |
+| Mitigation 2: contain, with the Contain demo | opener, sandbox kinds, sandbox, demo | 9 | 5.75 |
+| Mitigation 3: design, with the Design demo | opener, 19, 20, demo | 17 | 6.25 |
 | What to build | opener, 21 to 24 | 16 | 3.5 |
-| Total | 39 slides | 143 | 49.5 |
+| Total | 40 slides | 146 | 49.5 |
 
-The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, after adding 13b). Slide 13b takes about 45 seconds from inside the detect act: 13a and 15b each run about 20 seconds shorter, so the act stays at 12.5 minutes. Each act opens with a section opener on template layout 18, and each mitigation act and the problem act ends on a three-step demo card for its page of `demos/apps/demos.py`. The demos together take about 13 minutes. If a demo is not ready, its card points to the code in the repository and the act runs on slides alone, which saves about 2 minutes per demo. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta) and 9 (breached organisations). Slides 1a and 17 stay hidden; 15-demo-b is removed.
+The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, after adding 13b). Slide 13b takes about 45 seconds from inside the detect act: 13a and 15b each run about 20 seconds shorter, so the act stays at 12.5 minutes. Slide 19x (kinds of sandbox, 2 December) adds about 45 seconds and 3 clicks to the contain act; 19 and 20 each run about 20 seconds shorter, so the total holds. Each act opens with a section opener on template layout 18, and each mitigation act and the problem act ends on a three-step demo card for its page of `demos/apps/demos.py`. The demos together take about 13 minutes. If a demo is not ready, its card points to the code in the repository and the act runs on slides alone, which saves about 2 minutes per demo. Backup slides, in clicker order after slide 24: B1 (decision models), B2 (multi-turn), 6a (the egress allowlist ending of the trifecta) and 9 (breached organisations). Slides 1a and 17 stay hidden; 15-demo-b is removed.
 
 ## Cold open and title (0 to 2 minutes)
 
@@ -208,17 +208,22 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 
 - **On the slide:** full-bleed iframe of the Detect page, `http://localhost:5006/demos?section=detect` (override with `?demos=` on the deck URL). The presenter view and print show a static placeholder.
 - **Say:** click Run with the mouse; the clicker keeps moving slides even after clicking inside the page.
-## Mitigation 2: contain (34 to 39 minutes)
+## Mitigation 2: contain (34 to 39.75 minutes)
 
 ### Section opener: Mitigation 2: contain
 
 - **On the slide:** template layout 18 with the logomark, the title "Mitigation 2: contain" and the subtitle "Limit what the agent can reach when an injection succeeds."
 - **Say:** about 10 seconds; name the act and move on.
 
-### 19y. The Monty sandbox takes away what an injection can reach
+### 19x. Pick a sandbox by what the code needs, not by habit
+
+- **On the slide:** a table on dark, heaviest isolation first, two rows per beat, columns kind, examples, what separates it from the host, cost. MicroVMs (Firecracker, Kata; E2B runs on Firecracker): own guest kernel; boots in 125 ms or less (VENDOR-REPORTED, Firecracker specification). User-space kernels (gVisor): an application kernel handles syscalls; runs as a Docker or Kubernetes runtime. Containers (Docker, Podman) with no network and no secrets mounted: shares the host kernel; the common default. OS process sandboxes (Seatbelt on macOS; bubblewrap, Landlock, seccomp on Linux): file and network rules on one process; Claude Code and Codex use these locally. WebAssembly runtimes (Wasmtime, Pyodide): nothing except what the host grants. Interpreters with no host (Monty): no environment, files or network; under 1 ms from a pool (VENDOR-REPORTED, Monty README). Takeaway: "Any of these keeps the agent's keys and network away from the code it runs. Monty is the lightest." No red or yellow.
+- **Say:** about 45 seconds. Containment assumes the injection succeeds. Any sandbox helps; pick by what the code needs. Arbitrary packages need a container or VM; code the agent writes can often run in something much lighter. Monty reports about 1,500 ms for a hosted sandbox service against under 1 ms from its pool (VENDOR-REPORTED).
+
+### 19y. Monty, the lightest option, removes what an injection can reach
 
 - **On the slide:** two cards. What the Monty sandbox removes: environment variables, filesystem and network; the host is reached only through functions passed in. What it does not stop: misuse of what you pass in, code outside Monty's Python subset, shared services. Footer: in July 2026, OpenAI's evaluation agents escaped their sandbox through a shared Artifactory service (REPORTED).
-- **Say:** the demo runs the script in Monty, Pydantic's Rust Python interpreter (used by Pydantic AI Code Mode). It suits code the agent writes, not arbitrary packages. In production use containers with no secrets mounted, gVisor or Firecracker for code the agent writes or downloads, and network policy that denies egress by default. A sandbox is only as tight as the services it shares.
+- **Say:** one option from the previous slide, the lightest, and the one the demo uses. The demo runs the script in Monty, Pydantic's Rust Python interpreter (used by Pydantic AI Code Mode). It suits code the agent writes, not arbitrary packages. For arbitrary packages use a heavier option from the previous slide, with network policy that denies egress by default. A sandbox is only as tight as the services it shares.
 
 ### 19z. Demo: contain (3 minutes)
 
@@ -230,7 +235,7 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 
 - **On the slide:** full-bleed iframe of the Contain page, `http://localhost:5006/demos?section=contain` (override with `?demos=` on the deck URL). The presenter view and print show a static placeholder.
 - **Say:** click Run with the mouse; the clicker keeps moving slides even after clicking inside the page.
-## Mitigation 3: design (39 to 46 minutes)
+## Mitigation 3: design (39.75 to 46 minutes)
 
 ### Section opener: Mitigation 3: design
 

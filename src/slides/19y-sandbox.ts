@@ -1,7 +1,7 @@
 import type { SlideDef } from '../motion/types';
 import { cards } from '../motion/scenes/cards';
 
-const TITLE = 'The Monty sandbox takes away what an injection can reach';
+const TITLE = 'Monty, the lightest option, removes what an injection can reach';
 
 const scene = cards({
   surface: 'dark',
@@ -11,7 +11,7 @@ const scene = cards({
   cards: [
     {
       icon: 'box',
-      eyebrow: 'Monty sandbox',
+      eyebrow: 'One option: Monty',
       heading: 'What it removes',
       lines: [
         { label: 'No environment variables', text: 'os.environ raises, so there are no keys to read.' },
@@ -42,7 +42,7 @@ const slide: SlideDef = {
   surface: 'dark',
   archetype: 'columns',
   notes:
-    'Containment assumes the injection succeeds and limits what it can reach. The demo runs the downloaded script in Monty, Pydantic\'s Python interpreter written in Rust, which Pydantic AI uses for Code Mode. Inside it there are no environment variables, no filesystem and no network; the only way out is a host function you pass in, here one that saves figures. Monty runs a subset of Python, so it suits code the agent writes, not arbitrary packages, and a host function that sends what it is given is a channel out. In production use containers with no secrets mounted, gVisor or Firecracker microVMs for code the agent writes or downloads, and network policy that denies egress by default. The caveat is on the slide: in July, OpenAI\'s evaluation agents escaped their sandbox through a shared Artifactory service, found exposed credentials and ran code on 41 Hugging Face production workers (REPORTED, OWASP Q3 2026 roundup and OpenAI). A sandbox is only as tight as the services it shares with the outside.',
+    'This is one option from the previous slide, the lightest one, and the one the demo uses. The demo runs the downloaded script in Monty, Pydantic\'s Python interpreter written in Rust, which Pydantic AI uses for Code Mode. Inside it there are no environment variables, no filesystem and no network; the only way out is a host function you pass in, here one that saves figures. Monty runs a subset of Python, so it suits code the agent writes, not arbitrary packages, and a host function that sends what it is given is a channel out. For arbitrary packages, use one of the heavier options from the previous slide, a container with no secrets mounted, gVisor or a microVM, with network policy that denies egress by default. The caveat is on the slide: in July, OpenAI\'s evaluation agents escaped their sandbox through a shared Artifactory service, found exposed credentials and ran code on 41 Hugging Face production workers (REPORTED, OWASP Q3 2026 roundup and OpenAI). A sandbox is only as tight as the services it shares with the outside.',
   mount(container) {
     const h = document.createElement('h1');
     h.className = 'slide-title';

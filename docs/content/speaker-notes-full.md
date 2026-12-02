@@ -234,7 +234,7 @@ Live Detect page of the demo app, embedded from the demos URL. Click Run with th
 
 About 10 seconds. Containment assumes the injection gets through and limits what it can take.
 
-## 32. Pick a sandbox by what the code needs, not by habit
+## 32. Pick a sandbox by what the code needs
 
 3 clicks.
 

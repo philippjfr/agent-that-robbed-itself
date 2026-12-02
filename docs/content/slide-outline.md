@@ -215,7 +215,7 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **On the slide:** template layout 18 with the logomark, the title "Mitigation 2: contain" and the subtitle "Limit what the agent can reach when an injection succeeds."
 - **Say:** about 10 seconds; name the act and move on.
 
-### 19x. Pick a sandbox by what the code needs, not by habit
+### 19x. Pick a sandbox by what the code needs
 
 - **On the slide:** a table on dark, heaviest isolation first, two rows per beat, columns kind, examples, what separates it from the host, cost. MicroVMs (Firecracker, Kata; E2B runs on Firecracker): own guest kernel; boots in 125 ms or less (VENDOR-REPORTED, Firecracker specification). User-space kernels (gVisor): an application kernel handles syscalls; runs as a Docker or Kubernetes runtime. Containers (Docker, Podman) with no network and no secrets mounted: shares the host kernel; the common default. OS process sandboxes (Seatbelt on macOS; bubblewrap, Landlock, seccomp on Linux): file and network rules on one process; Claude Code and Codex use these locally. WebAssembly runtimes (Wasmtime, Pyodide): nothing except what the host grants. Interpreters with no host (Monty): no environment, files or network; under 1 ms from a pool (VENDOR-REPORTED, Monty README). Takeaway: "Any of these keeps the agent's keys and network away from the code it runs. Monty is the lightest." No red or yellow.
 - **Say:** about 45 seconds. Containment assumes the injection succeeds. Any sandbox helps; pick by what the code needs. Arbitrary packages need a container or VM; code the agent writes can often run in something much lighter. Monty reports about 1,500 ms for a hosted sandbox service against under 1 ms from its pool (VENDOR-REPORTED).

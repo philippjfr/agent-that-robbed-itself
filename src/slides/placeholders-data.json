@@ -321,7 +321,7 @@
  {
   "n": 30.5,
   "id": "19x-sandbox-types",
-  "title": "Pick a sandbox by what the code needs, not by habit",
+  "title": "Pick a sandbox by what the code needs",
   "surface": "dark",
   "archetype": "table",
   "notes": "kinds of sandbox from microVMs to Monty.",

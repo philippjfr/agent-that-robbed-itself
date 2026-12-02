@@ -7,7 +7,7 @@ import { surfaceText, v } from '../motion/roles';
 import { evidenceTag } from '../motion/primitives/tag';
 import { enterTween, hideNow, placed } from '../motion/primitives/common';
 
-const TITLE = 'Pick a sandbox by what the code needs, not by habit';
+const TITLE = 'Pick a sandbox by what the code needs';
 
 interface Row {
   kind: string;

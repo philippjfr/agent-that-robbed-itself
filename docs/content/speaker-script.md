@@ -196,7 +196,7 @@ Short cues per slide; full notes are in the presenter view (P).
 ## 31. Mitigation 2: contain
 - ~10 s. Assume the injection gets through; limit what it takes.
 
-## 32. Pick a sandbox by what the code needs, not by habit
+## 32. Pick a sandbox by what the code needs
 - Any sandbox helps; heaviest first: microVM, gVisor, container, OS process sandbox, Wasm, Monty.
 - Firecracker boots in 125 ms or less [VENDOR-REPORTED]; E2B runs on it.
 - Claude Code and Codex use Seatbelt and bubblewrap locally.

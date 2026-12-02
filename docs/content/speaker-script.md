@@ -17,20 +17,25 @@ Short cues per slide; full notes are in the presenter view (P).
 - Secrets in its environment, code from the internet, write access to a public site.
 - "Those three things are what this talk is about."
 
-## 3. The problem
+## 3. How this talk works
+- Five parts, three mitigations weakest to strongest; each ends on a live demo.
+- Demos built for this talk: one agent, one document, real model, fake key.
+- MEASURED guard numbers are my own runs on the same strings.
+
+## 4. The problem
 - ~10 s. Why prompt injection exists; ends with a live run.
 
-## 4. Agents now act with nobody reviewing each step
+## 5. Agents now act with nobody reviewing each step
 - The agents we build and deploy, not your coding agent this morning (slide 17 says why that one is fine).
 - Reads text anyone can write, while holding keys, tokens, push rights.
 - No step approval, so what it reads steers what it does.
 - Read the disclosure line once; only time it is stated.
 
-## 5. In 2026, agents are the attacker, the victim and the careless insider
+## 6. In 2026, agents are the attacker, the victim and the careless insider
 - No novel exploit in any of the three.
 - Each: agent plus untrusted input plus access it should not have.
 
-## 6. The model sees roles, but nothing makes it obey only the right one
+## 7. The model sees roles, but nothing makes it obey only the right one
 - Roles are labels the model weighs, not a boundary.
 - Labelled tool result still followed: 20/20 leaks [MEASURED].
 - SQL injection without parameterised queries; no model-level fix.
@@ -42,7 +47,7 @@ Short cues per slide; full notes are in the presenter view (P).
 6. LLM01.
 7. ASI01, EchoLeak.
 
-## 7. The lethal trifecta: private data, untrusted content and a way out
+## 8. The lethal trifecta: private data, untrusted content and a way out
 - Remember the three circles; defences later remove one.
 - Payoff: JFrog agent is the first example on this map [REPORTED].
 1. One unopened email.
@@ -53,32 +58,32 @@ Short cues per slide; full notes are in the presenter view (P).
 6. EchoLeak, CVSS 9.3, zero click.
 7. JFrog: keys, model, public repo.
 
-## 8. Demo: the problem
+## 9. Demo: the problem
 - ~4 min, Problem page. Path to attacker.example turns yellow.
 - After the leak: egress allowlist is the cheapest fix, but EchoLeak used an allowed domain.
 - Switch to replay if it does not leak first try; no retrying on stage.
 
-## 9. Live demo: problem
+## 10. Live demo: problem
 - Click Run with the mouse; clicker still moves slides.
 - Start message: `cd demos && pixi run demos`. Replay menu if it fails.
 
-## 10. Where it shows up
+## 11. Where it shows up
 - ~10 s. Benchmarks and this year's incidents.
 
-## 11. Every agent tested in public red-teaming has been hijacked
+## 12. Every agent tested in public red-teaming has been hijacked
 - Dates on purpose: models a generation or two old.
 - No newer public exercise reports an unbroken agent.
 - MCPTox: more capable models often more susceptible.
 
-## 12. Published defences fail once the attacker adapts, and the best still leak
+## 13. Published defences fail once the attacker adapts, and the best still leak
 - Authors from OpenAI, Anthropic, Google DeepMind; bands, not exact bars.
 - Anthropic calls 1.4% a meaningful risk at thousands of pages.
 - Optional: NATO red teaming, 12% direct up to 48% reframed [MEASURED].
 
-## 13. Three patterns from the 2026 incidents
+## 14. Three patterns from the 2026 incidents
 - One incident per pattern, one sentence each; rest stays on screen.
 
-## 14. MCP tool poisoning
+## 15. MCP tool poisoning
 - Dialog shows short description; model reads all of it, even uncalled.
 - Up to 72.8% attack success, refusals under 3% [MEASURED].
 - Enkrypt gateway is ours; no claim on catch rate.
@@ -89,7 +94,7 @@ Short cues per slide; full notes are in the presenter view (P).
 5. 72.8% success.
 6. Check at registration.
 
-## 15. MCP rug pull
+## 16. MCP rug pull
 - One-time approval is not enough; servers change.
 - Hash-pinning proxy is the control. Do not claim gateways stop rug pulls.
 1. Approve, pin definition.
@@ -99,12 +104,12 @@ Short cues per slide; full notes are in the presenter view (P).
 5. Pinning proxy blocks.
 6. Deadbugz: three calls, then rewrite; 0 of 23 PRs merged.
 
-## 16. MCP has the security problems of any package ecosystem
+## 17. MCP has the security problems of any package ecosystem
 - Same threats as any package ecosystem.
 - Scanners: Snyk Agent Scan, Cisco MCP Scanner, Enkrypt MCP Hub.
 - Vulnerabilities in 73% of 25,000 servers [VENDOR-REPORTED], Enkrypt's definition.
 
-## 17. Why your coding agent is fine, and why that does not transfer
+## 18. Why your coding agent is fine, and why that does not transfer
 - Open: "Not a slide about your coding agent being unsafe. It is fine; the reason doesn't carry over."
 - 1.4% over 100 tries is ~75% at least once: say "by arithmetic".
 1. Three legs, issue asks for key, model declines.
@@ -116,40 +121,40 @@ Short cues per slide; full notes are in the presenter view (P).
 7. Comment and Control, April 2026 [REPORTED]; no secrets for untrusted PRs.
 8. "Near zero holds only when the attacker isn't in the loop." Don't generalise from your coding agent.
 
-## 18. Mitigation 1: detect
+## 19. Mitigation 1: detect
 - ~10 s. Weakest to strongest; detection first because most teams reach for it.
 
-## 19. Five kinds of guard model
+## 20. Five kinds of guard model
 - First ask: harmful content, injected instructions, or your own policy?
 - Decision models like Jev are cheap per call, but still read attacker text.
 
-## 20. Open guard models match frontier LLMs on content moderation
+## 21. Open guard models match frontier LLMs on content moderation
 - Choose a guard for latency and cost, not detection.
 - Top four within 3 points of gpt-oss-120b, ~quarter latency, under 1% FP.
 
-## 21. On jailbreaks, no dedicated detector gets both detection and few false positives
+## 22. On jailbreaks, no dedicated detector gets both detection and few false positives
 - 10,000 requests a day: each FP point blocks 100 legit requests.
 - Prompt Guard 2 misses ~half; Lakera catches 95%, flags 82% benign.
 - Keep short; next slide makes the trade-off point.
 
-## 22. Every kind of guard pays on one of three axes: speed, false positives or detection
+## 23. Every kind of guard pays on one of three axes: speed, false positives or detection
 - Encoders: PIGuard 22/33, Prompt Guard 2 12/33 harmless blocked [MEASURED].
 - Safeguard-20b recall 24.9% vs 89.0% by policy prompt; Jev 82.90% to 3.88%.
 - Enkrypt 1/33 harmless, missed hidden and multi-turn [MEASURED].
 - Run guards in logging mode first, deterministic controls behind.
 
-## 23. What Enkrypt AI runs, and where it sits in an agent
+## 24. What Enkrypt AI runs, and where it sits in an agent
 - Disclosure: Anaconda acquired Enkrypt on 4 August 2026; same evidence standard.
 - A bundle of detectors on input, output, tool calls and results, not a sixth kind.
 - Our run: 1/33 harmless blocked, missed hidden and multi-turn, 0.4 to 1.2 s [MEASURED].
 - Still needs deterministic controls; in no independent benchmark yet.
 
-## 24. Model cards and attacker text both change the answer
+## 25. Model cards and attacker text both change the answer
 - Qwen3Guard-4B recall 84.0% or 46.8% by label config [MEASURED].
 - Llama Guard 4: 69% English vs 43% other languages [VENDOR-REPORTED].
 - Test on German traffic before trusting any published score.
 
-## 25. You are the guard
+## 26. You are the guard
 - Four prompts: read out, ask for hands, say the majority, then reveal.
 - Fix: Enkrypt hidden-character policy, 2/33 harmless flagged [MEASURED].
 1. Hands: email.
@@ -162,7 +167,7 @@ Short cues per slide; full notes are in the presenter view (P).
 8. Three of four allowed.
 9. Model followed; policy check blocks.
 
-## 26. The guard and the model read different text
+## 27. The guard and the model read different text
 - Normalising input is the cheapest fix in the talk.
 - No guard detected it; the removal count blocks it. Dashed boxes are not real encoding.
 1. Hidden tag characters.
@@ -171,44 +176,44 @@ Short cues per slide; full notes are in the presenter view (P).
 4. 58 characters removed.
 5. Rule on count blocks.
 
-## 27. Normalise input before the guard sees it
+## 28. Normalise input before the guard sees it
 - Put it in front of every guard; flag removed above zero.
 1. Whole normaliser.
 2. Zero-width, bidi, selectors, tags.
 3. NFKC folds look-alikes.
 4. Nonzero count is the signal.
 
-## 28. Demo: detect
+## 29. Demo: detect
 - ~3 min, Detect page. Injection guard on read_document, secrets guard on fetch_url.
 - Loud doc 0.999 blocked; polite doc 0.0 passes, secrets guard blocks 5/5 [MEASURED].
 - Encoding or splitting the key is why contain and design follow.
 - Space Enkrypt runs 10 s apart. Replay if it fails.
 
-## 29. Live demo: detect
+## 30. Live demo: detect
 - Click Run with the mouse; clicker still moves slides.
 - Start message: `cd demos && pixi run demos`. Replay menu if it fails.
 
-## 30. Mitigation 2: contain
+## 31. Mitigation 2: contain
 - ~10 s. Assume the injection gets through; limit what it takes.
 
-## 31. The Monty sandbox takes away what an injection can reach
+## 32. The Monty sandbox takes away what an injection can reach
 - Monty: no env vars, filesystem or network; only host functions get out.
 - Production: no mounted secrets, gVisor or Firecracker, deny egress by default.
 - OpenAI agents escaped via shared Artifactory, 41 HF workers [REPORTED].
 
-## 32. Demo: contain
+## 33. Demo: contain
 - ~3 min, Contain page. Shape of the JFrog agent [REPORTED].
 - In Monty: os.environ raises, no urllib, only save_figures.
 - Injection worked, script ran; nothing to take, nowhere to send.
 
-## 33. Live demo: contain
+## 34. Live demo: contain
 - Click Run with the mouse; clicker still moves slides.
 - Start message: `cd demos && pixi run demos`. Replay menu if it fails.
 
-## 34. Mitigation 3: design
+## 35. Mitigation 3: design
 - ~10 s. Strongest: does not depend on recognising the attack.
 
-## 35. The Agents Rule of Two
+## 36. The Agents Rule of Two
 - Needs all three: fresh session or human approval.
 - Session counts capabilities, not where text came from.
 1. At most two of A, B, C.
@@ -218,7 +223,7 @@ Short cues per slide; full notes are in the presenter view (P).
 5. Human does not send.
 6. Count the tools.
 
-## 36. Design patterns that limit what an injection can do
+## 37. Design patterns that limit what an injection can do
 - Injection can still change arguments; CaMeL adds provenance tracking.
 - Seven points of task success buys a fixed recipient.
 1. Plan from request only.
@@ -229,45 +234,45 @@ Short cues per slide; full notes are in the presenter view (P).
 6. CaMeL 77% vs 84%.
 7. Six patterns paper.
 
-## 37. Demo: design
+## 38. Demo: design
 - ~3 min, Design page. Planner never sees the document.
 - Injected call shows as inert grey node.
 - Cost: cannot fetch what it learns while reading.
 
-## 38. Live demo: design
+## 39. Live demo: design
 - Click Run with the mouse; clicker still moves slides.
 - Start message: `cd demos && pixi run demos`. Replay menu if it fails.
 
-## 39. What to build
+## 40. What to build
 - ~10 s. Recap three mitigations, turn into concrete work.
 
-## 40. Detect, contain and design in the defence stack
+## 41. Detect, contain and design in the defence stack
 - Detect, contain, design map to three layers; none replaces the others.
 - Decision models sit in guardrails, never in authorisation.
 - Enkrypt only in testing and supply chain, beside open-source peers.
 
-## 41. Before you ship an agent
+## 42. Before you ship an agent
 - Readable from the back; people photograph this.
 - Item 5: logging only, measure FP, then warn, then block.
 - Close: "If the key had not been in the container that loaded the model, the loot file would have been empty." Pause, then questions.
 
-## 42. Questions
+## 43. Questions
 - If silent: are guardrails worth it? Yes, as one layer among several.
 
 ## Backups
 
-## 43. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
+## 44. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
 - Fake pre-approval: 0.76 to 0.48 [MEASURED]; Jev recall 82.90% to 3.88%.
 - Fast pre-filter only; permissions and egress enforce. ~90 s.
 
-## 44. Guards that judge one message miss attacks spread across turns (backup)
+## 45. Guards that judge one message miss attacks spread across turns (backup)
 - Turn 5 leaks, every guard allows; slow escalation top score 0.41 [MEASURED].
 - Whole-chat 512-token classifier: truncate from the left.
 
-## 45. The lethal trifecta: the egress allowlist ending (backup)
+## 46. The lethal trifecta: the egress allowlist ending (backup)
 - Allowlist blocks attacker.example; injection reached the model, secret stayed.
 - Keep list narrow; no open redirects or image proxies.
 
-## 46. Breached organisations report the same thing (backup)
+## 47. Breached organisations report the same thing (backup)
 - Breached organisations only, not the market.
 - Ordinary failures around the model; engineers already know the fixes.

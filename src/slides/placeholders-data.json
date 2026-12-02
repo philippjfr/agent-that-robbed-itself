@@ -18,6 +18,15 @@
   "body": "title, your name and role, Engineering Hackathon, 2 December 2026."
  },
  {
+  "n": 1.5,
+  "id": "01b-agenda",
+  "title": "How this talk works",
+  "surface": "dark",
+  "archetype": "columns",
+  "notes": "agenda",
+  "body": "five acts, live demos, own guard evals."
+ },
+ {
   "n": 2,
   "id": "S1-problem",
   "title": "The problem",

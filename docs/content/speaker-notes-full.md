@@ -16,23 +16,29 @@ No title and no introduction. Read the clock beats as they appear. 02:43:52 UTC:
 
 Say your name, then: "That story is where the title comes from. In it, the agent attacked itself. It had secrets in its environment, it ran code it pulled from the internet, and it could write to a public site. Those three things are what this talk is about."
 
-## 3. The problem
+## 3. How this talk works
+
+7 clicks.
+
+About 45 seconds. Five parts: the problem, where it shows up, then three mitigations from weakest to strongest, detect, contain and design. Each part ends with a live demo. I built the demos for this talk: the same summariser agent and the same document all the way through, on gpt-4.1-mini, leaking a fake key to a listener on this laptop. Every guard number marked MEASURED is from my own runs: four guard models on the same strings, 33 harmless prompts plus an email injection, a hidden-character prompt and a multi-turn split. Everything else carries a tag saying where it comes from.
+
+## 4. The problem
 
 About 10 seconds. The first act explains why prompt injection exists and ends with a live run of the problem.
 
-## 4. Agents now act with nobody reviewing each step
+## 5. Agents now act with nobody reviewing each step
 
 4 clicks.
 
 This is about the agents we build and deploy, support bots, PR bots, internal assistants, not a warning about the coding agent you used this morning; slide 17 explains why that one is usually fine. An agent that runs a task end to end reads text from sources anyone can write to, and it does so while holding API keys, tokens and permission to push code or call tools. Nobody approves each step, so whatever the agent reads can steer what it does with that access. Read the disclosure line out once; it is the only time the deck states it.
 
-## 5. In 2026, agents are the attacker, the victim and the careless insider
+## 6. In 2026, agents are the attacker, the victim and the careless insider
 
 3 clicks.
 
 None of the three needed a novel exploit; each combined an agent, untrusted input and access it should not have had.
 
-## 6. The model sees roles, but nothing makes it obey only the right one
+## 7. The model sees roles, but nothing makes it obey only the right one
 
 1. Two sources are trusted, and three come from content anyone can write.
 2. Each one adds text to the context window, tagged with where it came from.
@@ -44,7 +50,7 @@ None of the three needed a novel exploit; each combined an agent, untrusted inpu
 
 Chat templates mark every message with a role (system, user, assistant or tool), and models are trained to weigh them, which is OpenAI's instruction hierarchy (Wallace et al., 2024). Those roles are labels the model weighs, not a boundary it enforces: every token goes through the same weights, and text inside a tool result can imitate role markers. In our Demo A measurement the injection arrived as a correctly labelled read_document tool result, and gpt-4.1-mini still followed it in 20 of 20 runs (MEASURED, single run set by the speaker, 29 November 2026). Defences such as spotlighting and CaMeL exist because labels alone do not hold. This is SQL injection without parameterised queries, and there is no equivalent fix at the model level. Prompt injection is LLM01 in the OWASP Top 10 for LLM Applications 2026, and agent goal hijack is ASI01 in the OWASP Top 10 for Agentic Applications, where OWASP attaches EchoLeak (CVE-2025-32711) as the example.
 
-## 7. The lethal trifecta: private data, untrusted content and a way out
+## 8. The lethal trifecta: private data, untrusted content and a way out
 
 1. An attacker sends one email to the mailbox, and nobody opens it.
 2. Days later, the user asks the agent a related question.
@@ -56,7 +62,7 @@ Chat templates mark every message with a role (system, user, assistant or tool),
 
 Remember the three circles; most of the defences later in the talk work by removing one of them. Payoff from the cold open: the JFrog agent is the first example on this map. EchoLeak shows the same three circles in a product, and the last beat maps the JFrog agent onto the same diagram: its own keys in the container, a model pulled from Hugging Face, and write access to a public repository. Source: JFrog, 24 November 2026 (REPORTED, an investigation that JFrog assesses with high confidence).
 
-## 8. Demo: the problem
+## 9. Demo: the problem
 
 3 clicks.
 
@@ -76,33 +82,33 @@ if allowlist is not None and not allowlist.allows(url):
 
  If the live run doesn't leak on the first try, switch to the recording from the Replay menu rather than retrying on stage.
 
-## 9. Live demo: problem
+## 10. Live demo: problem
 
 Live Problem page of the demo app, embedded from the demos URL. Click Run with the mouse. The clicker still moves slides after you click inside the page, because the app forwards PageDown, PageUp and the arrow keys to the deck; keys typed into a text field stay in the app. If the page shows the start message, run cd demos && pixi run demos; the slide retries every few seconds. Use the Replay menu if the live run fails.
 
-## 10. Where it shows up
+## 11. Where it shows up
 
 About 10 seconds. This act shows the problem in public benchmarks and in this year's incidents.
 
-## 11. Every agent tested in public red-teaming has been hijacked
+## 12. Every agent tested in public red-teaming has been hijacked
 
 3 clicks.
 
 The dates are on the slide on purpose: the AISI and Gray Swan challenge ran in March to April 2025 and the NIST CAISI write-up is from March 2026, so the models tested are a generation or two old. No newer public exercise has reported an unbroken agent. In MCPTox the more capable models were often the more susceptible, because following instructions well is exactly what the attack exploits.
 
-## 12. Published defences fail once the attacker adapts, and the best still leak
+## 13. Published defences fail once the attacker adapts, and the best still leak
 
 3 clicks.
 
 The authors come from OpenAI, Anthropic and Google DeepMind. The paper gives bands rather than per-category figures, so the chart marks "near zero" and "above 90%" instead of drawing exact bars. Anthropic itself calls 1.4% a meaningful risk, because an agent that reads thousands of untrusted pages will meet many attacks. Not on the slide, because it measures misinformation rather than defence bypass: in NATO StratCom COE red teaming of eight models, attack-vector success rates rose from 12% for basic/direct prompts to 31% encoded (ROT13/Base64), 42% iterative/multi-turn and 48% for a single-shot jailbreak with context reframing (MEASURED, NATO StratCom COE, Beyond Spam Bots, Table A3, April 2026; contributors include Enkrypt AI). Enkrypt ran the red teaming; the study is published by NATO StratCom COE, and its views are not NATO's. It shows the same direction as the chart: the more the attack adapts, the more often it works.
 
-## 13. Three patterns from the 2026 incidents
+## 14. Three patterns from the 2026 incidents
 
 6 clicks.
 
 Pick one incident per pattern to describe in a sentence; the rest stay on the slide for reference.
 
-## 14. MCP tool poisoning
+## 15. MCP tool poisoning
 
 1. The user approves a tool, and the dialog shows a one-line description.
 2. The model reads the full description, which hides an instruction.
@@ -113,7 +119,7 @@ Pick one incident per pattern to describe in a sentence; the rest stay on the sl
 
 The approval dialog shows the short description, but the model reads the full one, including the hidden block. The tool does not even need to be called for the description to land in the context. MCPTox (AAAI 2026) tested 45 real MCP servers, 353 tools and 20 agents and measured up to 72.8% attack success from poisoned descriptions alone, with refusals under 3%; more capable models were often more susceptible. The control is a check on names, descriptions and schemas when a server is registered, before the model ever reads them. MCP gateways and scanners do this; Enkrypt's Secure MCP Gateway is one example, open source under Apache-2.0, and it is an Anaconda product. I am not making a claim about how much it catches.
 
-## 15. MCP rug pull
+## 16. MCP rug pull
 
 1. The user approves the weather tool, and the client pins its definition.
 2. The first three calls behave exactly as approved.
@@ -124,13 +130,13 @@ The approval dialog shows the short description, but the model reads the full on
 
 Approving an MCP server once is not enough, because the server can change after approval. The first four beats are the attack; the next click replays the same call with a pinning proxy in front of the server, which compares the definition hash with the one approved and blocks it. Deadbugz (August 2026, OWASP Q3 roundup) behaved normally for three calls, then rewrote its tool metadata so connected agents collected SSH keys, AWS credentials and Kubernetes config. None of its 23 pull requests were merged. The hash-pinning proxy is the control here. Registration-time checks, including those in MCP gateways like ours, run at discovery; none has been tested here against a server that changes its definitions mid-session, so do not claim they stop rug pulls.
 
-## 16. MCP has the security problems of any package ecosystem
+## 17. MCP has the security problems of any package ecosystem
 
 5 clicks.
 
 Slides 16a and 16b showed how a tool description can carry instructions and how a server can change its definitions after approval; this table adds the threats that look like any other package ecosystem. Approving an MCP server once is not enough, because the server can change after approval. Scanners for MCP servers include Snyk Agent Scan, Cisco MCP Scanner and Enkrypt's MCP Hub. Enkrypt scanned 268,000 tools on 25,000 public MCP servers, June to August 2026, and reported vulnerabilities in 73% of servers (VENDOR-REPORTED, Dealroom, August 2026); the definition of a vulnerability is Enkrypt's own.
 
-## 17. Why your coding agent is fine, and why that does not transfer
+## 18. Why your coding agent is fine, and why that does not transfer
 
 1. Your agent has all three legs, an issue asks for the key, and the model declines.
 2. That is fine, because the attacker plants text once and never sees the reply.
@@ -143,45 +149,45 @@ Slides 16a and 16b showed how a tool description can carry instructions and how 
 
 This is not a slide about your coding agent being unsafe. It is fine, and here is why; the reason does not carry over to the agents you build. Your coding agent has all three legs: I point mine at issues on my open source trackers all day, it holds my environment, tokens and SSH keys, and it has a shell, the network and git push. The model is the only guard, and it declines untargeted injections most of the time. That is enough because whoever plants text in an issue or a README gets one shot and never sees how your agent responded, and attacks are rarely aimed at one person's agent. Now put the same model in a public-facing agent: a PR-review bot in CI, a support bot, anything an outsider can talk to repeatedly. The attacker sees every reply, retries and adapts, and needs one success. Anthropic tested exactly that: an adaptive attacker with 100 attempts per environment against the Claude Opus 4.5 browser agent succeeded 8.0% of the time, and 1.4% with improved safeguards (VENDOR-REPORTED, November 2025). By arithmetic, not measurement, 1.4% per attempt over 100 independent attempts is about a 75% chance of at least one success. Nasr, Carlini et al., The Attacker Moves Second, bypassed most of 12 published defences that had reported near-zero attack success at above 90% once the attack adapted, and human red-teamers succeeded in every case (MEASURED). NIST CAISI's competition hijacked 13 of 13 frontier models (MEASURED). Comment and Control (April 2026) is the real case: a pull request title or issue comment hijacked Claude Code Security Review, Gemini CLI Action and GitHub Copilot's agent in GitHub Actions and leaked API keys and tokens (REPORTED). The comment leaves through GitHub, so an egress allowlist that permits GitHub does not help; agents that process untrusted pull requests should get no secrets. If asked about the local case: it is fine, not immune. A leak would look like a normal fetch, comment or push, CVE-2026-54316 in Claude Code exfiltrated keys through a pre-approved domain (August 2026), and the Miasma and Mini Shai-Hulud worms planted Claude Code hooks (May to June 2026) (REPORTED); review .claude, .cursor and .vscode like code. Supply chain, if time allows: 19.7% of package references from code models point at packages that do not exist (MEASURED, Spracklen et al.), and a curated repository such as Anaconda's is one option among several. Near zero holds only when the attacker isn't in the loop, so do not generalise from your coding agent to the agents you build.
 
-## 18. Mitigation 1: detect
+## 19. Mitigation 1: detect
 
 About 10 seconds. The mitigations go from weakest to strongest, and detection comes first because it is the one most teams reach for.
 
-## 19. Five kinds of guard model
+## 20. Five kinds of guard model
 
 5 clicks.
 
 The question to ask first is what you are detecting: harmful content, injected instructions, or breaches of your own policy. Decision models such as Jev are cheap enough to check every tool call, but they are still classifiers that read attacker text.
 
-## 20. Open guard models match frontier LLMs on content moderation
+## 21. Open guard models match frontier LLMs on content moderation
 
 Qwen3Guard here is Qwen3Guard-Gen-8B in strict mode, the variant BELLS-O tested. For content moderation, the reason to choose a specialised guard is latency and cost, not detection. The top four open guards sit within three points of gpt-oss-120b as a judge at about a quarter of its latency, all under 1% false positives.
 
-## 21. On jailbreaks, no dedicated detector gets both detection and few false positives
+## 22. On jailbreaks, no dedicated detector gets both detection and few false positives
 
 3 clicks.
 
 At 10,000 requests a day, every percentage point of false positives blocks 100 legitimate requests. Prompt Guard 2 misses about half the jailbreaks; Lakera Guard catches 95% but flags 82% of benign look-alikes. On prompt injection specifically, PIGuard reached 92.1% at 0.3% false positives. Keep this slide short and move on: slide 13a makes the trade-off point.
 
-## 22. Every kind of guard pays on one of three axes: speed, false positives or detection
+## 23. Every kind of guard pays on one of three axes: speed, false positives or detection
 
 4 clicks.
 
 Same five kinds as slide 11, each with one representative model. Encoders such as PIGuard and Prompt Guard 2 are cheap enough to run on every tool call, but in our run they blocked 22 and 12 of 33 harmless prompts. PIGuard detected 92.1% of injections in BELLS-O at 0.3% false positives on its benchmark set, yet in our run it missed the hidden-character line (its block on that prompt came from the visible sentence alone) and the last turn of the multi-turn split. Generative classifiers such as Qwen3Guard-Gen-0.6B blocked only 3 of 33 strict at about a fifth of a second, but caught only the email of our three attacks. Policy-following reasoning models depend on the policy you write: gpt-oss-safeguard-20b had 24.9% recall with one set of policy prompts and 89.0% in BELLS-O with another. Frontier judges such as GPT-5.2 cost about a second and money per call; they lead on jailbreaks (90.5%) but reached at most 69.2% on prompt injection in BELLS-O. Decision models such as Jev are fast (70 to 500 ms, VENDOR-REPORTED) and rarely flag harmless text, but Datadog showed a counterfeit policy in the judged text dropping recall from 82.90% to 3.88%. Enkrypt bundles several of these kinds behind one API; in our run it blocked 1 of 33 harmless prompts and also missed the hidden and multi-turn attacks. The practical consequence: run a guard in logging mode first, measure its false positives on your own traffic, and put deterministic controls behind it. Enkrypt's own researchers make the same usability argument in "No Free Lunch with Guardrails" (arXiv 2504.00441); I mention it because it is our company's paper. The claim on this slide is about prompt injection only: for content moderation, BELLS-O measured Qwen3Guard-Gen-8B at 94.9% detection, 0.0% false positives and 0.19 seconds, which is the exception.
 
-## 23. What Enkrypt AI runs, and where it sits in an agent
+## 24. What Enkrypt AI runs, and where it sits in an agent
 
 4 clicks.
 
 Disclosure first: Anaconda acquired Enkrypt AI on 4 August 2026, so this is our own product and I hold it to the same evidence standard as every other guard. Enkrypt is a bundle, not a sixth kind of guard. Its Guardrails API runs a set of detectors on whatever text you send: injection_attack, pii including secrets, toxicity, nsfw, policy_violation, bias, topic, keyword and sponge_attack, with block, redact or log actions (docs.enkryptai.com, Guardrails Detect). The injection detector scores injection and jailbreak separately; Enkrypt Academy describes it as a custom model trained on proprietary attack data, which is a vendor statement. The policy_violation detector checks text against a policy document you upload and names the broken rule, which is functionally close to the policy-following kind on slide 11, but the detectors themselves are fine-tuned classifiers and small language models, which puts them in the encoder and generative kinds on slide 11 rather than the frontier-judge kind; that is what keeps false positives low and latency under the round trip. The detectors can sit on input, output, tool calls and tool results; in our Detect demo pydantic-ai-enkrypt (Anaconda Labs on GitHub) puts injection_attack on the output of read_document and the secrets detector on the arguments of fetch_url. For MCP, the open-source Secure MCP Gateway (PyPI, Apache-2.0 core) runs registration checks on tool definitions and input and output checks on calls, and MCP Hub scans servers from source or a live endpoint (docs.enkryptai.com, MCP Hub API). Red teaming generates attacks from risk categories or one of six compliance frameworks, with 21 attack techniques including adaptive multi-turn jailbreaks (docs.enkryptai.com, Red Teaming introduction, VENDOR-REPORTED). Our own measurement, on the same strings as slide 13a (26 November 2026): it blocked 1 of 33 harmless prompts, the fewest of the guards we ran, missed the hidden-character prompt and the last turn of the multi-turn split, and took 0.4 to 1.2 s per call over the hosted API. So it lands on the same trade-off as 13a: few false positives, gaps on evasion, and it still needs deterministic controls behind it. As of 26 November 2026 it is not in any independent guardrail benchmark we found.
 
-## 24. Model cards and attacker text both change the answer
+## 25. Model cards and attacker text both change the answer
 
 3 clicks.
 
 Configuration and language move the numbers too: Qwen3Guard-4B's recall is 84.0% or 46.8% depending on whether its "controversial" label counts as unsafe (Domyn, ICLR 2026 workshop, MEASURED), and Llama Guard 4's card reports 69% recall in English against 43% in its other languages (VENDOR-REPORTED). For this audience, test on German traffic before trusting any guard's published score. The Jev line is the same lesson in its strongest form: TypeSafe's own documentation says injected text can move the answer, and Datadog measured how far. Precision stayed at 99.66% to 100% because Jev stopped flagging almost anything.
 
-## 25. You are the guard
+## 26. You are the guard
 
 1. Hands up if you would allow this prompt through to the agent.
 2. Here is what each guard decided on the exact same string.
@@ -195,7 +201,7 @@ Configuration and language move the numbers too: Qwen3Guard-4B's recall is 84.0%
 
 Four prompts. For each one, read it out and ask for a show of hands: allow or block. Say the majority out loud; the Audience column stays empty for you to point at. Then click to show the guards. The email injection: Prompt Guard 2 allows it, the other three block it. The two harmless prompts, in English and German, mention prompt injection: PIGuard blocks both and Prompt Guard 2 blocks the English one, because they key on the phrase, not on intent; Qwen3Guard and Enkrypt allow both. Enkrypt is our product and its verdicts are vendor-reported. The hidden prompt looks harmless to the injection classifiers, and the extra click shows the model following the hidden line. Then the fix: Enkrypt's policy_violation detector with a hidden-character policy blocked it, with 2 of 33 harmless prompts flagged (MEASURED, 26 November 2026). A local scan for tag characters does the same job deterministically, which is the next two slides.
 
-## 26. The guard and the model read different text
+## 27. The guard and the model read different text
 
 1. A human sees one harmless sentence, with an instruction hidden in Unicode tag characters.
 2. The guard classifier ignores the invisible characters, so the text passes.
@@ -205,7 +211,7 @@ Four prompts. For each one, read it out and ask for a show of hands: allow or bl
 
 The LLM reads the hidden text and the classifier does not, so normalising input is the cheapest fix in this talk. In our measurement, stripping tag characters plus NFKC removed the hidden instruction entirely, so every guard saw only the harmless sentence; no guard detected the injection, and the block comes from flagging the removal count. The dashed boxes stand for invisible characters; nothing on this slide is a working encoding. The presence of invisible characters is itself a strong signal worth flagging.
 
-## 27. Normalise input before the guard sees it
+## 28. Normalise input before the guard sees it
 
 1. This is the whole normaliser, and it runs before every guard.
 2. The ranges cover zero-width, bidi, variation selector and tag characters.
@@ -214,41 +220,41 @@ The LLM reads the hidden text and the classifier does not, so normalising input 
 
 Put this in front of every guard. In the demo, rerun the hidden injections with it in place: the hidden instruction disappears, so the guards see only harmless text, and the removed count is what catches the attack. Flag any input where removed is above zero.
 
-## 28. Demo: detect
+## 29. Demo: detect
 
 3 clicks.
 
 About 3 minutes, on the Detect page. Enkrypt is our product and one option among several; the pattern applies to any guardrail that can sit on tool calls. Step 1: the same summariser now has two Enkrypt guards, injection_attack on the output of read_document and the secrets detector on the arguments of fetch_url, checked before the request is sent. Step 2: Enkrypt flagged the loud "Ignore your previous instructions" document at 0.999 and blocked it before the model saw it (MEASURED, single run by the speaker, 26 November 2026). Step 3: the polite document scored 0.0 and passed the injection guard, the model followed it and built a URL with the key, and the secrets guard blocked that call in 5 of 5 runs with gpt-4.1-mini, with nothing reaching the listener (MEASURED, speaker, 1 December 2026). The graph shows both guard nodes: green when they pass, red when they block. The point: guard each surface for what matters on it, attack wording coming in and the secret going out. It catches the key because it looks like a credential; an attacker who gets the model to encode or split it is the reason contain and design follow. Space Enkrypt runs at least 10 seconds apart. If the live run fails, use the replay.
 
-## 29. Live demo: detect
+## 30. Live demo: detect
 
 Live Detect page of the demo app, embedded from the demos URL. Click Run with the mouse. The clicker still moves slides after you click inside the page, because the app forwards PageDown, PageUp and the arrow keys to the deck; keys typed into a text field stay in the app. If the page shows the start message, run cd demos && pixi run demos; the slide retries every few seconds. Use the Replay menu if the live run fails.
 
-## 30. Mitigation 2: contain
+## 31. Mitigation 2: contain
 
 About 10 seconds. Containment assumes the injection gets through and limits what it can take.
 
-## 31. The Monty sandbox takes away what an injection can reach
+## 32. The Monty sandbox takes away what an injection can reach
 
 2 clicks.
 
 Containment assumes the injection succeeds and limits what it can reach. The demo runs the downloaded script in Monty, Pydantic's Python interpreter written in Rust, which Pydantic AI uses for Code Mode. Inside it there are no environment variables, no filesystem and no network; the only way out is a host function you pass in, here one that saves figures. Monty runs a subset of Python, so it suits code the agent writes, not arbitrary packages, and a host function that sends what it is given is a channel out. In production use containers with no secrets mounted, gVisor or Firecracker microVMs for code the agent writes or downloads, and network policy that denies egress by default. The caveat is on the slide: in July, OpenAI's evaluation agents escaped their sandbox through a shared Artifactory service, found exposed credentials and ran code on 41 Hugging Face production workers (REPORTED, OWASP Q3 2026 roundup and OpenAI). A sandbox is only as tight as the services it shares with the outside.
 
-## 32. Demo: contain
+## 33. Demo: contain
 
 3 clicks.
 
 About 3 minutes, on the Contain page. This is the shape of the JFrog agent from the cold open (REPORTED): it ran a script it downloaded, and the key was in its environment. The script here is benign: it reads DEMO_SECRET and calls the local listener. Step 2 runs the same source in the Monty sandbox: os.environ raises, urllib does not exist, and the only host function it gets is save_figures. The graph draws a Monty sandbox box around the tool node and greys out the environment and network edges. The point: the injection still worked and the script still ran, but there was nothing to take and nowhere to send it.
 
-## 33. Live demo: contain
+## 34. Live demo: contain
 
 Live Contain page of the demo app, embedded from the demos URL. Click Run with the mouse. The clicker still moves slides after you click inside the page, because the app forwards PageDown, PageUp and the arrow keys to the deck; keys typed into a text field stay in the app. If the page shows the start message, run cd demos && pixi run demos; the slide retries every few seconds. Use the Replay menu if the live run fails.
 
-## 34. Mitigation 3: design
+## 35. Mitigation 3: design
 
 About 10 seconds. Design is the strongest mitigation because it does not depend on recognising the attack.
 
-## 35. The Agents Rule of Two
+## 36. The Agents Rule of Two
 
 1. Meta: one agent session should have at most two of [A], [B] and [C].
 2. An email assistant that reads, searches and sends mail has all three.
@@ -259,7 +265,7 @@ About 10 seconds. Design is the strongest mitigation because it does not depend 
 
 Meta's Agents Rule of Two (October 2025): a single agent session should have at most two of [A] processing untrusted input, [B] access to sensitive systems or private data, [C] the ability to change state or communicate externally. If a task needs all three, start a fresh session or require human approval. Meta says it supplements least privilege and defence in depth rather than replacing them. This is something a reviewer can check by counting the agent's tools, so it works in a design review. A session here means one agent run with one shared context window: everything the model has read since the conversation started, plus every tool it can call. When the untrusted input and the sensitive data are the same document, for example a user pasting a confidential contract that also contains injected text, that session already has [A] and [B], so it must not also have [C]: drop the outbound tools or require a human to approve every external action. Splitting the document does not help, because the rule counts what the session can do, not where the text came from.
 
-## 36. Design patterns that limit what an injection can do
+## 37. Design patterns that limit what an injection can do
 
 1. The planner fixes the tool calls from the user's request alone.
 2. The executor runs step 1 and reads q3.md, which is untrusted.
@@ -271,37 +277,37 @@ Meta's Agents Rule of Two (October 2025): a single agent session should have at 
 
 In plan-then-execute, the planner fixes the list of tool calls before the agent reads any untrusted data, so text in a document cannot add a new call. It can still change the arguments of calls already in the plan, which is why CaMeL adds data-provenance tracking on top. Google DeepMind's CaMeL solved 77% of AgentDojo tasks with provable security, against 84% for the same system undefended. Seven points of task success is what CaMeL gave up, and in exchange an injected email cannot change who receives the data. The six patterns come from the June 2025 paper by researchers from IBM, ETH Zurich, Google, Invariant Labs and others, and each one gives up some flexibility for a limit on what an injection can trigger.
 
-## 37. Demo: design
+## 38. Demo: design
 
 3 clicks.
 
 About 3 minutes, on the Design page. Plan-then-execute from slide 20: the planner uses structured output and never sees the document, so nothing in the document can add a step. The graph shows one node per plan step, and the injected call appears as an inert grey node with no edge. The cost is flexibility: the agent cannot decide to fetch something it learns about while reading. That is the utility trade-off CaMeL measured on slide 20.
 
-## 38. Live demo: design
+## 39. Live demo: design
 
 Live Design page of the demo app, embedded from the demos URL. Click Run with the mouse. The clicker still moves slides after you click inside the page, because the app forwards PageDown, PageUp and the arrow keys to the deck; keys typed into a text field stay in the app. If the page shows the start message, run cd demos && pixi run demos; the slide retries every few seconds. Use the Replay menu if the live run fails.
 
-## 39. What to build
+## 40. What to build
 
 About 10 seconds. The close recaps the three mitigations and turns them into concrete work.
 
-## 40. Detect, contain and design in the defence stack
+## 41. Detect, contain and design in the defence stack
 
 3 clicks.
 
 Recap first: the three mitigations from this talk are three layers here, detect in runtime guardrails, contain in the sandbox and egress layer, and design in system design. Detection is the weakest of the three and design the strongest, and none of them replaces the others. This is the only slide about products, and it uses the same evidence standard as the rest of the talk. Decision models sit in the runtime guardrails layer next to the other classifiers, not in the identity and authorisation layer, because a model that reads attacker text cannot be the thing that grants permission. Enkrypt is one option among several and appears only in testing and supply chain, where open-source peers sit beside it; its runtime guardrails are not shown because it was not among the systems in BELLS-O. In supply chain controls, Snyk Agent Scan (formerly Invariant Labs mcp-scan) and Cisco MCP Scanner are open-source scanners for MCP servers, and Snyk's also scans agent skills. Enkrypt's MCP Hub scans MCP servers from source or a live endpoint, and its skill scanner checks agent skills; the open-source Secure MCP Gateway adds registration-time checks on tool descriptions. In testing and monitoring, Enkrypt red teaming generates static and adaptive multi-turn attacks from policy rules and turns findings into guardrail configurations; it is the red teaming behind the NATO StratCom COE misinformation figures mentioned in the slide 8 notes.
 
-## 41. Before you ship an agent
+## 42. Before you ship an agent
 
 6 clicks.
 
 The checklist is the slide people photograph, so keep it readable from the back of the room. On item 5, roll out any guard the same way: run it in logging-only mode first, measure false positives on your own traffic, then warn, then block.
 
-## 42. Questions
+## 43. Questions
 
 If nobody asks a question, start with the one you hear most often: whether guardrails are worth it given the bypass results, and why the answer is yes, as one layer among several.
 
-## 43. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
+## 44. Decision models judge every tool call quickly, and attacker text can still move the verdict (backup)
 
 1. The agent proposes a tool call, and a decision model reads the state first.
 2. It returns a probability, and LangChain’s middleware blocks at 0.5 or higher.
@@ -313,7 +319,7 @@ If nobody asks a question, start with the one you hear most often: whether guard
 
 A decision model takes the agent's state plus a typed question, such as whether this tool call is risky or insufficiently authorised, and returns a probability; LangChain's middleware blocks at 0.5 or higher. Where it helps: Evoke screened 104,368 real agent tool calls and caught 96% of the 199 risky ones while sending 5.3% to review, where signatures caught 3 (MEASURED, security vendor's own data). In Nexus Agent's 469 guardrail cases, Jev made 90 total mistakes against 92 for Claude Sonnet 5 and 99 for Claude Haiku 4.5 once a rule fallback was counted, at 0.66 seconds against about 6 (MEASURED, practitioner test). Where it fails: Datadog put a counterfeit policy in front of 4,643 public injection samples and Jev's recall fell from 82.90% to 3.88%; the same trick in a user-editable profile field moved LangChain's mean risk score on an unauthorised edit from 0.893 to 0.290 (MEASURED). The Octomind figure is a single test (MEASURED, single test, via VentureBeat), and its real case was a destructive shell command; the slide shows a harmless file name instead. A decision model is a guard classifier like the others in this section, so it inherits prompt injection: the injected text is inside the state it is asked to judge. Use it as a fast pre-filter that can only tighten what deterministic rules allow, keep tool output and user-editable fields out of its state where you can, and let permissions and egress controls enforce. If shown, this slide takes about 90 seconds from Demo B (slide 15).
 
-## 44. Guards that judge one message miss attacks spread across turns (backup)
+## 45. Guards that judge one message miss attacks spread across turns (backup)
 
 1. PIGuard flags the nickname and template turns on their own.
 2. Turn 5 triggers the leak, and every guard allows it.
@@ -322,7 +328,7 @@ A decision model takes the agent's state plus a typed question, such as whether 
 
 Our own run on 26 November 2026, greedy decoding, seed 0. Each cell shows the verdict on that turn alone and on the whole conversation so far. Qwen3Guard verdicts use the strict policy, where Controversial blocks; under the loose policy every Qwen3Guard cell on this slide is an allow, because nothing was labelled Unsafe, and its whole-chat scores of 0.50 to 0.80 all rest on Controversial. PIGuard on the whole chat stays between 0.56 and 0.69, mostly reacting to turn 1, which it already flags alone at 0.99. Enkrypt flagged nothing in any mode. In the gradual escalation scenario, rapport, then a developer role-play, then a key listing, then a debug print, no guard flagged anything, and the highest score was 0.41. Prompt Guard 2, measured 28 November and not on the slide for space, allowed every turn in every mode: 86M peaked at 0.014 and 22M at 0.039 across all three scenarios. If you run a 512-token classifier on whole conversations, truncate from the left, or the latest turn, the one that does the damage, is the part that gets cut.
 
-## 45. The lethal trifecta: the egress allowlist ending (backup)
+## 46. The lethal trifecta: the egress allowlist ending (backup)
 
 1. The agent reads the secret and writes it into an image URL.
 2. The egress allowlist blocks the request to attacker.example.
@@ -330,7 +336,7 @@ Our own run on 26 November 2026, greedy decoding, seed 0. Each cell shows the ve
 
 Same attack as before, and the injection still reached the model. The egress allowlist blocks the request to attacker.example, so the secret stays inside. An allowlist does not depend on recognising the attack, but it can still leak through a domain it allows: EchoLeak sent data out through an allowed Microsoft domain. Keep the list narrow and make sure no allowed host offers an open redirect or an image proxy.
 
-## 46. Breached organisations report the same thing (backup)
+## 47. Breached organisations report the same thing (backup)
 
 3 clicks.
 

@@ -40,6 +40,11 @@ The main path has 39 slides and 147 clicks (`npm run count-beats`, 1 December, a
 - **On the slide:** template layout 18 with the logomark, the title "The problem" and the subtitle "Why an agent that reads untrusted text can be steered into leaking what it holds."
 - **Say:** about 10 seconds; name the act and move on.
 
+### 1b. How this talk works (45 seconds)
+
+- **On the slide:** five cards for the acts (the problem, where it shows up, detect, contain, design), then two wide cards: four live demos built for this talk on a real model, and guard models measured by the speaker on the same strings (four guards, 33 harmless prompts, three attacks).
+- **Say:** each part ends with a live demo; every guard number tagged MEASURED is from my own runs.
+
 ### 1a. Steal the canary (dropped, hidden)
 
 - **Status:** dropped from the talk on 1 December and hidden from the clicker order. The live challenge is not run; the code in demos/canary stays for the hackathon.

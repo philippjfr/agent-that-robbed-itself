@@ -3,6 +3,8 @@ import { DEMOS_URL } from './config';
 
 const params = new URLSearchParams(location.search);
 // Presenter previews (?embed), print and instant renders must not open their own app session.
+// Shared copies of the deck have no demo server, so they show a placeholder instead of probing.
+const STATIC_BUILD = import.meta.env.VITE_STATIC_DEMOS === '1';
 const staticOnly = ['embed', 'presenter', 'print', 'instant'].some((p) => params.has(p));
 
 /*
@@ -25,6 +27,10 @@ function frameFor(stage: HTMLElement, slug: string): HTMLElement {
   stage.append(wrap);
   frames.set(slug, wrap);
 
+  if (STATIC_BUILD || params.has('nodemos')) {
+    msg.textContent = `Live demo: the ${slug} page of demos/apps/demos.py runs here in the talk.`;
+    return wrap;
+  }
   const url = `${DEMOS_URL}?section=${encodeURIComponent(slug)}`;
   const fail = () => {
     msg.textContent = `The demo app is not reachable at ${DEMOS_URL}. Start the app: cd demos && pixi run demos`;
